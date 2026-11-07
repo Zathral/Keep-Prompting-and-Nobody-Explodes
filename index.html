@@ -117,7 +117,7 @@ td,th{padding:8px 10px;border-bottom:2px dashed var(--line);text-align:left}
 .field{position:relative;flex:1;min-width:0;background:var(--card);border:3px solid var(--lav);border-radius:20px;transition:border-color .2s}
 .field:focus-within{border-color:var(--accent2)}
 .gtxt,.ghost{display:block;width:100%;margin:0;padding:8px 16px;font:inherit;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal}
-.gtxt{border:0;border-radius:0;background:transparent;outline:0;resize:none;overflow:hidden;color:transparent;caret-color:transparent;position:relative;z-index:1}
+.gtxt{min-height:calc(1.4em + 16px);border:0;border-radius:0;background:transparent;outline:0;resize:none;overflow:hidden;color:transparent;caret-color:transparent;position:relative;z-index:1}
 .gtxt::placeholder{color:var(--dim)}
 .gtxt::selection{background:#cfc3ff99}
 .ghost{position:absolute;inset:0;pointer-events:none;color:var(--ink);overflow:hidden}
@@ -232,7 +232,7 @@ body.shakeBig main,body.shakeBig header{animation-name:shkBig}
 #cats .d{width:8px;height:8px;border-radius:50%;display:inline-block}
 .d.easy,.badge.easy{background:#7fdcae;color:#14533d}.d.medium,.badge.medium{background:#ffd95e;color:#5a4500}.d.hard,.badge.hard{background:#ffab7a;color:#6b2c0e}.d.grief,.badge.grief{background:#ff6b86;color:#fff}
 .badge{display:inline-block;font-size:13px;font-weight:800;border-radius:999px;padding:1px 10px;vertical-align:middle;margin-left:6px;letter-spacing:.3px}
-#cats button.done::after{content:'';position:absolute;top:-5px;right:-4px;width:16px;height:16px;border-radius:50%;background:#2fbf8a url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M4 8.5l2.7 2.7L12 5.5' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/12px no-repeat;animation:popIn .5s cubic-bezier(.2,1.5,.4,1) both}
+#cats button.done::after,.mpw.done::after{content:'';position:absolute;top:-5px;right:-4px;width:16px;height:16px;border-radius:50%;background:#2fbf8a url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M4 8.5l2.7 2.7L12 5.5' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/12px no-repeat;animation:popIn .5s cubic-bezier(.2,1.5,.4,1) both}
 .cat h2{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .cat h2 .ic{width:1.1em;height:1.1em}
 .cat ul.tree,.cat ul.tree ul{list-style:none;padding-left:22px;border-left:3px solid var(--line);margin:4px 0}
@@ -357,6 +357,7 @@ header .beat{margin-left:auto}
 .card2{border-radius:24px;box-shadow:0 4px 0 var(--card-sh);padding:22px 26px}
 #dmLevel .on{background:var(--accent);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.2)}#dmLevel button{font-size:16px;padding:8px 18px}
 .grid.g4{grid-template-columns:repeat(2,1fr)!important;grid-template-rows:repeat(2,1fr)!important}
+.betaWrap{position:relative;display:inline-flex}.betaTag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:800;letter-spacing:.6px;color:var(--accent);pointer-events:none;line-height:1}
 #startD.on{background:var(--accent);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.2)}
 #dmMas2{scale:-1 1}#dmMas,#dmMas2{height:80px;width:auto;flex:none;animation:bob 1.8s ease-in-out infinite;filter:drop-shadow(0 4px 4px rgba(40,30,80,.2))}
 @media(max-width:640px){#dmMas,#dmMas2{height:56px}.ex{min-width:0;padding:6px 10px}.ex small{font-size:10px}#dmBar{padding:8px 10px 12px;gap:6px}#mic{width:60px;height:60px}}
@@ -492,6 +493,52 @@ header .chip{padding:3px 7px;font-size:14px}
 .vmRow.master{padding-bottom:8px;margin-bottom:10px;border-bottom:2px dashed var(--line)}
 #volMenu.muted .vmRow{opacity:.4}
 #vmReset{display:block;margin:10px auto 0;background:var(--soft);box-shadow:0 3px 0 var(--soft-sh)}
+
+/* ===== settings, expert difficulty, module preview manual ===== */
+#exLevel .on{background:var(--accent);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.2)}#exLevel button{font-size:16px;padding:8px 18px}
+#setOv .card{width:min(440px,94vw);text-align:left}
+#setOv h2{margin:0 0 6px}
+.setRow{display:flex;align-items:center;gap:16px;padding:12px 0 4px}
+.setRow>div{flex:1;min-width:0}
+.setRow b{display:block;font-size:17px}
+.setRow small{display:block;color:var(--dim);font-weight:700;font-size:13px;line-height:1.4;margin-top:3px}
+.sw{position:relative;flex:none;width:56px;height:32px;padding:0;border-radius:999px;background:var(--soft);box-shadow:inset 0 2px 0 var(--soft-sh);transition:background .25s}
+.sw::after{content:'';position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:var(--card);box-shadow:0 2px 0 var(--soft-sh);transition:transform .28s cubic-bezier(.3,1.4,.5,1)}
+.sw[aria-checked=true]{background:var(--accent)}
+.sw[aria-checked=true]::after{transform:translateX(24px)}
+.sw:active{transform:none;box-shadow:inset 0 2px 0 var(--soft-sh)}
+#mpGrid,#mpHead{display:none}
+#mpDetail{flex:1;min-height:0;display:flex;flex-direction:column}
+#manPane.pv{position:relative;overflow:hidden;padding:0}
+#manPane.pv #cats{display:none}
+#manPane.pv #mpGrid{display:grid;position:absolute;inset:0;overflow-y:auto;padding:14px;gap:12px;align-content:start;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));transition:transform .55s cubic-bezier(.65,0,.2,1),opacity .45s,visibility 0s}
+#manPane.pv.pvOpen #mpGrid{transform:translateY(-100%);opacity:0;visibility:hidden;pointer-events:none;transition:transform .55s cubic-bezier(.65,0,.2,1),opacity .45s,visibility 0s .55s}
+#manPane.pv #mpDetail{position:absolute;inset:0;z-index:2;background:var(--card);border-radius:inherit;transform:translateY(100%);visibility:hidden;transition:transform .55s cubic-bezier(.65,0,.2,1),visibility 0s .55s}
+#manPane.pv.pvOpen #mpDetail{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.65,0,.2,1),visibility 0s}
+#manPane.pvSnap,#manPane.pvSnap *{transition:none!important}
+#manPane.pv #mpHead{display:flex;align-items:center;gap:10px;flex:none;padding:12px 16px 6px}
+#manPane.pv #manBody{padding:0 18px 18px}
+#mpBack{display:inline-flex;align-items:center;gap:6px;padding:6px 16px 6px 12px;font-size:15px;background:var(--soft);box-shadow:0 3px 0 var(--soft-sh)}
+#mpBack .ic{width:18px;height:18px}
+#mpHead .kbdhint{margin-left:auto;color:var(--dim);font-size:14px;font-weight:800}
+.mpw{position:relative;display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:20px;background:var(--soft);box-shadow:0 4px 0 var(--soft-sh);text-align:left;color:var(--ink)}
+.mpw svg.pv{display:block;width:100%;height:auto;border-radius:14px}
+.mpw .nm{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;padding:0 4px 2px}
+.mpw .d{display:inline-block;flex:none;width:10px;height:10px;border-radius:50%}
+.mpw.mpStart{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px;padding:12px 16px;background:var(--lav)}
+.mpw.mpStart small{display:block;font-size:13px;font-weight:700;color:var(--ink);opacity:.75}
+.mpw.mpStart .ic{width:26px;height:26px;flex:none}
+@media(max-width:700px){
+#setBtn{order:3}
+#manPane.pv #mpGrid{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;gap:8px}
+.mpw{padding:6px;border-radius:16px}.mpw .nm{font-size:14px}
+#manPane.pv #mpHead{padding:10px 12px 4px}
+#manPane.pv #manBody{padding:0 12px 14px}
+}
+#ovAns{text-align:left;margin:0 0 12px;max-height:38vh;overflow-y:auto;background:var(--soft);border-radius:16px;padding:8px 12px;font-size:14px}
+#ovAns h3{margin:2px 0 6px;font-size:15px;color:var(--accent)}
+#ovAns div{padding:4px 0;border-bottom:2px dashed var(--line);line-height:1.35}#ovAns div:last-child{border-bottom:0}
+#ovAns b{display:inline-block;margin-right:6px}#ovAns .ok{color:var(--good-fg)}
 </style>
 </head>
 <body>
@@ -505,6 +552,7 @@ header .chip{padding:3px 7px;font-size:14px}
   <button id="muteBtn" class="ibtn" aria-label="Volume" aria-haspopup="true"></button>
   <button id="themeBtn" class="ibtn" aria-label="Theme"></button>
   <button id="keysBtn" class="ibtn" title="Shortcuts (?)" aria-label="Keyboard shortcuts" data-ic="keyboard"></button>
+  <button id="setBtn" class="ibtn" title="Settings" aria-label="Settings" data-ic="settings"></button>
   <button id="openStart" class="chipbtn" aria-label="Start run"><span data-ic="play"></span><span class="lbl"> Start run</span></button>
 </header>
 
@@ -519,21 +567,195 @@ header .chip{padding:3px 7px;font-size:14px}
         <button data-c="button"><i class="d easy"></i><span data-ic="button"></span>Button</button>
         <button data-c="math"><i class="d easy"></i><span data-ic="math"></span>Math</button>
         <button data-c="hh"><i class="d easy"></i><span data-ic="hh"></span>Answers</button>
+        <button data-c="res"><i class="d easy"></i><span data-ic="res"></span>Resistor</button>
+        <button data-c="bin"><i class="d easy"></i><span data-ic="bin"></span>Binary</button>
+        <button data-c="afn"><i class="d easy"></i><span data-ic="afn"></span>Activation</button>
+        <button data-c="pwd"><i class="d easy"></i><span data-ic="pwd"></span>Passwords</button>
+        <button data-c="loss"><i class="d easy"></i><span data-ic="loss"></span>Loss</button>
         <button data-c="python"><i class="d medium"></i><span data-ic="code"></span>Code</button>
         <button data-c="cm"><i class="d medium"></i><span data-ic="cm"></span>Scorecard</button>
         <button data-c="dt"><i class="d medium"></i><span data-ic="dt"></span>Sorter</button>
         <button data-c="tok"><i class="d medium"></i><span data-ic="tok"></span>Word</button>
+        <button data-c="cae"><i class="d medium"></i><span data-ic="cae"></span>Cipher</button>
+        <button data-c="sym"><i class="d medium"></i><span data-ic="sym"></span>Symbols</button>
+        <button data-c="sql"><i class="d medium"></i><span data-ic="sql"></span>Join</button>
+        <button data-c="leak"><i class="d medium"></i><span data-ic="leak"></span>Leakage</button>
+        <button data-c="ohm"><i class="d medium"></i><span data-ic="ohm"></span>Ohm</button>
+        <button data-c="mor"><i class="d medium"></i><span data-ic="mor"></span>Lamp</button>
         <button data-c="lg"><i class="d hard"></i><span data-ic="lg"></span>Circuit</button>
         <button data-c="venn"><i class="d hard"></i><span data-ic="venn"></span>Pattern</button>
         <button data-c="knn"><i class="d hard"></i><span data-ic="knn"></span>Map</button>
+        <button data-c="pwm"><i class="d hard"></i><span data-ic="pwm"></span>PWM</button>
+        <button data-c="pin"><i class="d hard"></i><span data-ic="pin"></span>Pins</button>
         <button data-c="gd"><i class="d grief"></i><span data-ic="gd"></span>Learning</button>
         <button data-c="pc"><i class="d grief"></i><span data-ic="pc"></span>Neurons</button>
+        <button data-c="cos"><i class="d grief"></i><span data-ic="cos"></span>Vectors</button>
+        <button data-c="etl"><i class="d grief"></i><span data-ic="etl"></span>ETL</button>
       </div>
+      <div id="mpGrid" aria-label="Modules"></div>
+      <div id="mpDetail">
+        <div id="mpHead"><button id="mpBack" type="button" aria-label="Back to all modules"><span data-ic="arrowLeft"></span>Back</button><span class="kbdhint">Esc to go back</span></div>
       <div id="manBody">
+        <section class="cat" id="c-res">
+          <h2><span data-ic="res"></span>Resistor panel<span class="badge easy">Easy</span></h2>
+          <p>The panel shows a <b>resistor with 4 colour bands</b> and four buttons A to D, each with a resistance value. Ask the defuser for the colours <b>from left to right</b>. Three bands sit close together, then there is a gap and a <b>gold or silver</b> band. Ignore the gold or silver band: it only tells how exact the resistor is.</p>
+          <ol>
+            <li><b>Band 1</b> = the first digit and <b>band 2</b> = the second digit (use the table).</li>
+            <li><b>Band 3</b> = how many zeros to add after those two digits (same table).</li>
+            <li>Press the button that shows that value. 1000 Ω = 1 kΩ and 1,000,000 Ω = 1 MΩ.</li>
+          </ol>
+          <div id="t-res"></div>
+          <h3>Example</h3>
+          <p>Red, violet, orange, gold: the digits are 2 and 7, then 3 zeros, so 27000 Ω = <b>27 kΩ</b>.</p>
+        </section>
+        <section class="cat" id="c-bin">
+          <h2><span data-ic="bin"></span>Binary panel<span class="badge easy">Easy</span></h2>
+          <p>The panel has <b>8 LEDs</b> in a row and a number keypad. Ask the defuser for each LED from left to right: on or off. Every place is worth a number. <b>Add up the numbers of the LEDs that are ON</b> and type the total.</p>
+          <table>
+            <tr><th>LED</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>6th</th><th>7th</th><th>8th</th></tr>
+            <tr><td>Worth</td><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr>
+          </table>
+          <h3>Example</h3>
+          <p>on, off, on, on, off, off, off, on: 128 + 32 + 16 + 1 = <b>177</b>.</p>
+        </section>
+        <section class="cat" id="c-afn">
+          <h2><span data-ic="afn"></span>Activation panel<span class="badge easy">Easy</span></h2>
+          <p>The panel shows a <b>layer</b> (hidden or output), a <b>goal</b> in a few words, and four buttons. Ask the defuser to read the layer and the goal, then press the function from the table.</p>
+          <div id="t-afn"></div>
+        </section>
+        <section class="cat" id="c-pwd">
+          <h2><span data-ic="pwd"></span>Password panel<span class="badge easy">Easy</span></h2>
+          <p>The panel shows <b>4 numbered passwords</b>. Find the <b>weakest</b> one and tell the defuser its number. Ask them to read each password carefully, including <b>upper and lower case</b> and symbols. Use these rules <b>in order</b>. The <b>first rule that matches</b> decides.</p>
+          <ol>
+            <li>One password is on the <b>common list</b> (exactly as written): it is the weakest.</li>
+            <li>One password has <b>fewer characters</b> than all the others: it is the weakest.</li>
+            <li>One password has the <b>fewest character types</b> (types are: lower-case letter, UPPER-case letter, digit, symbol): it is the weakest.</li>
+          </ol>
+          <div id="t-pw"></div>
+          <h3>Example</h3>
+          <p>Passwords: <code>k7#Rm2xQ</code>, <code>Tb9!pLw4Z</code>, <code>qwerty</code>, <code>H4$vNc8Ry</code>. Number 3 is on the common list, so flag <b>3</b>.</p>
+        </section>
+        <section class="cat" id="c-cae">
+          <h2><span data-ic="cae"></span>Cipher panel<span class="badge medium">Medium</span></h2>
+          <p>The panel shows a <b>coded word</b> of 5 letters and a letter keypad. Every letter was pushed <b>forward</b> in the alphabet by a secret <b>shift</b>. Move each letter <b>back</b> by the shift to get the real word, then tell the defuser to type it. Ask the defuser for the coded word, the number of batteries and whether the CAR indicator is lit.</p>
+          <ol>
+            <li>Shift = the number of <b>batteries</b>. If there are <b>0 batteries</b>, the shift is <b>3</b>.</li>
+            <li>If the <b>CAR indicator is lit</b>, add <b>2</b> more to the shift.</li>
+            <li>Move every letter back by the shift. After A comes Z again (A back by 1 is Z).</li>
+          </ol>
+          <p><b>Alphabet:</b> A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</p>
+          <h3>Example</h3>
+          <p>2 batteries, CAR not lit: shift 2. Coded <code>TQDQV</code>: T back 2 = R, Q back 2 = O, D back 2 = B, Q back 2 = O, V back 2 = T. The word is <b>ROBOT</b>.</p>
+        </section>
+        <section class="cat" id="c-sym">
+          <h2><span data-ic="sym"></span>Symbol panel<span class="badge medium">Medium</span></h2>
+          <p>The panel has <b>4 buttons</b> in a 2 by 2 grid, each showing a symbol. Ask the defuser to describe all four. Look in the table for the <b>one column that contains all four symbols</b>. Then tell the defuser to press the buttons in the <b>same order as that column, top to bottom</b>. A correct button turns green. A wrong press is a <b>strike</b> and every button resets.</p>
+          <div id="t-sym"></div>
+          <h3>Example</h3>
+          <p>Symbols: heart, star, plus, moon. Only column 1 has all four. In column 1 the order is star, moon, heart, plus. Press the star first, then the moon, then the heart, then the plus.</p>
+        </section>
+        <section class="cat" id="c-sql">
+          <h2><span data-ic="sql"></span>Join panel<span class="badge medium">Medium</span></h2>
+          <p>The panel shows two rows of 5 numbers: <b>table A</b> and <b>table B</b> (the join keys), a <b>join type</b> and a keypad. Work out how many rows the join gives and tell the defuser the number. Ask the defuser to read both rows and the join type.</p>
+          <ol>
+            <li><b>INNER</b>: for every key, multiply how many times it is in A by how many times it is in B. Add these up. Call it <b>M</b>.</li>
+            <li><b>LEFT</b>: M + every A row whose key is <b>not in B</b> at all.</li>
+            <li><b>RIGHT</b>: M + every B row whose key is <b>not in A</b> at all.</li>
+            <li><b>FULL</b>: M + both of those.</li>
+          </ol>
+          <h3>Example</h3>
+          <p>A = 1 2 2 4 5 and B = 2 3 4 4 6. Key 2: 2 × 1 = 2. Key 4: 1 × 2 = 2. So M = 4. A rows not in B: 1 and 5 (2 rows). B rows not in A: 3 and 6 (2 rows). INNER = 4, LEFT = 6, RIGHT = 6, FULL = 8.</p>
+        </section>
+        <section class="cat" id="c-leak">
+          <h2><span data-ic="leak"></span>Leakage panel<span class="badge medium">Medium</span></h2>
+          <p>The panel lists <b>7 pipeline steps</b> from top to bottom. A <b>data leak</b> happens when a step that learns from the data runs <b>before the SPLIT</b>, because it has then seen the test data. Ask the defuser to read all steps in order.</p>
+          <ol>
+            <li>Find the step called <b>SPLIT</b>.</li>
+            <li>Look only at the steps <b>above</b> it. The leak is the one that is <b>SCALE</b>, <b>IMPUTE</b>, <b>SELECT</b> or <b>OVERSAMPLE</b>. There is exactly one.</li>
+            <li>Tell the defuser the <b>number</b> of that step (1 = top).</li>
+          </ol>
+          <p>Steps like LOAD, RENAME, SHUFFLE and DEDUPE never leak. SCALE, IMPUTE, SELECT or OVERSAMPLE <b>after</b> the split are fine.</p>
+          <h3>Example</h3>
+          <p>1 LOAD, 2 IMPUTE, 3 SPLIT, 4 SCALE, 5 TRAIN, 6 TEST. Above SPLIT only IMPUTE learns from data, so flag <b>2</b>. SCALE is after the split, so it is fine.</p>
+        </section>
+        <section class="cat" id="c-ohm">
+          <h2><span data-ic="ohm"></span>Ohm panel<span class="badge medium">Medium</span></h2>
+          <p>The panel shows a <b>battery</b> (volts), <b>two resistors</b> (ohms) and four buttons A to D with currents in <b>mA</b>. Ask the defuser for the volts, both resistor values and how the resistors are wired.</p>
+          <ol>
+            <li>Resistors <b>one after the other on the same wire</b> = <b>series</b>: R = R1 + R2.</li>
+            <li>Resistors <b>side by side on two branches</b> = <b>parallel</b>: R = (R1 × R2) ÷ (R1 + R2).</li>
+            <li>Current in amps: I = V ÷ R. Multiply by 1000 to get mA.</li>
+            <li>Press the button that shows that current.</li>
+          </ol>
+          <h3>Example</h3>
+          <p>12 V, 200 Ω and 400 Ω in series: R = 600 Ω, I = 12 ÷ 600 = 0.02 A = <b>20 mA</b>. If they were in parallel: R = 80000 ÷ 600 = 133.3 Ω, so I = 90 mA.</p>
+        </section>
+        <section class="cat" id="c-pwm">
+          <h2><span data-ic="pwm"></span>PWM panel<span class="badge hard">Hard</span></h2>
+          <p>The panel shows a <b>square wave</b> across 20 equal time slots (the line is up or down in each slot), a <b>VCC</b> tag (the supply voltage), an <b>ACTIVE HIGH</b> or <b>ACTIVE LOW</b> tag and a keypad. The wave <b>repeats</b>. Work out the <b>average voltage</b> and tell the defuser what to type.</p>
+          <ol>
+            <li>Ask for the wave in runs: how many slots <b>up</b>, then how many slots <b>down</b>. One repeat = up + down slots (the <b>period</b>).</li>
+            <li><b>ACTIVE HIGH</b>: the ON fraction = up slots ÷ period. <b>ACTIVE LOW</b>: the ON fraction = down slots ÷ period.</li>
+            <li>Average voltage = <b>VCC × ON fraction</b>.</li>
+            <li>The keypad takes decimals. Being within 0.05 V is fine.</li>
+          </ol>
+          <h3>Example</h3>
+          <p>VCC 5 V, ACTIVE HIGH, up 2 slots then down 3 slots: period 5, ON fraction 2 ÷ 5 = 0.4, average = 5 × 0.4 = <b>2.0 V</b>. With ACTIVE LOW it would be 5 × 3 ÷ 5 = 3.0 V.</p>
+        </section>
+        <section class="cat" id="c-loss">
+          <h2><span data-ic="loss"></span>Loss panel<span class="badge easy">Easy</span></h2>
+          <p>The panel shows a chart with two curves over 12 epochs: a <b>solid training</b> curve and a <b>dashed validation</b> curve. <b>Low is good.</b> Ask the defuser to describe both curves. Then use these rules <b>in order</b>. The <b>first rule that matches</b> decides which button to press.</p>
+          <ol>
+            <li>Either curve <b>zig-zags</b> (jagged, jumping up and down): press <b>LOWER LR</b>.</li>
+            <li>The <b>validation</b> curve goes back <b>up</b> near the end while training stays low: press <b>REGULARISE</b>.</li>
+            <li>Both curves stay <b>high and almost flat</b> (up in the top half of the chart): press <b>BIGGER MODEL</b>.</li>
+            <li>Otherwise (both smooth, and still going down at the end): press <b>TRAIN LONGER</b>.</li>
+          </ol>
+        </section>
+        <section class="cat" id="c-mor">
+          <h2><span data-ic="mor"></span>Lamp panel<span class="badge medium">Medium</span></h2>
+          <p>The lamp blinks a repeating pattern of <b>short flashes (dots)</b> and <b>long flashes (dashes)</b>. A <b>longer pause</b> separates the letters. The pattern spells a <b>3-letter word</b>. Ask the defuser to describe the flashes in order and where the pauses are. Use the Morse table to decode every group, then tell the defuser which button (A to D) shows that word.</p>
+          <div id="t-mor"></div>
+          <h3>Example</h3>
+          <p>The lamp flashes: short short short / short short long / long short. The groups are <code>···</code> = S, <code>··–</code> = U and <code>–·</code> = N. The word is <b>SUN</b>, so press the button that shows SUN.</p>
+          </section>
+        <section class="cat" id="c-cos">
+          <h2><span data-ic="cos"></span>Vector panel<span class="badge grief">Grief</span></h2>
+          <p>The panel shows a <b>query vector Q</b> and four candidate vectors <b>A to D</b>, each with 3 numbers. Find the candidate that is <b>most similar</b> to Q: the one with the <b>biggest cosine similarity</b>. Ask the defuser to read every vector.</p>
+          <ol>
+            <li><b>Dot product</b>: multiply the matching numbers and add: Q·V = q1×v1 + q2×v2 + q3×v3.</li>
+            <li><b>Length</b>: |V| = √(v1² + v2² + v3²). Do the same for Q.</li>
+            <li><b>Cosine</b> = (Q·V) ÷ (|Q| × |V|). The biggest cosine wins.</li>
+          </ol>
+          <p>Tip: |Q| is the same for every candidate, so you can compare (Q·V) ÷ |V| instead.</p>
+          <h3>Example</h3>
+          <p>Q = (1, 2, 2) and A = (2, 4, 4): Q·A = 2 + 8 + 8 = 18, |Q| = 3, |A| = 6, cosine = 18 ÷ 18 = <b>1</b> (the same direction, the highest possible).</p>
+        </section>
+        <section class="cat" id="c-etl">
+          <h2><span data-ic="etl"></span>ETL panel<span class="badge grief">Grief</span></h2>
+          <p>The panel shows <b>5 stage cards</b> stacked from top to bottom (1 = top) and a <b>SUBMIT</b> button. Put the cards in the right order, then press SUBMIT. Ask the defuser for the serial number's last digit, whether the CAR indicator is lit, and the cards from top to bottom. Tell them which two positions to swap, one swap at a time, and ask them to read the new order back.</p>
+          <ol>
+            <li>Last digit of the serial number is <b>even</b>: EXTRACT, VALIDATE, TRANSFORM, LOAD, MONITOR.</li>
+            <li>Last digit is <b>odd</b>: EXTRACT, LOAD, VALIDATE, TRANSFORM, MONITOR.</li>
+            <li>Then, if the <b>CAR indicator is lit</b>, move <b>MONITOR to the top</b>. The other four keep their order.</li>
+          </ol>
+          <p>Pressing SUBMIT with a wrong order is a strike.</p>
+          <h3>Example</h3>
+          <p>Serial ends in 7, CAR not lit: the order is EXTRACT, LOAD, VALIDATE, TRANSFORM, MONITOR. If the CAR were lit: MONITOR, EXTRACT, LOAD, VALIDATE, TRANSFORM.</p>
+        </section>
+        <section class="cat" id="c-pin">
+          <h2><span data-ic="pin"></span>Pins panel<span class="badge hard">Hard</span></h2>
+          <p>The panel has <b>two sensor tiles</b> on the left, each with a <b>VCC</b> port and a <b>SIG</b> port, and a column of <b>9 labelled pins</b> on the right. Ask the defuser for the two sensor names (top tile = sensor 1, bottom tile = sensor 2) and the pin labels. For each sensor, look it up in the table and tell the defuser what to connect.</p>
+          <div id="t-pin"></div>
+          <div id="t-pinhdr"></div>
+          <p>That makes <b>4 connections</b> in all (GND is not used). A right connection stays drawn. A wrong one is a <b>strike</b>.</p>
+          <h3>Example</h3>
+          <p>Sensor 1 is BUZZER, sensor 2 is RFID. Connect sensor 1 VCC to 5V and its SIG to G2, then sensor 2 VCC to 3V3 and its SIG to G13.</p>
+        </section>
         <section class="cat" id="c-intro">
           <h2><span data-ic="book"></span>Bomb Manual</h2>
           <p>The defuser can see the bomb. <b>You can't.</b> Ask questions, then use the rules in this book. Always use the <b>first rule that matches</b>.</p>
-          <p>Every bomb has <b>6 modules</b>: <b>2 Easy</b> (left column), <b>2 Medium</b> (middle column), <b>1 Hard</b> (top right) and <b>1 Grief</b> (bottom right). The bomb picture never shows difficulty names, only this manual does. Not every module in the book is on every bomb, and the defuser will tell you what they see.</p>
+          <p id="introMods">Every bomb has <b>6 modules</b>: <b>2 Easy</b> (left column), <b>2 Medium</b> (middle column), <b>1 Hard</b> (top right) and <b>1 Grief</b> (bottom right). The bomb picture never shows difficulty names, only this manual does. Not every module in the book is on every bomb, and the defuser will tell you what they see.</p>
           <p>You have <b>6:00</b> and <b>3 strikes</b>. The clock freezes while the defuser is thinking. Pick a module above to see its rules, and tap <b>My notes</b> at the bottom to write things down or use the calculator.</p>
           <p class="kbdhint" style="color:var(--dim);font-size:16px">Shortcuts: press <kbd>?</kbd> to see them all.</p>
         </section>
@@ -770,6 +992,7 @@ else:
         
         </section>
       </div>
+      </div>
     </div>
 
     <div id="rightCol" data-face="chat">
@@ -828,7 +1051,8 @@ else:
     <svg class="titleBomb" viewBox="0 0 150 150" aria-hidden="true"><circle cx="70" cy="90" r="46" fill="#4b4468"/><ellipse cx="54" cy="72" rx="13" ry="8" fill="#fff" opacity=".28" transform="rotate(-30 54 72)"/><rect x="57" y="36" width="26" height="14" rx="4" fill="#6b6396"/><path d="M70 36c0-14 10-18 22-23" fill="none" stroke="#c9a36b" stroke-width="5" stroke-linecap="round"/><g class="spark"><path d="M92 3l4 7 7 3-7 3-4 7-4-7-7-3 7-3z" fill="#ffd95e" stroke="#ff9d8a" stroke-width="2"/></g></svg>
     <h1 style="margin:0">Keep Prompting and Nobody Explodes</h1>
     <p>The defuser can see the bomb. You have the manual. Talk them through it before time runs out!</p>
-    <div class="btnrow"><button id="start" class="bigbtn"><span data-ic="play"></span> Start run</button><button id="startD" class="bigbtn alt">&#127911; Defuser mode</button><button id="howBtn" class="bigbtn alt"><span data-ic="info"></span> How to play</button></div>
+    <div class="btnrow"><button id="start" class="bigbtn"><span data-ic="play"></span> Start run</button><span class="betaWrap"><span class="betaTag">(BETA)</span><button id="startD" class="bigbtn alt">&#127911; Defuser mode</button></span><button id="howBtn" class="bigbtn alt"><span data-ic="info"></span> How to play</button></div>
+    <div id="exLevel" class="btnrow"><button id="exE" class="bigbtn alt">Easy &middot; 4 modules</button><button id="exH" class="bigbtn alt on">Hard &middot; 6 modules</button></div>
     <div id="dmLevel" class="btnrow" hidden><button id="lvE" class="bigbtn alt">Easy &middot; 8 modules</button><button id="lvH" class="bigbtn alt on">Hard &middot; 12 modules</button></div>
     <details>
       <summary>Teacher settings</summary>
@@ -845,8 +1069,8 @@ else:
     <div class="slide on"><h2><span class="big" data-ic="chat"></span>You are the expert</h2>
       <p>The defuser (an AI) can see the bomb but has <b>never seen the manual</b>. You have the manual but <b>can't see the bomb</b>. Ask what they see, look up the rules, then tell them exactly what to do.</p>
       <p>Type in the chat, or tap the <b>mic</b>, speak, and press Send.</p></div>
-    <div class="slide"><h2><span class="big" data-ic="puzzle"></span>Six modules</h2>
-      <p>Each bomb has <b>6 modules</b>: 2 Easy, 2 Medium, 1 Hard and 1 Grief, drawn from a pool of 13. Difficulty names are only written in the manual.</p>
+    <div class="slide"><h2><span class="big" data-ic="puzzle"></span>Modules</h2>
+      <p>Pick a difficulty before you start. An <b>Easy</b> bomb has <b>4 modules</b>: 2 Easy, 1 Medium and 1 Hard. A <b>Hard</b> bomb has <b>6 modules</b>: 2 Easy, 2 Medium, 1 Hard and 1 Grief. Module difficulty names are only written in the manual.</p>
       <p>Some need maths, so use the <b>calculator</b> inside My notes.</p></div>
     <div class="slide"><h2><span class="big" data-ic="bomb"></span>Rules</h2>
       <p>You have <b>6:00</b> and <b>3 strikes</b>. The clock freezes while the defuser is thinking, and you can <b>pause</b> any time.</p>
@@ -873,14 +1097,27 @@ else:
   </div>
 </div>
 
+<div class="ov" id="setOv">
+  <div class="card" style="position:relative">
+    <button id="setX" class="xbtn" aria-label="Close" data-ic="close"></button>
+    <h2><span data-ic="settings"></span>Settings</h2>
+    <div class="setRow">
+      <div><b id="mpLbl">Module preview manual</b><small>The manual shows a window for every module with a picture of its panel. Tap a window to read its rules.</small></div>
+      <button id="mpToggle" class="sw" type="button" role="switch" aria-checked="true" aria-labelledby="mpLbl"></button>
+    </div>
+  </div>
+</div>
+
 <div class="ov" id="pauseOv">
   <div class="card"><h2 style="margin-top:0"><span data-ic="pause"></span>Paused</h2><p>The clock is stopped.</p><button id="resumeBtn" class="bigbtn"><span data-ic="play"></span> Resume</button></div>
 </div>
 
 <div class="ov" id="overlay">
-  <div class="card">
-    <h2 id="ovTitle" style="margin-top:0"></h2>
+  <div class="card" style="position:relative">
+    <button id="ovX" class="xbtn" aria-label="Close without saving" title="Close without saving" data-ic="close"></button>
+    <h2 id="ovTitle" style="margin-top:0;padding-right:40px"></h2>
     <p id="ovText"></p>
+    <div id="ovAns" hidden></div>
     <div class="row">
       <input id="name" maxlength="16" placeholder="Your name">
       <button id="save">Save score</button>
@@ -906,7 +1143,12 @@ const mob = { face: 'chat', tok: 0, zoom: null, zoomed: false, zt: 0 };   // sta
 /* ---------- difficulty + module registry ---------- */
 const RUN_SECONDS = 360, MAX_STRIKES = 3;
 const DIFFS = { easy: 'Easy', medium: 'Medium', hard: 'Hard', grief: 'Grief' };
-const PLAN = [['easy', 2], ['medium', 2], ['hard', 1], ['grief', 1]];
+const PLANS = {
+  easy: [['easy', 2], ['medium', 1], ['hard', 1]],                      // Easy: 4 modules
+  hard: [['easy', 2], ['medium', 2], ['hard', 1], ['grief', 1]]         // Hard: 6 modules
+};
+let RUN_LEVEL = 'hard';                                                  // chosen on the start screen
+const DEFUSE_BONUS = { easy: 500, hard: 1500 };   // extra points for defusing every module (more on Hard)
 const WEIGHT = { easy: 300, medium: 500, hard: 800, grief: 1200 };
 const MATH_LETTERS = { A: 2, B: 5, C: 7, D: 3 };
 const PY_WORDS = ["ant", "bee", "cat", "dog", "eel", "fox", "gnu", "hen"];
@@ -1115,6 +1357,7 @@ function showView(v) {
   document.querySelectorAll('#tabs button[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === v));
   if (v === 'manual') {
     $('log').scrollTop = $('log').scrollHeight;
+    autosize();   // the box can't be measured while the manual is hidden
     fitChat(true);
     if (G && G.active && !G.busy && !mobile()) $('msg').focus();
   }
@@ -1140,17 +1383,19 @@ $('notesHead').onclick = () => toggleNotes();
 
 
 /* ---------- bomb + rules (keep in sync with the manual HTML above) ---------- */
-function makeBomb() {
+function makeBomb(level = RUN_LEVEL) {
   const letters = 'ABCDEFGHJKLMNPRSTUXZ', digits = '0123456789';
   let serial = '';
   for (let i = 0; i < 5; i++) serial += pick(Math.random() < .5 ? letters : digits);
   serial += pick(digits);
   const order = [];
-  for (const [d, n] of PLAN) order.push(...shuffle(IDS_BY_DIFF[d]).slice(0, n));
-  const m = {}, solved = {};
-  order.forEach(id => { m[id] = MOD[id].make(); solved[id] = false; });
-  return { serial, batteries: R(4), carLit: Math.random() < .5, order, m, solved };
+  for (const [d, n] of PLANS[level]) order.push(...shuffle(IDS_BY_DIFF[d]).slice(0, n));
+  const m = {}, solved = {}, facts = { serial, batteries: R(4), carLit: Math.random() < .5 };   // some modules (like the cipher) depend on these
+  order.forEach(id => { m[id] = MOD[id].make(facts); solved[id] = false; });
+  return { ...facts, order, m, solved, level };
 }
+// where module cell i sits on the bomb picture (Hard: 3 columns, Easy: 2 columns in the middle)
+function cellPos(i, n) { return [(n === 4 ? 107 : 8) + (i >> 1) * 198, 46 + (i & 1) * 168]; }
 function renderVenn(letters) {
   const px = v => (v + 3.2) * 100, py = v => (2.4 - v) * 100;
   let s = '<svg viewBox="0 0 640 480" role="img" aria-label="Venn diagram with four ovals"><rect x="2" y="2" width="636" height="476" rx="24" fill="var(--card)" stroke="var(--lav)" stroke-width="3"/>';
@@ -1567,6 +1812,577 @@ def('venn', {
   }
 });
 
+
+/* =====================================================================
+   NEW MODULES (intro engineering, AI engineering, data engineering, general)
+   Every module has: make (the secret state), sol (the right action, used by tests),
+   ans/view/tokens/rules/types/actDoc/tokDoc (for the AI defuser), act (what happens)
+   and render (the picture). Difficulty is set by `diff`; the pool and the manual follow it.
+   ===================================================================== */
+const LETTERS4 = ['A', 'B', 'C', 'D'];
+const letterIdx = a => LETTERS4.indexOf(String(a.letter || '').trim().toUpperCase());
+const keypadDeco = (c, y) => { let o = ''; for (let i = 0; i < 10; i++) o += `<circle cx="${26 + (i % 5) * 34}" cy="${y + Math.floor(i / 5) * 20}" r="7.5" fill="var(--peach)" stroke="var(--line)" stroke-width="1.2"/>` + c.txt(26 + (i % 5) * 34, y + 3 + Math.floor(i / 5) * 20, String(i), 8); return o; };
+const letterBtn = (c, tok, L, real, x, y, w, h, fs = 11, font) =>
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${(h / 2.6).toFixed(1)}" fill="var(--peach)" stroke="var(--line)" stroke-width="1.5"/>`
+  + c.txt(x + 10, y + h / 2 + 3.5, L, 9.5, c.DIM)
+  + c.show(tok, x + 10 + (w - 10) / 2, y + h / 2 + fs / 3, () => real, '?', fs, font);
+const softBox = (x, y, w, h, r = 9) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="var(--soft)" stroke="var(--line)" stroke-width="1.5"/>`;
+
+/* ===== EASY ===== */
+
+/* ---- resistor colour bands ---- */
+const RES_COL = { black: '#4b4468', brown: '#a0643c', red: '#ff6b6b', orange: '#ffa94d', yellow: '#ffd95e', green: '#5fd0a0', blue: '#7aa8ff', violet: '#b197fc', grey: '#adb5bd', white: '#ffffff' };
+const RES_NAMES = Object.keys(RES_COL);
+const TOL_COL = { gold: '#e0b84a', silver: '#ced4da' };
+const fmtOhm = v => { const r = x => +x.toFixed(2); return v >= 1e6 ? `${r(v / 1e6)} MΩ` : v >= 1e3 ? `${r(v / 1e3)} kΩ` : `${r(v)} Ω`; };
+def('res', {
+  name: 'resistor panel', diff: 'easy', title: 'RESISTOR', label: 'the resistor panel with four colour bands and four answer buttons',
+  make() {
+    const d1 = RR(1, 9), d2 = R(10), m = R(6), v = (d1 * 10 + d2) * 10 ** m, good = fmtOhm(v), opts = [good];
+    for (const x of shuffle([v * 10, v / 10, d2 ? (d2 * 10 + d1) * 10 ** m : v * 100, v * 100, v / 100, v * 1000])) { const f = fmtOhm(x); if (!opts.includes(f) && opts.length < 4) opts.push(f); }
+    const o = shuffle(opts);
+    return { bands: [RES_NAMES[d1], RES_NAMES[d2], RES_NAMES[m], pick(['gold', 'silver'])], opts: o, ans: o.indexOf(good) };
+  },
+  sol: s => ({ type: 'choose_value', letter: LETTERS4[s.ans] }),
+  ans: s => `${LETTERS4[s.ans]} = ${s.opts[s.ans]}`,
+  view: (s, b) => ({ defused: b.solved.res, bands_left_to_right: s.bands.slice(0, 3), last_band_set_apart_on_the_right: s.bands[3], buttons: { A: s.opts[0], B: s.opts[1], C: s.opts[2], D: s.opts[3] } }),
+  tokens: () => ['res_bands', 'res_a', 'res_b', 'res_c', 'res_d'],
+  rules: 'The resistor panel shows a resistor with four colour bands (three close together on the left, then a gap, then a gold or silver band on the right) and four answer buttons A to D, each showing a resistance value. When asked, name the bands from left to right exactly as shown. Never turn colours into numbers and never work out the value; only press a button when the expert names its letter.',
+  types: ['choose_value'], actDoc: '{"type":"choose_value","letter":"B"} (letter A to D)',
+  tokDoc: 'res_bands (all four band colours from left to right), res_a to res_d (that button\'s value)',
+  act(a, s) {
+    const i = letterIdx(a); if (i < 0) return note('There is no button with that letter.');
+    return i === s.ans ? solve('res', `Button ${LETTERS4[i]} (${s.opts[i]}) was pressed. Resistor panel defused.`) : strike(`Button ${LETTERS4[i]} (${s.opts[i]}) was pressed. Wrong value.`);
+  },
+  render(s, c) {
+    const { has, pop } = c; let o = `<line x1="10" y1="50" x2="178" y2="50" stroke="${c.INK}" stroke-width="3" stroke-linecap="round"/><rect x="44" y="34" width="100" height="32" rx="14" fill="#f0e2c4" stroke="${c.INK}" stroke-width="2.5"/>`;
+    const xs = [60, 76, 92, 114];
+    if (has('res_bands')) o += pop('res_bands', s.bands.map((b, i) => `<rect x="${xs[i]}" y="35" width="10" height="30" fill="${i < 3 ? RES_COL[b] : TOL_COL[b]}" stroke="${c.INK}" stroke-width="1.2"/>`).join(''));
+    else { xs.forEach(x => { o += `<rect x="${x}" y="35" width="10" height="30" fill="none" stroke="${c.DIM}" stroke-width="1.5" stroke-dasharray="3 2"/>`; }); o += `<rect x="84" y="39" width="20" height="22" rx="5" fill="#f0e2c4"/>` + c.txt(94, 55, '?', 16, c.INK); }
+    LETTERS4.forEach((L, i) => { o += letterBtn(c, 'res_' + L.toLowerCase(), L, s.opts[i], 6 + (i % 2) * 92, 82 + (i >> 1) * 38, 84, 30, 12, c.M); });
+    return o;
+  }
+});
+
+/* ---- binary LEDs ---- */
+def('bin', {
+  name: 'binary panel', diff: 'easy', title: 'BINARY', label: 'the binary panel with eight LEDs and a keypad',
+  make: () => ({ n: RR(9, 250) }),
+  sol: s => ({ type: 'enter_decimal', value: s.n }),
+  ans: s => `${s.n.toString(2).padStart(8, '0')} = ${s.n}`,
+  view: (s, b) => ({ defused: b.solved.bin, leds_left_to_right: [...s.n.toString(2).padStart(8, '0')].map(x => x === '1' ? 'on' : 'off'), keypad: 'accepts a whole number' }),
+  tokens: () => ['bin_leds'],
+  rules: 'The binary panel has a row of eight LEDs (some lit, some dark) and a number keypad. When asked, read the LEDs from left to right as "on" or "off", all eight in order, exactly as shown. Never convert them to a number yourself; only enter a number when the expert tells you which.',
+  types: ['enter_decimal'], actDoc: '{"type":"enter_decimal","value":105} (a whole number)',
+  tokDoc: 'bin_leds (all eight LEDs from left to right)',
+  act(a, s) {
+    const v = Number(a.value); if (!Number.isInteger(v)) return note('The keypad only accepts whole numbers.');
+    return v === s.n ? solve('bin', `${v} was entered. Binary panel defused.`) : strike(`${v} was entered. Wrong number.`);
+  },
+  render(s, c) {
+    const bits = s.n.toString(2).padStart(8, '0'); let o = '';
+    for (let i = 0; i < 8; i++) { const x = 25 + i * 19.8, on = bits[i] === '1' && c.has('bin_leds'); o += `<circle cx="${x}" cy="46" r="8" fill="${on ? '#ffd95e' : 'var(--soft)'}" stroke="${c.INK}" stroke-width="2"/>`; }
+    if (c.has('bin_leds')) o = c.pop('bin_leds', o); else o += c.txt(94, 72, 'LEDs: ?', 10, c.DIM);
+    o += softBox(12, 78, 164, 24) + c.txt(22, 94, 'DEC', 8.5, c.DIM, 'start') + c.txt(166, 96, '?', 15, c.DIM, 'end', c.M) + keypadDeco(c, 122);
+    return o;
+  }
+});
+
+/* ---- activation picker ---- */
+const AFN = ['relu', 'sigmoid', 'tanh', 'softmax'], AFN_LABEL = { relu: 'ReLU', sigmoid: 'Sigmoid', tanh: 'Tanh', softmax: 'Softmax' };
+const AFN_CASES = [{ layer: 'hidden', goal: 'fast and simple', fn: 'relu' }, { layer: 'hidden', goal: 'centred on zero', fn: 'tanh' }, { layer: 'output', goal: 'yes or no', fn: 'sigmoid' }, { layer: 'output', goal: 'one of many classes', fn: 'softmax' }, { layer: 'output', goal: 'centred on zero', fn: 'tanh' }];
+def('afn', {
+  name: 'activation panel', diff: 'easy', title: 'ACTIVATION', label: 'the activation panel with four function buttons',
+  make: () => ({ ...pick(AFN_CASES) }),
+  sol: s => ({ type: 'choose_function', name: s.fn }),
+  ans: s => AFN_LABEL[s.fn],
+  view: (s, b) => ({ defused: b.solved.afn, layer: s.layer, goal: s.goal, buttons: ['ReLU', 'Sigmoid', 'Tanh', 'Softmax'] }),
+  tokens: () => ['afn_layer', 'afn_goal'],
+  rules: 'The activation panel shows a LAYER (hidden or output), a GOAL written in a few words, and four buttons: ReLU, Sigmoid, Tanh and Softmax. When asked, read the layer and the goal exactly as written. Never choose a function yourself; only press the button the expert names.',
+  types: ['choose_function'], actDoc: '{"type":"choose_function","name":"relu"} (name: relu, sigmoid, tanh or softmax)',
+  tokDoc: 'afn_layer, afn_goal',
+  act(a, s) {
+    const n = String(a.name || '').toLowerCase().trim(); if (!AFN.includes(n)) return note('There is no button with that name.');
+    return n === s.fn ? solve('afn', `${AFN_LABEL[n]} was pressed. Activation panel defused.`) : strike(`${AFN_LABEL[n]} was pressed. Wrong function.`);
+  },
+  render(s, c) {
+    const { has, pop, txt } = c; let o = softBox(12, 26, 164, 62, 11) + txt(22, 40, 'LAYER', 8, c.DIM, 'start') + txt(22, 70, 'GOAL', 8, c.DIM, 'start');
+    o += has('afn_layer') ? pop('afn_layer', txt(166, 42, s.layer, 12, c.INK, 'end')) : txt(166, 43, '?', 14, c.DIM, 'end');
+    o += has('afn_goal') ? pop('afn_goal', txt(166, 72, s.goal, 11.5, c.INK, 'end')) : txt(166, 74, '?', 14, c.DIM, 'end');
+    AFN.forEach((f, i) => { o += `<rect x="${8 + (i % 2) * 90}" y="${98 + (i >> 1) * 29}" width="82" height="24" rx="10" fill="var(--peach)" stroke="var(--line)" stroke-width="1.5"/>` + txt(49 + (i % 2) * 90, 114 + (i >> 1) * 29, AFN_LABEL[f], 11); });
+    return o;
+  }
+});
+
+/* ---- password strength ---- */
+const PW_COMMON = ['password', '123456', 'qwerty', 'letmein', 'admin', 'welcome', 'iloveyou', 'abc123'];
+const PW_POOLS = ['abcdefghjkmnpqrstuvwxyz', 'ABCDEFGHJKMNPQRSTUVWXYZ', '23456789', '!@#$%&*?'];
+const pwTypes = p => [/[a-z]/, /[A-Z]/, /[0-9]/, /[^A-Za-z0-9]/].filter(r => r.test(p)).length;
+const genPw = (len, pools) => { const ch = pools.map(p => pick([...p])); while (ch.length < len) ch.push(pick([...pick(pools)])); return shuffle(ch).join(''); };
+function pwSolve(list) {   // the manual rules, in order; -1 = no single answer
+  const cm = list.map((p, i) => PW_COMMON.includes(p) ? i : -1).filter(i => i >= 0);
+  if (cm.length === 1) return cm[0]; if (cm.length > 1) return -1;
+  const L = list.map(p => p.length), mn = Math.min(...L);
+  if (L.filter(x => x === mn).length === 1) return L.indexOf(mn);
+  const T = list.map(pwTypes), mt = Math.min(...T);
+  return T.filter(x => x === mt).length === 1 ? T.indexOf(mt) : -1;
+}
+function makePw() {
+  for (;;) {
+    const mode = R(3), idx = R(4), P = () => shuffle(PW_POOLS); let list;
+    if (mode === 0) list = [0, 1, 2, 3].map(i => i === idx ? pick(PW_COMMON) : genPw(RR(8, 11), P().slice(0, RR(3, 4))));
+    else if (mode === 1) { const l0 = RR(5, 6); list = [0, 1, 2, 3].map(i => i === idx ? genPw(l0, P().slice(0, 3)) : genPw(RR(l0 + 2, 11), P().slice(0, RR(3, 4)))); }
+    else { const L = RR(8, 10); list = [0, 1, 2, 3].map(i => i === idx ? genPw(L, P().slice(0, 2)) : genPw(L, P().slice(0, RR(3, 4)))); }
+    const ans = pwSolve(list); if (ans >= 0 && new Set(list).size === 4) return { list, ans };
+  }
+}
+def('pwd', {
+  name: 'password panel', diff: 'easy', title: 'PASSWORDS', label: 'the password panel with four numbered passwords',
+  make: makePw,
+  sol: s => ({ type: 'flag_password', index: s.ans + 1 }),
+  ans: s => `password ${s.ans + 1} (${s.list[s.ans]})`,
+  view: (s, b) => ({ defused: b.solved.pwd, passwords: { 1: s.list[0], 2: s.list[1], 3: s.list[2], 4: s.list[3] }, note: 'letters are case sensitive: say upper-case or lower-case when reading them' }),
+  tokens: () => ['pw_1', 'pw_2', 'pw_3', 'pw_4'],
+  rules: 'The password panel shows four numbered passwords. When asked, read a password exactly, character by character if asked, saying upper-case or lower-case for each letter and naming every symbol. Never judge which one is weak; only flag the number the expert tells you.',
+  types: ['flag_password'], actDoc: '{"type":"flag_password","index":2} (password number 1 to 4, 1 = top)',
+  tokDoc: 'pw_1 to pw_4 (that whole password)',
+  act(a, s) {
+    const i = Math.round(Number(a.index)); if (!(i >= 1 && i <= 4)) return note('There is no password with that number.');
+    return i - 1 === s.ans ? solve('pwd', `Password ${i} was flagged. Password panel defused.`) : strike(`Password ${i} was flagged, but it was not the weakest.`);
+  },
+  render(s, c) {
+    let o = ''; s.list.forEach((p, i) => { const y = 28 + i * 31; o += softBox(10, y, 168, 25) + `<circle cx="25" cy="${y + 12.5}" r="8" fill="var(--peach)" stroke="var(--line)" stroke-width="1.2"/>` + c.txt(25, y + 16, String(i + 1), 9.5) + c.show('pw_' + (i + 1), 106, y + 17, () => p, '?', 12, c.M); });
+    return o;
+  }
+});
+
+/* ===== MEDIUM ===== */
+
+/* ---- Caesar cipher (the shift comes from the bomb: batteries and the CAR indicator) ---- */
+const CAE_WORDS = ['ROBOT', 'MODEL', 'LAYER', 'BATCH', 'TRAIN', 'ERROR', 'CLOCK', 'WIRES', 'POWER', 'LOGIC', 'DEBUG', 'PIXEL', 'TOKEN', 'CLOUD', 'QUERY', 'SCALE', 'NODES', 'GRAPH', 'VALUE', 'INPUT'];
+const caeShift = b => ((b && b.batteries) || 3) + (b && b.carLit ? 2 : 0);
+const caeMove = (w, k) => [...w].map(ch => String.fromCharCode((ch.charCodeAt(0) - 65 + k + 26) % 26 + 65)).join('');
+def('cae', {
+  name: 'cipher panel', diff: 'medium', title: 'CIPHER', label: 'the cipher panel with one coded word and a letter keypad',
+  make(b) { const plain = pick(CAE_WORDS); return { plain, cipher: caeMove(plain, caeShift(b)) }; },
+  sol: s => ({ type: 'enter_word', value: s.plain }),
+  ans: s => `${s.cipher} decodes to ${s.plain}`,
+  view: (s, b) => ({ defused: b.solved.cae, coded_word: s.cipher, keypad: 'accepts letters' }),
+  tokens: () => ['cae_word'],
+  rules: 'The cipher panel shows one coded word of five capital letters and a letter keypad. When asked, spell the coded word letter by letter exactly as shown. Never decode it yourself; only type a word when the expert tells you which.',
+  types: ['enter_word'], actDoc: '{"type":"enter_word","value":"ROBOT"} (five capital letters)',
+  tokDoc: 'cae_word (the whole coded word)',
+  act(a, s) {
+    const v = String(a.value || '').trim().toUpperCase(); if (!/^[A-Z]{2,8}$/.test(v)) return note('The keypad only accepts letters.');
+    return v === s.plain ? solve('cae', `${v} was typed. Cipher panel defused.`) : strike(`${v} was typed. Wrong word.`);
+  },
+  render(s, c) {
+    const { has, txt, pop } = c; let o = '';
+    if (has('cae_word')) { let inner = ''; [...s.cipher].forEach((ch, i) => { inner += `<rect x="${17 + i * 31}" y="28" width="27" height="30" rx="7" fill="var(--soft)" stroke="var(--line)" stroke-width="1.5"/>` + txt(30.5 + i * 31, 49, ch, 17, c.INK, 'middle', c.M); }); o += pop('cae_word', inner); }
+    else for (let i = 0; i < 5; i++) o += `<rect x="${17 + i * 31}" y="28" width="27" height="30" rx="7" fill="var(--soft)" opacity=".6"/>` + txt(30.5 + i * 31, 49, '?', 16, c.DIM);
+    for (let i = 0; i < 5; i++) o += `<line x1="${19 + i * 31}" y1="76" x2="${42 + i * 31}" y2="76" stroke="${c.DIM}" stroke-width="2" stroke-linecap="round"/>`;
+    [10, 9, 7].forEach((n, r) => { for (let i = 0; i < n; i++) o += `<rect x="${(188 - n * 17) / 2 + i * 17}" y="${90 + r * 21}" width="14" height="17" rx="4" fill="var(--peach)" stroke="var(--line)" stroke-width="1.2"/>`; });
+    return o;
+  }
+});
+
+/* ---- symbol keypad ---- */
+const SYM_POS = ['top_left', 'top_right', 'bottom_left', 'bottom_right'];
+const SYM_COLS = [['star', 'moon', 'circle', 'heart', 'plus', 'zigzag', 'square'], ['bullseye', 'star', 'triangle', 'moon', 'hexagon', 'cross', 'heart'], ['diamond', 'plus', 'hexagon', 'circle', 'square', 'triangle', 'cross']];
+function symShape(n, x, y, r, ink) {
+  const st = `fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"`, poly = (k, rot, rr = r, rr2 = null) => { const pts = []; for (let i = 0; i < (rr2 ? k * 2 : k); i++) { const R2 = rr2 && i % 2 ? rr2 : rr, a = rot + i * Math.PI * 2 / (rr2 ? k * 2 : k); pts.push(`${(x + R2 * Math.cos(a)).toFixed(1)},${(y + R2 * Math.sin(a)).toFixed(1)}`); } return pts.join(' '); };
+  switch (n) {
+    case 'circle': return `<circle cx="${x}" cy="${y}" r="${r}" ${st}/>`;
+    case 'bullseye': return `<circle cx="${x}" cy="${y}" r="${r}" ${st}/><circle cx="${x}" cy="${y}" r="${r * .35}" fill="${ink}"/>`;
+    case 'square': return `<rect x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" rx="2" ${st}/>`;
+    case 'triangle': return `<polygon points="${poly(3, -Math.PI / 2, r * 1.1)}" ${st}/>`;
+    case 'diamond': return `<polygon points="${poly(4, 0, r * 1.15)}" ${st}/>`;
+    case 'star': return `<polygon points="${poly(5, -Math.PI / 2, r * 1.15, r * .5)}" ${st}/>`;
+    case 'plus': return `<path d="M${x} ${y - r}V${y + r}M${x - r} ${y}H${x + r}" ${st}/>`;
+    case 'cross': return `<path d="M${x - r * .8} ${y - r * .8}L${x + r * .8} ${y + r * .8}M${x + r * .8} ${y - r * .8}L${x - r * .8} ${y + r * .8}" ${st}/>`;
+    case 'heart': return `<path d="M${x} ${y + r * .9}C${x - r * 1.7} ${y - r * .1} ${x - r * .8} ${y - r * 1.1} ${x} ${y - r * .35}C${x + r * .8} ${y - r * 1.1} ${x + r * 1.7} ${y - r * .1} ${x} ${y + r * .9}Z" ${st}/>`;
+    case 'moon': return `<path d="M${x + r * .3} ${y - r}A${r} ${r} 0 1 0 ${x + r * .3} ${y + r}A${r * .72} ${r * .72} 0 1 1 ${x + r * .3} ${y - r}Z" ${st}/>`;
+    case 'zigzag': return `<polyline points="${x - r},${y + r * .5} ${x - r * .5},${y - r * .5} ${x},${y + r * .5} ${x + r * .5},${y - r * .5} ${x + r},${y + r * .5}" ${st}/>`;
+    default: return `<polygon points="${poly(6, 0, r * 1.1)}" ${st}/>`;   // hexagon
+  }
+}
+def('sym', {
+  name: 'symbol panel', diff: 'medium', title: 'SYMBOLS', label: 'the symbol panel with four buttons showing symbols',
+  tapHint: 'tap a symbol to press it',
+  make() {
+    const col = R(3), syms = shuffle(SYM_COLS[col]).slice(0, 4), seq = SYM_COLS[col].filter(x => syms.includes(x)).map(x => syms.indexOf(x));
+    return { syms, col, seq, step: 0, lit: [false, false, false, false] };
+  },
+  sol: s => ({ type: 'press_symbol', position: SYM_POS[s.seq[s.step]] }),
+  ans: s => `column ${s.col + 1}: ${s.seq.map(i => s.syms[i]).join(', then ')}`,
+  view: (s, b) => ({ defused: b.solved.sym, buttons: { top_left: s.syms[0], top_right: s.syms[1], bottom_left: s.syms[2], bottom_right: s.syms[3] }, buttons_already_lit_green: SYM_POS.filter((_, i) => s.lit[i]) }),
+  tokens: () => ['sym_1', 'sym_2', 'sym_3', 'sym_4'],
+  rules: 'The symbol panel has four buttons in a 2 by 2 grid, each showing a symbol (star, moon, circle, heart, plus, zigzag, square, bullseye, triangle, hexagon, cross, diamond). When asked, describe each symbol in plain words. A button turns green when it was pressed in the right order. Never decide the order; only press the button the expert names, one at a time.',
+  types: ['press_symbol'], actDoc: '{"type":"press_symbol","position":"top_left"} (position: top_left, top_right, bottom_left or bottom_right)',
+  tokDoc: 'sym_1 to sym_4 (the symbol on top left, top right, bottom left, bottom right)',
+  tap: (x, y) => ({ type: 'press_symbol', position: SYM_POS[(x > 94 ? 1 : 0) + (y > 88 ? 2 : 0)] }),
+  act(a, s) {
+    const i = SYM_POS.indexOf(String(a.position || '').toLowerCase().trim().replace(/[\s-]+/g, '_')); if (i < 0) return note('There is no button there.');
+    if (s.lit[i]) return note('That button is already lit green.');
+    if (i === s.seq[s.step]) { s.lit[i] = true; s.step++; G.revealed.add('sym_' + (i + 1)); SFX.click(); return s.step === 4 ? solve('sym', 'All four symbols pressed in order. Symbol panel defused.') : note(`The ${s.syms[i]} button lit up green.`); }
+    s.step = 0; s.lit = [false, false, false, false];
+    return strike(`The ${s.syms[i]} button was pressed, but it was the wrong one. All buttons reset.`);
+  },
+  render(s, c) {
+    let o = ''; for (let i = 0; i < 4; i++) {
+      const x = 14 + (i % 2) * 88, y = 28 + (i >> 1) * 64, tok = 'sym_' + (i + 1), cx = x + 37, cy = y + 28;
+      o += `<rect x="${x}" y="${y}" width="74" height="56" rx="12" fill="${s.lit[i] ? '#b8ecd2' : 'var(--soft)'}" stroke="${s.lit[i] ? '#7fdcae' : 'var(--line)'}" stroke-width="2"/>`;
+      o += c.has(tok) ? c.pop(tok, symShape(s.syms[i], cx, cy, 13, c.INK)) : c.txt(cx, cy + 8, '?', 24, c.DIM);
+    }
+    return o;
+  }
+});
+
+/* ---- SQL join counter ---- */
+const SQL_JOINS = ['INNER', 'LEFT', 'RIGHT', 'FULL'];
+function sqlCount(a, b, j) {
+  let inner = 0, lo = 0, ro = 0;
+  for (let k = 1; k <= 7; k++) { const ma = a.filter(x => x === k).length, mb = b.filter(x => x === k).length; inner += ma * mb; if (!mb) lo += ma; if (!ma) ro += mb; }
+  return j === 'INNER' ? inner : j === 'LEFT' ? inner + lo : j === 'RIGHT' ? inner + ro : inner + lo + ro;
+}
+def('sql', {
+  name: 'join panel', diff: 'medium', title: 'JOIN', label: 'the join panel with two rows of keys and a keypad',
+  make() { for (;;) { const a = Array.from({ length: 5 }, () => RR(1, 6)), b = Array.from({ length: 5 }, () => RR(1, 6)), j = pick(SQL_JOINS), n = sqlCount(a, b, j); if (n >= 3 && n <= 14) return { a, b, j, n }; } },
+  sol: s => ({ type: 'enter_rows', value: s.n }),
+  ans: s => `${s.j} JOIN gives ${s.n} rows`,
+  view: (s, b) => ({ defused: b.solved.sql, table_A_keys_left_to_right: s.a, table_B_keys_left_to_right: s.b, join_type: s.j + ' JOIN', keypad: 'accepts a whole number' }),
+  tokens: () => ['sql_a', 'sql_b', 'sql_join'],
+  rules: 'The join panel shows two rows of five numbers: table A and table B (the join keys), a join type (INNER, LEFT, RIGHT or FULL) and a number keypad. When asked, read each row left to right exactly as shown and say the join type. Never count rows yourself; only enter a number when the expert tells you which.',
+  types: ['enter_rows'], actDoc: '{"type":"enter_rows","value":7} (a whole number)',
+  tokDoc: 'sql_a (all five keys of table A), sql_b (all five keys of table B), sql_join (the join type)',
+  act(a, s) {
+    const v = Number(a.value); if (!Number.isInteger(v)) return note('The keypad only accepts whole numbers.');
+    return v === s.n ? solve('sql', `${v} was entered. Join panel defused.`) : strike(`${v} was entered. Wrong row count.`);
+  },
+  render(s, c) {
+    let o = '';
+    [['A', 'sql_a', s.a, 28], ['B', 'sql_b', s.b, 62]].forEach(([L, t, arr, y]) => {
+      o += c.txt(14, y + 21, L, 12, c.DIM, 'start');
+      arr.forEach((k, i) => { o += `<rect x="${30 + i * 29}" y="${y}" width="25" height="28" rx="7" fill="var(--soft)" stroke="var(--line)" stroke-width="1.5"/>` + (c.has(t) ? c.txt(42.5 + i * 29, y + 20, String(k), 15, c.INK, 'middle', c.M) : c.txt(42.5 + i * 29, y + 20, '?', 14, c.DIM)); });
+    });
+    o += `<rect x="30" y="100" width="100" height="24" rx="12" fill="var(--peach)" stroke="var(--line)" stroke-width="1.5"/>` + (c.has('sql_join') ? c.pop('sql_join', c.txt(80, 116, s.j + ' JOIN', 12)) : c.txt(80, 117, '?', 14, c.DIM));
+    o += softBox(12, 130, 164, 22) + c.txt(22, 145, 'ROWS', 8.5, c.DIM, 'start') + c.txt(166, 146, '?', 14, c.DIM, 'end', c.M);
+    return o;
+  }
+});
+
+/* ---- data leakage ---- */
+const LEAK_BAD = ['SCALE', 'IMPUTE', 'SELECT', 'OVERSAMPLE'], LEAK_OK = ['LOAD', 'RENAME', 'SHUFFLE', 'DEDUPE'];
+def('leak', {
+  name: 'leakage panel', diff: 'medium', title: 'LEAKAGE', label: 'the leakage panel with a list of seven pipeline steps',
+  tapHint: 'tap a step to flag it',
+  make() {
+    const nb = pick([1, 2, 3]), np = 4 - nb, bad = pick(LEAK_BAD), others = shuffle(LEAK_OK), spare = shuffle(LEAK_BAD.filter(x => x !== bad));
+    const pre = shuffle([bad, ...others.slice(0, nb - 1)]);
+    const post = []; for (let i = 0; i < np; i++) post.push(i === 0 && Math.random() < .7 ? spare[0] : others[nb - 1 + i]);
+    const steps = [...pre, 'SPLIT', ...post, 'TRAIN', 'TEST'];
+    return { steps, ans: steps.indexOf(bad) };
+  },
+  sol: s => ({ type: 'flag_step', index: s.ans + 1 }),
+  ans: s => `step ${s.ans + 1} (${s.steps[s.ans]})`,
+  view: (s, b) => ({ defused: b.solved.leak, steps_top_to_bottom: s.steps }),
+  tokens: () => ['leak_steps'],
+  rules: 'The leakage panel lists seven pipeline steps from top to bottom (1 = top). When asked, read all seven steps in order, top to bottom, exactly as written. Never say which step is wrong; only flag the step number the expert tells you.',
+  types: ['flag_step'], actDoc: '{"type":"flag_step","index":3} (step number 1 to 7, 1 = top)',
+  tokDoc: 'leak_steps (all seven steps from top to bottom)',
+  tap: (x, y) => ({ type: 'flag_step', index: Math.floor((y - 25) / 18) + 1 }),
+  act(a, s) {
+    const i = Math.round(Number(a.index)); if (!(i >= 1 && i <= 7)) return note('There is no step with that number.');
+    return i - 1 === s.ans ? solve('leak', `Step ${i} (${s.steps[i - 1]}) was flagged. Leakage panel defused.`) : strike(`Step ${i} (${s.steps[i - 1]}) was flagged, but it was not the leak.`);
+  },
+  render(s, c) {
+    let o = ''; s.steps.forEach((st, i) => { const y = 25 + i * 18; o += softBox(10, y, 168, 16, 6) + `<circle cx="22" cy="${y + 8}" r="6" fill="var(--peach)"/>` + c.txt(22, y + 11.5, String(i + 1), 8) + (c.has('leak_steps') ? c.txt(36, y + 11.5, st, 10.5, c.INK, 'start', c.M) : c.txt(36, y + 11.5, '?', 10, c.DIM, 'start')); });
+    return o;
+  }
+});
+
+/* ---- Ohm's law ---- */
+const OHM_R = [100, 200, 300, 400, 600, 900], OHM_V = [6, 9, 12];
+const ohmI = (v, r1, r2, mode) => 1000 * v / (mode === 'series' ? r1 + r2 : r1 * r2 / (r1 + r2));
+def('ohm', {
+  name: 'ohm panel', diff: 'medium', title: 'OHM', label: 'the Ohm panel with a battery, two resistors and four current buttons',
+  make() {
+    for (;;) {
+      const v = pick(OHM_V), r1 = pick(OHM_R), r2 = pick(OHM_R), mode = pick(['series', 'parallel']), good = Math.round(ohmI(v, r1, r2, mode));
+      const cand = [ohmI(v, r1, r2, mode === 'series' ? 'parallel' : 'series'), 1000 * v / r1, 1000 * v / r2, good * 2, good / 2, good * 1.5].map(Math.round);
+      const opts = [good]; for (const x of shuffle(cand)) if (x > 0 && opts.every(o => Math.abs(o - x) >= 4) && opts.length < 4) opts.push(x);
+      if (opts.length < 4) continue;
+      const o = shuffle(opts); return { v, r1, r2, mode, opts: o, ans: o.indexOf(good) };
+    }
+  },
+  sol: s => ({ type: 'choose_current', letter: LETTERS4[s.ans] }),
+  ans: s => `${LETTERS4[s.ans]} = ${s.opts[s.ans]} mA`,
+  view: (s, b) => ({ defused: b.solved.ohm, battery_volts: s.v, resistor_1_ohms: s.r1, resistor_2_ohms: s.r2, wiring: s.mode === 'series' ? 'the two resistors sit one after the other on the same wire' : 'the two resistors sit side by side on two separate branches', buttons_mA: { A: s.opts[0], B: s.opts[1], C: s.opts[2], D: s.opts[3] } }),
+  tokens: () => ['ohm_v', 'ohm_r1', 'ohm_r2', 'ohm_mode', 'ohm_a', 'ohm_b', 'ohm_c', 'ohm_d'],
+  rules: 'The Ohm panel shows a battery (with a voltage), two resistors (each with a value in ohms) wired either one after the other on the same wire, or side by side on two separate branches, and four buttons A to D showing currents in mA. When asked, say the voltage, each resistor value and how the resistors are wired, exactly as in the secret state. Never calculate anything; only press the letter the expert names.',
+  types: ['choose_current'], actDoc: '{"type":"choose_current","letter":"C"} (letter A to D)',
+  tokDoc: 'ohm_v (battery volts), ohm_r1 and ohm_r2 (the resistor values), ohm_mode (one after the other or side by side), ohm_a to ohm_d (that button\'s current)',
+  act(a, s) {
+    const i = letterIdx(a); if (i < 0) return note('There is no button with that letter.');
+    return i === s.ans ? solve('ohm', `Button ${LETTERS4[i]} (${s.opts[i]} mA) was pressed. Ohm panel defused.`) : strike(`Button ${LETTERS4[i]} (${s.opts[i]} mA) was pressed. Wrong current.`);
+  },
+  render(s, c) {
+    const { has, txt, pop } = c, I = c.INK; let o = `<g stroke="${I}" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M16 32V55M16 63V92H172V32H16"/><path d="M7 55H25" stroke-width="3"/><path d="M11 63H21" stroke-width="3"/></g>` + txt(36, 62, has('ohm_v') ? s.v + 'V' : '?V', 10, has('ohm_v') ? I : c.DIM, 'start');
+    const res = (x, y, t, v) => `<rect x="${x - 15}" y="${y - 7}" width="30" height="14" rx="4" fill="#f0e2c4" stroke="${I}" stroke-width="1.8"/>` + (has(t) ? txt(x, y + 3, v + 'Ω', 8.5, '#4b4468') : txt(x, y + 4, '?', 9, c.DIM));
+    if (has('ohm_mode')) o += pop('ohm_mode', s.mode === 'series' ? res(76, 32, 'ohm_r1', s.r1) + res(132, 32, 'ohm_r2', s.r2)
+      : `<g stroke="${I}" stroke-width="2.2" fill="none"><path d="M78 32V50M78 74V92M132 32V50M132 74V92"/></g>` + res(78, 62, 'ohm_r1', s.r1) + res(132, 62, 'ohm_r2', s.r2));
+    else o += `<rect x="60" y="46" width="86" height="32" rx="10" fill="none" stroke="${c.DIM}" stroke-width="1.5" stroke-dasharray="4 3"/>` + txt(103, 67, '?', 16, c.DIM);
+    LETTERS4.forEach((L, i) => { o += letterBtn(c, 'ohm_' + L.toLowerCase(), L, s.opts[i] + ' mA', 6 + (i % 2) * 92, 102 + (i >> 1) * 28, 84, 23, 10.5, c.M); });
+    return o;
+  }
+});
+
+/* ===== HARD ===== */
+
+/* ---- PWM waveform ---- */
+def('pwm', {
+  name: 'PWM panel', diff: 'hard', title: 'PWM', label: 'the PWM panel with a square wave, a supply voltage tag and a keypad',
+  make() {
+    const p = pick([4, 5, 10]), h = pick(p === 4 ? [1, 3] : p === 5 ? [1, 2, 3, 4] : [2, 3, 4, 6, 7, 8]), vcc = pick([3.3, 5]), pol = pick(['HIGH', 'LOW']);
+    return { p, h, vcc, pol, v: vcc * (pol === 'HIGH' ? h : p - h) / p, wave: Array.from({ length: 20 }, (_, i) => (i % p) < h ? 1 : 0) };
+  },
+  sol: s => ({ type: 'enter_voltage', value: +s.v.toFixed(2) }),
+  ans: s => `${s.v.toFixed(2)} V (supply ${s.vcc} V, ACTIVE ${s.pol}, high ${s.h} of ${s.p})`,
+  view: (s, b) => ({ defused: b.solved.pwm, supply_volts: s.vcc, tag_on_panel: 'ACTIVE ' + s.pol, wave_20_time_slots_left_to_right: s.wave.map(x => x ? 'H' : 'L').join(''), note: 'the wave repeats; each slot is one time slot; H = line is up, L = line is down', keypad: 'accepts a number, decimals allowed' }),
+  tokens: () => ['pwm_wave', 'pwm_vcc', 'pwm_pol'],
+  rules: 'The PWM panel shows a square wave across 20 equal time slots (the line is either up = H or down = L in each slot), a supply voltage tag (VCC), an ACTIVE HIGH or ACTIVE LOW tag, and a number keypad. When asked, describe the wave slot by slot or in runs (for example "up for 2 slots, down for 3 slots, and that repeats"), and read both tags exactly. Never work out the answer; only type a number when the expert tells you which.',
+  types: ['enter_voltage'], actDoc: '{"type":"enter_voltage","value":1.3} (a number, decimals allowed)',
+  tokDoc: 'pwm_wave (the whole wave), pwm_vcc (the supply voltage), pwm_pol (ACTIVE HIGH or ACTIVE LOW)',
+  act(a, s) {
+    const v = Number(a.value); if (!Number.isFinite(v)) return note('The keypad only accepts numbers.');
+    return Math.abs(v - s.v) <= .06 ? solve('pwm', `${v} V was entered. PWM panel defused.`) : strike(`${v} V was entered. Wrong average voltage.`);
+  },
+  render(s, c) {
+    const { has, txt, pop } = c, I = c.INK, w = 164 / 20; let o = '';
+    for (let i = 0; i <= 20; i++) o += `<line x1="${12 + i * w}" y1="${i % 5 ? 78 : 76}" x2="${12 + i * w}" y2="82" stroke="${c.DIM}" stroke-width="1"/>`;
+    if (has('pwm_wave')) { const pts = []; s.wave.forEach((x, i) => { const y = x ? 36 : 68; pts.push(`${12 + i * w},${y}`, `${12 + (i + 1) * w},${y}`); }); o += pop('pwm_wave', `<polyline points="${pts.join(' ')}" fill="none" stroke="${I}" stroke-width="2.4" stroke-linejoin="round"/>`); }
+    else o += `<line x1="12" y1="52" x2="176" y2="52" stroke="${c.DIM}" stroke-width="2" stroke-dasharray="5 4"/>` + txt(94, 48, '?', 14, c.DIM);
+    o += `<rect x="10" y="88" width="82" height="20" rx="10" fill="var(--peach)" stroke="var(--line)" stroke-width="1.5"/>` + (has('pwm_vcc') ? pop('pwm_vcc', txt(51, 102, `VCC ${s.vcc}V`, 10.5)) : txt(51, 103, 'VCC ?', 10.5, c.DIM));
+    o += `<rect x="96" y="88" width="82" height="20" rx="10" fill="var(--peach)" stroke="var(--line)" stroke-width="1.5"/>` + (has('pwm_pol') ? pop('pwm_pol', txt(137, 102, 'ACTIVE ' + s.pol, 9.5)) : txt(137, 103, 'ACTIVE ?', 9.5, c.DIM));
+    o += softBox(12, 114, 164, 22) + txt(22, 129, 'AVG', 8.5, c.DIM, 'start') + txt(166, 130, '? V', 14, c.DIM, 'end', c.M);
+    return o;
+  }
+});
+
+/* ---- loss curves ---- */
+const LOSS_FIX = { zig: 'lower_lr', over: 'regularise', under: 'bigger_model', more: 'train_longer' };
+const LOSS_LABEL = { regularise: 'REGULARISE', bigger_model: 'BIGGER MODEL', lower_lr: 'LOWER LR', train_longer: 'TRAIN LONGER' };
+const LOSS_TEXT = {
+  zig: ['training loss: jumps up and down in a jagged zig-zag, going up a bit on average', 'validation loss: also zig-zags up and down the same jagged way'],
+  over: ['training loss: falls smoothly and ends very low, close to the bottom', 'validation loss: falls at first, bottoms out around the middle, then climbs back up towards the end'],
+  under: ['training loss: starts high and barely moves, a flat line that stays high up the chart', 'validation loss: also flat and high up the chart, a little above the training line'],
+  more: ['training loss: falls smoothly and is still going down at the last epoch, ending around the middle of the chart', 'validation loss: falls smoothly just above the training line and is also still going down at the end']
+};
+function lossCurves(t) {
+  const n = 12, r = () => Math.random(), cl = x => Math.min(.97, Math.max(.04, x)), tr = [], va = [];
+  if (t === 'zig') { const a = .16 + r() * .08, b = .5 + r() * .15; for (let i = 0; i < n; i++) { const z = i % 2 ? 1 : -1; tr.push(cl(b + i * .008 + z * a * (.9 + r() * .2))); va.push(cl(b + .06 + i * .008 + z * a * (.9 + r() * .2))); } }
+  else if (t === 'over') { const k = .4 + r() * .12, i0 = 4 + R(2), g = .05 + r() * .02; for (let i = 0; i < n; i++) { tr.push(cl(.05 + .85 * Math.exp(-k * i))); const v4 = .3 + .62 * Math.exp(-.55 * i0); va.push(cl(i <= i0 ? .3 + .62 * Math.exp(-.55 * i) : v4 + (i - i0) * g)); } }
+  else if (t === 'under') { const k = .35 + r() * .2, f = .76 + r() * .06; for (let i = 0; i < n; i++) { tr.push(cl(f + .18 * Math.exp(-k * i))); va.push(cl(f + .05 + .16 * Math.exp(-k * i))); } }
+  else { const k = .13 + r() * .03; for (let i = 0; i < n; i++) { tr.push(cl(.27 + .68 * Math.exp(-k * i))); va.push(cl(.31 + .66 * Math.exp(-k * i))); } }
+  return { tr, va };
+}
+def('loss', {
+  name: 'loss panel', diff: 'easy', title: 'LOSS', label: 'the loss panel with a chart of two curves and four fix buttons',
+  make() { const t = pick(Object.keys(LOSS_FIX)); return { t, ...lossCurves(t) }; },
+  sol: s => ({ type: 'apply_fix', fix: LOSS_FIX[s.t] }),
+  ans: s => LOSS_FIX[s.t],
+  view: (s, b) => ({ defused: b.solved.loss, chart: 'loss (low is good) against epochs, left to right', curves: LOSS_TEXT[s.t], buttons: ['REGULARISE', 'BIGGER MODEL', 'LOWER LR', 'TRAIN LONGER'] }),
+  tokens: () => ['loss_train', 'loss_val'],
+  rules: 'The loss panel shows a chart with two curves over 12 epochs (left to right): a solid training curve and a dashed validation curve (low = good, high = bad), plus four buttons: REGULARISE, BIGGER MODEL, LOWER LR and TRAIN LONGER. When asked, describe each curve in plain words exactly as in the secret state (its shape, whether it is jagged, where it ends, whether it is still going down). Never say what is wrong or which fix to use; only press the button the expert names.',
+  types: ['apply_fix'], actDoc: '{"type":"apply_fix","fix":"lower_lr"} (fix: regularise, bigger_model, lower_lr or train_longer)',
+  tokDoc: 'loss_train (the solid training curve described), loss_val (the dashed validation curve described)',
+  act(a, s) {
+    const f = String(a.fix || '').toLowerCase().trim().replace(/[\s-]+/g, '_'); if (!LOSS_LABEL[f]) return note('There is no button for that fix.');
+    return f === LOSS_FIX[s.t] ? solve('loss', `${LOSS_LABEL[f]} was pressed. Loss panel defused.`) : strike(`${LOSS_LABEL[f]} was pressed. That does not fix this chart.`);
+  },
+  render(s, c) {
+    const { has, txt, pop } = c, I = c.INK, X = i => 20 + i * 14.5, Y = v => 94 - v * 62; let o = `<rect x="12" y="24" width="164" height="76" rx="9" fill="var(--soft)" stroke="var(--line)" stroke-width="1.5"/><path d="M18 30V96H172" fill="none" stroke="${c.DIM}" stroke-width="1.5"/>`;
+    const line = (arr, col, dash) => `<polyline points="${arr.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ')}" fill="none" stroke="${col}" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"${dash ? ' stroke-dasharray="5 3"' : ''}/>`;
+    o += has('loss_train') ? pop('loss_train', line(s.tr, I, false)) : txt(60, 66, '?', 16, c.DIM);
+    o += has('loss_val') ? pop('loss_val', line(s.va, '#ff8a5c', true)) : txt(130, 66, '?', 16, c.DIM);
+    o += txt(176, 109, 'epochs →', 7, c.DIM, 'end') + `<line x1="14" y1="107" x2="26" y2="107" stroke="${I}" stroke-width="2.3"/>` + txt(29, 109.5, 'train', 7, c.DIM, 'start') + `<line x1="56" y1="107" x2="68" y2="107" stroke="#ff8a5c" stroke-width="2.3" stroke-dasharray="4 2"/>` + txt(71, 109.5, 'validation', 7, c.DIM, 'start');
+    Object.values(LOSS_LABEL).forEach((l, i) => { o += `<rect x="${6 + (i % 2) * 91}" y="${115 + (i >> 1) * 20}" width="85" height="17" rx="7" fill="var(--peach)" stroke="var(--line)" stroke-width="1.3"/>` + txt(48.5 + (i % 2) * 91, 127 + (i >> 1) * 20, l, 8.5); });
+    return o;
+  }
+});
+
+/* ---- Morse lamp ---- */
+const MORSE = { A: '.-', B: '-...', C: '-.-.', D: '-..', E: '.', F: '..-.', G: '--.', H: '....', I: '..', J: '.---', K: '-.-', L: '.-..', M: '--', N: '-.', O: '---', P: '.--.', Q: '--.-', R: '.-.', S: '...', T: '-', U: '..-', V: '...-', W: '.--', X: '-..-', Y: '-.--', Z: '--..' };
+const MOR_WORDS = ['SUN', 'RED', 'NET', 'OAK', 'ART', 'TEN', 'AIM', 'RUN', 'DEN', 'MAN', 'SEA', 'TAN', 'NUT', 'EAR', 'TIN', 'SIT', 'RAM', 'DOT', 'ANT', 'USE'];
+const morCode = w => [...w].map(ch => MORSE[ch]);
+const morLamp = (code, x, y, r, c) => {   // the lamp blinks in the defuser's view (SMIL), on a 0.4 s unit
+  const u = .4, seg = []; code.forEach((g, gi) => { [...g].forEach((sy, si) => { seg.push([1, sy === '.' ? 1 : 3]); seg.push([0, si < g.length - 1 ? 1 : (gi < code.length - 1 ? 3 : 7)]); }); });
+  const tot = seg.reduce((a, b) => a + b[1], 0); let t = 0; const kt = [], vals = []; seg.forEach(([on, d]) => { kt.push((t / tot).toFixed(4)); vals.push(on); t += d; });
+  return `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--soft)" stroke="${c.INK}" stroke-width="2.5"/><circle cx="${x}" cy="${y}" r="${r - 1.5}" fill="#ffd95e" opacity="0"><animate attributeName="opacity" calcMode="discrete" values="${vals.join(';')}" keyTimes="${kt.join(';')}" dur="${(tot * u).toFixed(2)}s" repeatCount="indefinite"/></circle>`;
+};
+def('mor', {
+  name: 'lamp panel', diff: 'medium', title: 'LAMP', label: 'the lamp panel with a blinking lamp and four word buttons',
+  make() { const w = pick(MOR_WORDS), o = shuffle([w, ...shuffle(MOR_WORDS.filter(x => x !== w)).slice(0, 3)]); return { w, opts: o, ans: o.indexOf(w) }; },
+  sol: s => ({ type: 'choose_word', letter: LETTERS4[s.ans] }),
+  ans: s => `${morCode(s.w).join(' / ')} = ${s.w} (button ${LETTERS4[s.ans]})`,
+  view: (s, b) => ({ defused: b.solved.mor, lamp_pattern: morCode(s.w).join(' / '), how_to_describe: 'a dot (.) is a SHORT flash, a dash (-) is a LONG flash; " / " is a longer pause between groups; the whole pattern then repeats after a very long pause', buttons: { A: s.opts[0], B: s.opts[1], C: s.opts[2], D: s.opts[3] } }),
+  tokens: () => ['mor_pattern', 'mor_a', 'mor_b', 'mor_c', 'mor_d'],
+  rules: 'The lamp panel has one lamp that blinks a repeating pattern of short and long flashes, with a longer pause between groups, and four buttons A to D each showing a three-letter word. When asked, describe the flashes in order using "short" and "long" and say where the pauses between groups are, exactly as in the secret state. Read the button words when asked. Never decode the pattern; only press the letter the expert names.',
+  types: ['choose_word'], actDoc: '{"type":"choose_word","letter":"B"} (letter A to D)',
+  tokDoc: 'mor_pattern (the whole flash pattern with its pauses), mor_a to mor_d (that button\'s word)',
+  act(a, s) {
+    const i = letterIdx(a); if (i < 0) return note('There is no button with that letter.');
+    return i === s.ans ? solve('mor', `Button ${LETTERS4[i]} (${s.opts[i]}) was pressed. Lamp panel defused.`) : strike(`Button ${LETTERS4[i]} (${s.opts[i]}) was pressed. Wrong word.`);
+  },
+  render(s, c) {
+    const code = morCode(s.w); let o = '';
+    if (c.live) o += morLamp(code, 34, 50, 15, c) + c.txt(112, 55, 'watch the lamp', 10, c.DIM);
+    else {
+      const known = c.has('mor_pattern'); o += `<circle cx="34" cy="50" r="15" fill="${known ? '#ffe9a0' : 'var(--soft)'}" stroke="${c.INK}" stroke-width="2.5"/>`;
+      if (known) {
+        const sy = code.map(g => [...g]), widths = sy.map(g => g.reduce((a, x) => a + (x === '.' ? 5 : 14), 0) + (g.length - 1) * 4), tot = widths.reduce((a, b) => a + b, 0) + (code.length - 1) * 10, k = Math.min(1, 118 / tot);
+        let x = 58, inner = ''; sy.forEach((g, gi) => { g.forEach((ch, si) => { const w = (ch === '.' ? 5 : 14) * k; inner += ch === '.' ? `<circle cx="${(x + w / 2).toFixed(1)}" cy="50" r="${(2.7 * k).toFixed(1)}" fill="${c.INK}"/>` : `<rect x="${x.toFixed(1)}" y="${50 - 2.7 * k}" width="${w.toFixed(1)}" height="${(5.4 * k).toFixed(1)}" rx="${(2.7 * k).toFixed(1)}" fill="${c.INK}"/>`; x += w + 4 * k; }); x += 6 * k; });
+        o += c.pop('mor_pattern', inner);
+      } else o += c.txt(110, 56, '?', 18, c.DIM);
+    }
+    LETTERS4.forEach((L, i) => { o += letterBtn(c, 'mor_' + L.toLowerCase(), L, s.opts[i], 6 + (i % 2) * 92, 80 + (i >> 1) * 38, 84, 30, 14, c.M); });
+    return o;
+  }
+});
+
+/* ===== GRIEF ===== */
+
+/* ---- cosine similarity ---- */
+const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cosSim = (a, b) => dot3(a, b) / Math.sqrt(dot3(a, a) * dot3(b, b));
+def('cos', {
+  name: 'vector panel', diff: 'grief', title: 'VECTORS', label: 'the vector panel with a query vector and four candidate vectors',
+  make() {
+    for (;;) {
+      const v = () => Array.from({ length: 3 }, () => R(10)), q = v(), cs = [v(), v(), v(), v()];
+      if ([q, ...cs].some(x => dot3(x, x) === 0)) continue;
+      const sims = cs.map(x => cosSim(q, x)), sorted = [...sims].sort((a, b) => b - a);
+      if (sorted[0] - sorted[1] >= .04) return { q, cs, ans: sims.indexOf(sorted[0]) };
+    }
+  },
+  sol: s => ({ type: 'choose_vector', letter: LETTERS4[s.ans] }),
+  ans: s => `${LETTERS4[s.ans]} (cos = ${cosSim(s.q, s.cs[s.ans]).toFixed(3)})`,
+  view: (s, b) => ({ defused: b.solved.cos, query_Q: s.q, A: s.cs[0], B: s.cs[1], C: s.cs[2], D: s.cs[3] }),
+  tokens: () => ['cos_q', 'cos_a', 'cos_b', 'cos_c', 'cos_d'],
+  rules: 'The vector panel shows a query vector Q and four candidate vectors A to D, each with three numbers, and four answer buttons A to D. When asked, read the three numbers of each vector in order, exactly as shown. Never compare or calculate anything; only press the letter the expert names.',
+  types: ['choose_vector'], actDoc: '{"type":"choose_vector","letter":"C"} (letter A to D)',
+  tokDoc: 'cos_q (the three numbers of Q), cos_a to cos_d (the three numbers of that vector)',
+  act(a, s) {
+    const i = letterIdx(a); if (i < 0) return note('There is no button with that letter.');
+    return i === s.ans ? solve('cos', `Button ${LETTERS4[i]} was pressed. Vector panel defused.`) : strike(`Button ${LETTERS4[i]} was pressed. That vector is not the most similar.`);
+  },
+  render(s, c) {
+    const { has, txt, pop } = c; let o = `<rect x="10" y="24" width="168" height="26" rx="10" fill="var(--lav)" stroke="var(--line)" stroke-width="1.5"/>` + txt(24, 41, 'Q', 12, c.INK) + (has('cos_q') ? pop('cos_q', txt(104, 42, `(${s.q.join(', ')})`, 13, c.INK, 'middle', c.M)) : txt(104, 43, '(?, ?, ?)', 12, c.DIM, 'middle', c.M));
+    LETTERS4.forEach((L, i) => { const y = 56 + i * 24, t = 'cos_' + L.toLowerCase(); o += softBox(10, y, 168, 20, 8) + `<circle cx="24" cy="${y + 10}" r="7" fill="var(--peach)"/>` + txt(24, y + 13.5, L, 9.5) + (has(t) ? pop(t, txt(104, y + 14.5, `(${s.cs[i].join(', ')})`, 12, c.INK, 'middle', c.M)) : txt(104, y + 15, '(?, ?, ?)', 11, c.DIM, 'middle', c.M)); });
+    return o;
+  }
+});
+
+/* ---- ETL order (the right order depends on the serial number and the CAR indicator) ---- */
+const ETL_STAGES = ['EXTRACT', 'VALIDATE', 'TRANSFORM', 'LOAD', 'MONITOR'];
+function etlTarget(b) {
+  let t = (+b.serial.slice(-1)) % 2 === 0 ? ['EXTRACT', 'VALIDATE', 'TRANSFORM', 'LOAD', 'MONITOR'] : ['EXTRACT', 'LOAD', 'VALIDATE', 'TRANSFORM', 'MONITOR'];
+  if (b.carLit) t = ['MONITOR', ...t.filter(x => x !== 'MONITOR')];
+  return t;
+}
+def('etl', {
+  name: 'ETL panel', diff: 'grief', title: 'ETL', label: 'the ETL panel with five stacked stage cards and a SUBMIT button',
+  tapHint: 'tap two cards to swap them',
+  make(b) { const tg = b ? etlTarget(b).join() : ''; let cards; do { cards = shuffle(ETL_STAGES); } while (cards.join() === tg); return { cards, sel: null }; },
+  sol: (s, b) => { const t = etlTarget(b); if (s.cards.join() === t.join()) return { type: 'submit_order' }; const i = s.cards.findIndex((x, k) => x !== t[k]), j = s.cards.indexOf(t[i]); return { type: 'swap_cards', first: i + 1, second: j + 1 }; },
+  ans: (s, b) => etlTarget(b).join(' > '),
+  view: (s, b) => ({ defused: b.solved.etl, cards_top_to_bottom: s.cards, controls: 'you can swap two cards by position (1 = top) and press SUBMIT' }),
+  tokens: () => ['etl_cards'],
+  rules: 'The ETL panel shows five stage cards stacked from top to bottom (1 = top) and a SUBMIT button. When asked, read the five card names from top to bottom. You can swap two cards and press SUBMIT. Never work out the right order; only swap or submit when the expert tells you exactly what to do, and tell them the new order after a swap if asked.',
+  types: ['swap_cards', 'submit_order', 'select_card'], actDoc: '{"type":"swap_cards","first":1,"second":3} (swap the cards at those positions, 1 = top) / {"type":"submit_order"}',
+  tokDoc: 'etl_cards (all five cards from top to bottom)',
+  tap: (x, y) => y >= 130 && x >= 58 && x <= 130 ? { type: 'submit_order' } : (y >= 24 && y < 128 ? { type: 'select_card', index: Math.floor((y - 24) / 21) + 1 } : null),
+  act(a, s, b) {
+    if (a.type === 'submit_order') { const t = etlTarget(b); return s.cards.join() === t.join() ? solve('etl', 'The order was submitted. ETL panel defused.') : strike('The order was submitted, but it was wrong.'); }
+    const i = Math.round(Number(a.type === 'select_card' ? a.index : a.first)), j = Math.round(Number(a.second));
+    if (a.type === 'select_card') {
+      if (!(i >= 1 && i <= 5)) return;
+      if (s.sel === null) { s.sel = i - 1; return; }
+      if (s.sel === i - 1) { s.sel = null; return; }
+      const k = s.sel; s.sel = null; [s.cards[k], s.cards[i - 1]] = [s.cards[i - 1], s.cards[k]]; SFX.click(); return;
+    }
+    if (!(i >= 1 && i <= 5 && j >= 1 && j <= 5) || i === j) return note('Those two positions cannot be swapped.');
+    [s.cards[i - 1], s.cards[j - 1]] = [s.cards[j - 1], s.cards[i - 1]]; s.sel = null; G.revealed.add('etl_cards'); SFX.click();
+    return note(`Cards ${i} and ${j} were swapped. The order is now: ${s.cards.join(', ')}.`);
+  },
+  render(s, c) {
+    let o = ''; s.cards.forEach((n, i) => { const y = 25 + i * 21; o += `<rect x="12" y="${y}" width="164" height="18" rx="7" fill="${s.sel === i ? 'var(--lav)' : 'var(--soft)'}" stroke="${s.sel === i ? c.INK : 'var(--line)'}" stroke-width="${s.sel === i ? 2 : 1.5}"/><circle cx="25" cy="${y + 9}" r="6" fill="var(--peach)"/>` + c.txt(25, y + 12.3, String(i + 1), 8) + (c.has('etl_cards') ? c.txt(40, y + 12.5, n, 10.5, c.INK, 'start', c.M) : c.txt(40, y + 13, '?', 10, c.DIM, 'start')); });
+    return o + `<rect x="58" y="132" width="72" height="19" rx="9.5" fill="var(--sun)"/>` + c.txt(94, 145, 'SUBMIT', 10);
+  }
+});
+
+/* ---- pin wiring ---- */
+const PIN_HEADER = ['3V3', '5V', 'GND', 'G2', 'G4', 'G5', 'G12', 'G13', 'G14'];
+const PIN_SENS = { 'BUZZER': { vcc: '5V', sig: 'G2' }, 'DHT11': { vcc: '3V3', sig: 'G4' }, 'LED STRIP': { vcc: '5V', sig: 'G5' }, 'SERVO': { vcc: '5V', sig: 'G12' }, 'RFID': { vcc: '3V3', sig: 'G13' }, 'LIGHT SENSOR': { vcc: '3V3', sig: 'G14' } };
+const pinY = k => 30 + k * 14, portY = (i, l) => 26 + i * 62 + (l === 'vcc' ? 29 : 44);
+def('pin', {
+  name: 'pins panel', diff: 'hard', title: 'PINS', label: 'the pins panel with two sensor tiles and a column of nine labelled pins',
+  tapHint: 'tap a port, then tap a pin',
+  make() { const n = shuffle(Object.keys(PIN_SENS)).slice(0, 2); return { sens: n, conn: [{ vcc: null, sig: null }, { vcc: null, sig: null }], sel: null }; },
+  sol: s => { for (let i = 0; i < 2; i++) for (const l of ['vcc', 'sig']) if (!s.conn[i][l]) return { type: 'connect', sensor: i + 1, line: l, pin: PIN_SENS[s.sens[i]][l] }; return null; },
+  ans: s => s.sens.map((n, i) => `${n}: VCC ${PIN_SENS[n].vcc}, SIG ${PIN_SENS[n].sig}`).join(' | '),
+  view: (s, b) => ({ defused: b.solved.pin, sensor_1_top_tile: s.sens[0], sensor_2_bottom_tile: s.sens[1], pins_top_to_bottom: PIN_HEADER, connections_made_so_far: s.conn }),
+  tokens: () => ['pin_s1', 'pin_s2', 'pin_header'],
+  rules: 'The pins panel has two sensor tiles on the left (each with a VCC port and a SIG port) and a column of nine labelled pins on the right (3V3, 5V, GND, G2, G4, G5, G12, G13, G14, top to bottom). When asked, read the sensor names exactly and the pin labels from top to bottom. A correct connection stays drawn; a wrong one is a strike. Never choose which pin; only connect what the expert tells you.',
+  types: ['connect', 'select_port'], actDoc: '{"type":"connect","sensor":1,"line":"vcc","pin":"3V3"} (sensor 1 = top tile, 2 = bottom tile; line: vcc or sig; pin exactly as printed)',
+  tokDoc: 'pin_s1 (name of the top sensor), pin_s2 (name of the bottom sensor), pin_header (all nine pin labels)',
+  tap(x, y, s) {
+    for (let i = 0; i < 2; i++) for (const l of ['vcc', 'sig']) if (Math.hypot(x - 80, y - portY(i, l)) < 11) return { type: 'select_port', sensor: i + 1, line: l };
+    const k = Math.round((y - 30) / 14); if (s.sel && x > 100 && k >= 0 && k < 9) return { type: 'connect', sensor: s.sel.sensor, line: s.sel.line, pin: PIN_HEADER[k] };
+    return null;
+  },
+  act(a, s) {
+    const i = Math.round(Number(a.sensor)) - 1, l = String(a.line || '').toLowerCase().trim();
+    if (!(i === 0 || i === 1) || !['vcc', 'sig'].includes(l)) return note('There is no such sensor port.');
+    if (a.type === 'select_port') { s.sel = { sensor: i + 1, line: l }; return; }
+    const pin = String(a.pin || '').toUpperCase().trim().replace(/^GPIO\s*/, 'G'); if (!PIN_HEADER.includes(pin)) return note('There is no pin with that label.');
+    if (s.conn[i][l]) return note(`Sensor ${i + 1} ${l.toUpperCase()} is already connected.`);
+    s.sel = null;
+    if (PIN_SENS[s.sens[i]][l] !== pin) return strike(`${s.sens[i]} ${l.toUpperCase()} was connected to ${pin}. Wrong pin.`);
+    s.conn[i][l] = pin; SFX.click();
+    if (s.conn.every(c => c.vcc && c.sig)) return solve('pin', 'All four connections are correct. Pins panel defused.');
+    return note(`${s.sens[i]} ${l.toUpperCase()} is now connected to ${pin}.`);
+  },
+  render(s, c) {
+    const { has, txt } = c, I = c.INK; let o = '';
+    for (let i = 0; i < 2; i++) {
+      const y = 26 + i * 62, nm = s.sens[i], tk = 'pin_s' + (i + 1);
+      o += `<rect x="6" y="${y}" width="68" height="52" rx="10" fill="var(--soft)" stroke="var(--line)" stroke-width="1.8"/>`;
+      o += has(tk) ? txt(40, y + 14, nm, 9.5, I, 'middle', c.F).replace('<text ', `<text${fixLen(nm, 60, 9.5)} `) : txt(40, y + 15, '?', 12, c.DIM);
+      for (const l of ['vcc', 'sig']) { const py = portY(i, l); o += txt(58, py + 3, l.toUpperCase(), 7, c.DIM, 'end') + `<circle cx="80" cy="${py}" r="4.5" fill="${s.conn[i][l] ? '#7fdcae' : s.sel && s.sel.sensor === i + 1 && s.sel.line === l ? 'var(--sun)' : 'var(--card)'}" stroke="${I}" stroke-width="1.8"/>`; }
+    }
+    PIN_HEADER.forEach((p, k) => { o += `<circle cx="126" cy="${pinY(k)}" r="4" fill="var(--card)" stroke="${I}" stroke-width="1.6"/>` + (has('pin_header') ? txt(136, pinY(k) + 3, p, 8.5, I, 'start', c.M) : txt(136, pinY(k) + 3, '?', 8.5, c.DIM, 'start')); });
+    s.conn.forEach((cn, i) => ['vcc', 'sig'].forEach(l => { if (cn[l]) o += `<line x1="84.5" y1="${portY(i, l)}" x2="122" y2="${pinY(PIN_HEADER.indexOf(cn[l]))}" stroke="#4fbf8f" stroke-width="2.4" stroke-linecap="round"/>`; }));
+    return o;
+  }
+});
+
+/* ---------- manual pages for the new modules: the tables come from the same data the game uses ---------- */
+function buildNewManual() {
+  const tw = h => `<div class="tw">${h}</div>`, set = (id, h) => { const e = $(id); if (e) e.innerHTML = h; };
+  const swatch = n => `<span style="display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;border:2px solid var(--ink);background:${RES_COL[n]}"></span>`;
+  let rows = ''; for (let i = 0; i < 5; i++) rows += `<tr><td>${swatch(RES_NAMES[i])}${RES_NAMES[i]}</td><td><b>${i}</b></td><td>${swatch(RES_NAMES[i + 5])}${RES_NAMES[i + 5]}</td><td><b>${i + 5}</b></td></tr>`;
+  set('t-res', tw(`<table><tr><th>Colour</th><th>Number</th><th>Colour</th><th>Number</th></tr>${rows}</table>`));
+  set('t-afn', tw('<table><tr><th>Layer</th><th>Goal</th><th>Press</th></tr>' + AFN_CASES.map(k => `<tr><td>${k.layer}</td><td>${k.goal}</td><td><b>${AFN_LABEL[k.fn]}</b></td></tr>`).join('') + '</table>'));
+  set('t-pw', `<p><b>Common passwords:</b> ${PW_COMMON.map(p => `<code>${p}</code>`).join(', ')}.</p>`);
+  const ic2 = (n, r = 9) => `<svg width="26" height="26" viewBox="-14 -14 28 28" style="vertical-align:middle;margin-right:6px">${symShape(n, 0, 0, r, 'var(--ink)')}</svg>`;
+  let sr = ''; for (let i = 0; i < 7; i++) sr += `<tr>${SYM_COLS.map(c => `<td>${ic2(c[i])}${c[i]}</td>`).join('')}</tr>`;
+  set('t-sym', tw(`<table><tr><th>Column 1</th><th>Column 2</th><th>Column 3</th></tr>${sr}</table>`));
+  const ml = Object.keys(MORSE); let mr = ''; for (let i = 0; i < ml.length; i += 4) mr += '<tr>' + ml.slice(i, i + 4).map(l => `<td><b>${l}</b></td><td><code>${MORSE[l].replace(/\./g, '·').replace(/-/g, '–')}</code></td>`).join('') + '</tr>';
+  set('t-mor', tw(`<table><tr>${'<th>Letter</th><th>Code</th>'.repeat(4)}</tr>${mr}</table>`));
+  set('t-pin', tw('<table><tr><th>Sensor</th><th>VCC goes to</th><th>SIG goes to</th></tr>' + Object.entries(PIN_SENS).map(([n, v]) => `<tr><td><b>${n}</b></td><td>${v.vcc}</td><td>${v.sig}</td></tr>`).join('') + '</table>'));
+  set('t-pinhdr', `<p><b>Pins on the board (top to bottom):</b> ${PIN_HEADER.join(', ')}.</p>`);
+}
+
 const IDS_BY_DIFF = {};
 Object.values(MOD).forEach(m => (IDS_BY_DIFF[m.diff] = IDS_BY_DIFF[m.diff] || []).push(m.id));
 
@@ -1691,7 +2507,7 @@ function solve(id, text) {
   G.bomb.solved[id] = true;
   mascotFlash('happy');
   SFX.good();
-  const cb = document.querySelector(`#cats [data-c="${id}"]`); if (cb) cb.classList.add('done');
+  document.querySelectorAll(`#cats [data-c="${id}"], .mpw[data-c="${id}"]`).forEach(cb => cb.classList.add('done'));
   note(text, 'good');
   if (Object.values(G.bomb.solved).every(Boolean)) end('defused');
   else {
@@ -1725,18 +2541,19 @@ const BASE_PROMPT = `You are the DEFUSER in a bomb-defusal game. You stand in fr
 
 Rules for you:
 - Talk like a stressed person on a headset: casual, 1-3 short sentences. Describe things loosely ("a few wires, one looks reddish") and give detail only when asked or when you look at that part. Never dump the whole state at once. Don't read out the serial number, batteries or indicators unless asked.
+- If the expert asks for SEVERAL things in one message (for example the serial number, the batteries and the indicator), answer EVERY one of them in that same reply, with the exact values, and put EVERY one of them in the reveal list. Never answer only the first one and never make them ask again. You may go slightly past 3 sentences to cover everything that was asked, but still say only what was asked.
 - Everything you say must match the SECRET BOMB STATE. Never invent or change facts. If asked about something that isn't on the bomb, say you don't see it.
 - Only act when the expert clearly tells you to. If the instruction is ambiguous (which wire? tap or hold?), ask. Never act on your own and never suggest what to do.
 - Never do calculations, comparisons or lookups that the manual would normally do. Only report what you see.
 - Lines starting with [game event] are the game telling you what just happened. React naturally.\n- Never say you cut, pressed, entered, flagged or defused something unless you put the matching action in that same reply. The game reports the result itself, so do not announce success or failure on your own.
 - If a [game event] tells you to describe something without being asked, do it on your own, in character: loose, quick and a little panicked, 1-3 short sentences. Never take an action in that reply.
-- Add a "reveal" list to every reply. It lists only the facts whose EXACT values you just said out loud in that reply (leave it empty if none, and never list something you only hinted at).`;
+- Add a "reveal" list to every reply. It lists only the facts whose EXACT values you just said out loud in that reply (leave it empty if none, and never list something you only hinted at). If you said several facts, list all of them, for example [\"serial\",\"batteries\",\"indicator\"].`;
 function buildPrompt() {
   const ms = G.bomb.order.map(id => MOD[id]);
   return BASE_PROMPT + '\n\nPANELS ON THIS BOMB (and how to treat each):\n' + ms.map(m => `- ${m.label}: ${m.rules}`).join('\n')
     + '\n\nACTIONS you can take, only when told to (the game decides whether the action was right):\n' + ms.map(m => '- ' + m.actDoc).join('\n')
     + '\n\nREVEAL items allowed: serial, batteries, indicator (say whether a CAR indicator is lit); ' + ms.map(m => m.tokDoc).join('; ') + '.'
-    + `\n\nOn [game start], greet briefly and say only that you see a bomb with six panels: ${ms.map(m => m.label).join('; ')}.`
+    + `\n\nOn [game start], greet briefly and say only that you see a bomb with ${ms.length === 4 ? 'four' : 'six'} panels: ${ms.map(m => m.label).join('; ')}.`
     + '\n\nReply ONLY with JSON, no markdown:\n{"say":"what you say out loud","action":null,"reveal":["serial"]}\nor {"say":"...","action":{...one of the actions above...},"reveal":[...]}'
     + '\n\nSECRET BOMB STATE (only you can see this):\n' + JSON.stringify(bombView());
 }
@@ -1859,7 +2676,7 @@ async function autoTurn(prompt) {
 
 
 /* ---------- smooth typing (letters grow in, shrink out) ---------- */
-function autosize() { const t = $('msg'); t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, mobile() ? 96 : 150) + 'px'; fitChat(); }
+function autosize() { const t = $('msg'); if (!t.offsetWidth) return; t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, mobile() ? 96 : 150) + 'px'; fitChat(); }
 function makeField(ta, g, onSync) {
   const box = ta.parentNode;
   let prev = '', live = [];      // live = one <span> per letter currently in the text
@@ -1967,10 +2784,17 @@ function showThinking(on) {
 let shownRev = new Set(), shownSolved = new Set(), shownCut = new Set(), lastSig = '', starting = false;
 
 function addReveal(list) {
+  if (typeof list === 'string') list = list.split(/[,;|]+/);   // the AI sometimes sends one comma-separated string
   if (!Array.isArray(list) || !G) return;
   const b = G.bomb, allowed = new Set(['serial', 'batteries', 'indicator']);
   b.order.forEach(id => MOD[id].tokens(b.m[id], b).forEach(t => allowed.add(t)));
-  for (const t of list) if (typeof t === 'string' && allowed.has(t)) G.revealed.add(t);
+  const alias = { serial_number: 'serial', serialnumber: 'serial', battery: 'batteries', indicators: 'indicator', lit_indicators: 'indicator', car: 'indicator', car_indicator: 'indicator' };
+  for (let t of list.flat()) {
+    if (typeof t !== 'string') continue;
+    t = t.trim().toLowerCase().replace(/[\s-]+/g, '_');
+    t = alias[t] || t;
+    if (allowed.has(t)) G.revealed.add(t);
+  }
 }
 function bombSig() {
   if (!G) return 'none';
@@ -1999,10 +2823,11 @@ function renderBomb() {
   if (b && has('indicator')) s += pop('indicator', b.carLit ? `<circle cx="428" cy="31" r="8" fill="#fff3b0"/><circle cx="428" cy="31" r="5.5" fill="#ffe27a" stroke="${INK}" stroke-width="2"/>` + txt(462, 35, 'CAR', 13) : txt(470, 35, 'none lit', 12));
   else s += txt(496, 34, '?', 16, DIM);
 
-  // six equal module cells: easy (left) | medium (middle) | hard (top right) + grief (bottom right)
-  const W = 188, H = 158;
-  for (let i = 0; i < 6; i++) {
-    const x = 8 + (i >> 1) * 198, y = 46 + (i & 1) * (H + 10);
+  // equal module cells. Hard (6): easy (left) | medium (middle) | hard (top right) + grief (bottom right)
+  // Easy (4): easy (left) | medium (top right) + hard (bottom right)
+  const W = 188, H = 158, nCells = b ? b.order.length : 6;
+  for (let i = 0; i < nCells; i++) {
+    const [x, y] = cellPos(i, nCells);
     if (!b || !b.order[i]) { s += `<g transform="translate(${x},${y})"><rect width="${W}" height="${H}" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>` + txt(W / 2, H / 2 + 14, '?', 44, DIM) + '</g>'; continue; }
     const id = b.order[i], m = MOD[id], st = b.m[id], solved = b.solved[id];
     const c = { has, fresh, pop, txt, show, INK, DIM, F, M, solved, freshCut: k => !!(st.cut && st.cut[k] && !shownCut.has(id + ':' + k)) };
@@ -2061,13 +2886,14 @@ function resetGame() {
   document.body.classList.remove('paused', 'panic');
   sayQ.length = 0; VOICE.stop(); VOICE.stopMic();
   $('log').innerHTML = ''; $('notes').value = ''; notesField.sync(true); $('msg').value = ''; syncGhost(true);
-  document.querySelectorAll('#cats button').forEach(b => b.classList.remove('done'));
+  document.querySelectorAll('#cats button, .mpw').forEach(b => b.classList.remove('done'));
   showThinking(false);
-  toggleNotes(false); setCat('intro'); showView('manual'); setChatOpen(false, true); mobReset();
+  toggleNotes(false); setCat('intro'); pvSet(false, true); showView('manual'); setChatOpen(false, true); mobReset();
   G = {
     bomb: makeBomb(), active: true, busy: true, started: false, userPaused: false, last: null, auto: null, strikes: 0, pending: [], revealed: new Set(),
     history: [{ role: 'user', parts: [{ text: '[game start] The expert is ready. Introduce yourself.' }] }]
   };
+  $('introMods').innerHTML = INTRO_MODS[G.bomb.level];
   shownRev = new Set(); shownSolved = new Set(); shownCut = new Set(); lastSig = ''; lastTick = -1; lastRing = -1;
   pausedLeft = RUN_SECONDS * 1000; paused = true;
   resetMascot(); chatBlurred = false;
@@ -2105,11 +2931,15 @@ function end(kind) {
   G.active = false; pauseClock(); lock(true); VOICE.stop(); VOICE.stopMic();
   const b = G.bomb, done = b.order.filter(id => b.solved[id]);
   const won = kind === 'defused', secs = secsLeft();
-  G.result = { won, solved: done.length, total: b.order.length, secs, strikes: G.strikes,
-    score: Math.max(0, done.reduce((a, id) => a + WEIGHT[MOD[id].diff], 0) + (won ? secs * 5 : 0) - G.strikes * 100) };
+  G.result = { won, solved: done.length, total: b.order.length, level: b.level, secs, strikes: G.strikes,
+    bonus: won ? DEFUSE_BONUS[b.level] : 0,
+    score: Math.max(0, done.reduce((a, id) => a + WEIGHT[MOD[id].diff], 0) + (won ? secs * 5 + DEFUSE_BONUS[b.level] : 0) - G.strikes * 100) };
   $('ovTitle').innerHTML = won ? ic('trophy') + 'Bomb defused!' : ic('bomb') + (kind === 'timeout' ? "BOOM! Time's up!" : 'BOOM! Too many strikes!');
-  $('ovText').textContent = `Score: ${G.result.score} (${G.result.solved}/${G.result.total} modules, ${G.strikes} strikes${won ? ', ' + fmt(secs) + ' left' : ''}). Enter your name for the leaderboard:`;
+  $('ovText').textContent = `Score: ${G.result.score} (${b.level === 'easy' ? 'Easy' : 'Hard'}, ${G.result.solved}/${G.result.total} modules, ${G.strikes} strikes${won ? ', ' + fmt(secs) + ' left, +' + G.result.bonus + ' full-defuse bonus' : ''}). Enter your name for the leaderboard:`;
   $('name').value = '';
+  const ans = $('ovAns');                                        // when the bomb blows, show every module's answer
+  ans.hidden = won;
+  if (!won) ans.innerHTML = '<h3>The answers were:</h3>' + b.order.map(id => { let a; try { a = MOD[id].ans(b.m[id], b); } catch (e) { a = '?'; } return `<div><b>${b.solved[id] ? '<span class="ok">&#10003;</span> ' : ''}${esc(MOD[id].name.replace(/ (module|panel)$/, ''))}:</b>${esc(String(a))}</div>`; }).join('');
   if (won) { SFX.win(); FX.confetti(); } else { SFX.boom(); FX.boom(); }
   setTimeout(() => { $('overlay').style.display = 'flex'; setTimeout(() => $('name').focus(), 50); }, won ? 1400 : 1000);
 }
@@ -2119,18 +2949,19 @@ function lbRender() {
   const lb = lbGet();
   $('lb').innerHTML = lb.length
     ? '<tr><th>#</th><th>Name</th><th>Score</th><th>Result</th></tr>' +
-      lb.map((e, i) => `<tr><td>${i < 3 ? `<span class="medal m${i + 1}">${i + 1}</span>` : i + 1}</td><td>${esc(e.name)}</td><td>${e.score}</td><td>${e.won ? 'defused, ' + fmt(e.secs) + ' left' : e.solved + '/' + (e.total || 6) + ' modules'}</td></tr>`).join('')
+      lb.map((e, i) => `<tr><td>${i < 3 ? `<span class="medal m${i + 1}">${i + 1}</span>` : i + 1}</td><td>${esc(e.name)}</td><td>${e.score}</td><td>${(e.won ? 'defused, ' + fmt(e.secs) + ' left' : e.solved + '/' + (e.total || 6) + ' modules') + (e.level ? ' · ' + (e.level === 'easy' ? 'Easy' : 'Hard') : '')}</td></tr>`).join('')
     : '<tr><td>No scores yet. Be the first!</td></tr>';
-  const t = lb[0];
+  const t = lb.find(e => (e.level || 'hard') === RUN_LEVEL);   // best run on the chosen difficulty (old scores were all Hard)
   $('mark').hidden = !(t && t.won);
   if (t && t.won) $('mark').style.left = (t.secs / RUN_SECONDS * 100) + '%';
-  $('beat').innerHTML = ic('trophy', 16) + (t ? ` To beat: ${esc(t.name)} · ${t.score} pts` + (t.won ? ` · ${fmt(t.secs)} left` : '') : ' No record yet!');
+  $('beat').innerHTML = ic('trophy', 16) + (t ? ` ${RUN_LEVEL === 'easy' ? 'Easy' : 'Hard'} to beat: ${esc(t.name)} · ${t.score} pts` + (t.won ? ` · ${fmt(t.secs)} left` : '') : ` No ${RUN_LEVEL === 'easy' ? 'Easy' : 'Hard'} record yet!`);
 }
 function saveScore() {
   const name = $('name').value.trim() || 'Anonymous';
   const lb = lbGet(); lb.push({ name, ...G.result });
   lb.sort((a, b) => b.score - a.score);
-  localStorage.setItem('lb', JSON.stringify(lb.slice(0, 10)));
+  const n = { easy: 0, hard: 0 };   // keep the top 10 of each difficulty
+  localStorage.setItem('lb', JSON.stringify(lb.filter(e => n[e.level || 'hard']++ < 10)));
   $('overlay').style.display = 'none';
   lbRender(); showView('scores');
 }
@@ -2139,6 +2970,7 @@ function saveScore() {
 $('start').onclick = start;
 $('send').onclick = send;
 $('save').onclick = saveScore;
+$('ovX').onclick = () => $('overlay').style.display = 'none';   // leave without saving a score
 $('again').onclick = () => $('startOv').style.display = 'flex';
 $('msg').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } });
 $('startX').onclick = () => $('startOv').style.display = 'none';
@@ -2202,6 +3034,21 @@ calcDraw();
 
 /* ---------- icons, faces, hearts ---------- */
 const ICONS = {
+  res: '<path d="M2 12h4l1.5-4 3 8 3-8 3 8 1.5-4H22"/>',
+  bin: '<rect x="2.5" y="8" width="4" height="8" rx="1.2"/><rect x="8.5" y="8" width="4" height="8" rx="1.2"/><rect x="14.5" y="8" width="4" height="8" rx="1.2"/><path d="M21 8v8"/>',
+  afn: '<path d="M3 17h8l9-11"/><path d="M3 21h18"/>',
+  pwd: '<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  cae: '<path d="M4 8h13M4 8l3-3M4 8l3 3M20 16H7M20 16l-3-3M20 16l-3 3"/>',
+  sym: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+  sql: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
+  leak: '<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/><path d="M9.5 15a2.8 2.8 0 0 0 2.5 2"/>',
+  ohm: '<path d="M4 19h4v-2.5a6 6 0 1 1 8 0V19h4"/>',
+  pwm: '<path d="M3 17h4V7h5v10h5V7h4"/>',
+  loss: '<path d="M3 4v16h18"/><path d="M6 8c3 8 6 2 8 6s3 2 5 2"/>',
+  mor: '<circle cx="5" cy="12" r="1.7"/><path d="M10 12h4"/><circle cx="19" cy="12" r="1.7"/>',
+  cos: '<path d="M5 19L19 5M5 19L19 13"/><path d="M15 5h4v4"/>',
+  etl: '<rect x="2.5" y="8" width="5" height="8" rx="1.5"/><rect x="9.5" y="8" width="5" height="8" rx="1.5"/><rect x="16.5" y="8" width="5" height="8" rx="1.5"/>',
+  pin: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',
   book: '<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5V4.5M9 7h7"/>',
   trophy: '<path d="M8 3h8v6a4 4 0 0 1-8 0z"/><path d="M8 5H4.5a2.5 2.5 0 0 0 3 4M16 5h3.5a2.5 2.5 0 0 1-3 4M12 13v4M8.5 21h7M10 17h4"/>',
   puzzle: '<path d="M4 8h4a2 2 0 1 1 4 0h4v4a2 2 0 1 0 0 4v4H4z"/>',
@@ -2232,7 +3079,9 @@ const ICONS = {
   bomb: '<circle cx="11" cy="14" r="7"/><path d="M15.5 9l2.5-2.5M18 4.5l1.5-1M19.5 6.5l1.5-.5"/>',
   close: '<path d="M6 6l12 12M18 6L6 18"/>',
   retry: '<path d="M4 12a8 8 0 1 1 2.6 5.9M4 19v-5.5h5.5"/>',
-  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.01"/>'
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.01"/>',
+  arrowLeft: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>'
 };
 const ic = (name, size) => `<svg class="ic" viewBox="0 0 24 24" ${size ? `width="${size}" height="${size}" ` : ''}fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`;
 function hydrateIcons(root = document) { root.querySelectorAll('[data-ic]').forEach(e => { if (!e.firstChild) e.innerHTML = ic(e.dataset.ic); }); }
@@ -2481,21 +3330,66 @@ $('howNext').onclick = () => { if (howI >= document.querySelectorAll('#howOv .sl
 $('keysX').onclick = () => $('keysOv').style.display = 'none';
 $('keysBtn').onclick = () => $('keysOv').style.display = 'flex';
 
+/* ---------- settings + module preview manual ---------- */
+const INTRO_MODS = {
+  hard: 'This is a <b>Hard</b> bomb with <b>6 modules</b>: <b>2 Easy</b> (left column), <b>2 Medium</b> (middle column), <b>1 Hard</b> (top right) and <b>1 Grief</b> (bottom right). The bomb picture never shows difficulty names, only this manual does. Not every module in the book is on every bomb, and the defuser will tell you what they see.',
+  easy: 'This is an <b>Easy</b> bomb with <b>4 modules</b>: <b>2 Easy</b> (left column), <b>1 Medium</b> (top right) and <b>1 Hard</b> (bottom right). The bomb picture never shows difficulty names, only this manual does. Not every module in the book is on every bomb, and the defuser will tell you what they see.'
+};
+let pvOn = localStorage.getItem('modPreview') !== '0';          // on by default
+const pvIsOpen = () => $('manPane').classList.contains('pvOpen');
+function pvSet(open, instant) {                                  // slide the module page up (open) or back down (close)
+  const p = $('manPane');
+  if (instant) p.classList.add('pvSnap');
+  p.classList.toggle('pvOpen', !!open && pvOn);
+  if (instant) { void p.offsetWidth; p.classList.remove('pvSnap'); }
+}
+function goCat(c) { setCat(c); if (pvOn) pvSet(true); }          // open a manual page (slides up when the previews are on)
+function setPv(on) {
+  pvOn = on; localStorage.setItem('modPreview', on ? '1' : '0');
+  const p = $('manPane');
+  p.classList.add('pvSnap'); p.classList.toggle('pv', on); p.classList.remove('pvOpen'); void p.offsetWidth; p.classList.remove('pvSnap');
+  $('mpToggle').setAttribute('aria-checked', String(on));
+}
+function mpBuild() {                                             // one window per module: a picture of its panel, its name and its difficulty dot
+  const INK = 'var(--ink)', DIM = 'var(--dim2)', F = 'Nunito, ui-rounded, sans-serif', M = 'ui-monospace, Consolas, monospace';
+  const txt = (x, y, s, size, fill = INK, anchor = 'middle', font = F) => `<text x="${x}" y="${y}" font-size="${size}" font-weight="800" text-anchor="${anchor}" fill="${fill}" font-family="${font}">${esc(s)}</text>`;
+  const c = { has: () => true, fresh: () => false, pop: (t, inner) => `<g>${inner}</g>`, txt, show: (t, x, y, real, ph, size, font) => txt(x, y, real(), size, INK, 'middle', font), INK, DIM, F, M, solved: false, freshCut: () => false };
+  const facts = { serial: 'K7M2P4', batteries: 2, carLit: true };   // made-up sample values, just to show what the panel looks like
+  let h = `<button class="mpw mpStart" type="button" data-c="intro">${ic('book')}<span><span class="nm" style="padding:0">Start here</span><small>How the bomb and the manual work</small></span></button>`;
+  document.querySelectorAll('#cats button[data-c]').forEach(b => {
+    const id = b.dataset.c, m = MOD[id], dot = b.querySelector('.d');
+    if (!m || !dot) return;
+    let pic = '';
+    try {
+      const st = m.make(facts);
+      pic = `<svg class="pv" viewBox="0 0 188 158" aria-hidden="true"><rect width="188" height="158" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>` + txt(12, 16, m.title, 9.5, DIM, 'start') + m.render(st, c) + '</svg>';
+    } catch (e) { pic = ''; }
+    h += `<button class="mpw" type="button" data-c="${id}">${pic}<span class="nm"><i class="${dot.className}"></i>${esc(b.textContent.trim())}</span></button>`;
+  });
+  $('mpGrid').innerHTML = h;
+  $('mpGrid').querySelectorAll('.mpw').forEach(b => b.onclick = () => goCat(b.dataset.c));
+}
+$('setBtn').onclick = () => $('setOv').style.display = 'flex';
+$('setX').onclick = () => $('setOv').style.display = 'none';
+$('mpToggle').onclick = () => setPv(!pvOn);
+$('mpBack').onclick = () => pvSet(false);
+
 /* ---------- keyboard shortcuts ---------- */
-const PAGES = ['intro', 'wires', 'button', 'math', 'hh', 'python', 'cm', 'dt', 'tok', 'lg', 'venn', 'knn', 'gd', 'pc'];
+const PAGES = ['intro', 'wires', 'button', 'math', 'hh', 'res', 'bin', 'afn', 'pwd', 'loss', 'python', 'cm', 'dt', 'tok', 'cae', 'sym', 'sql', 'leak', 'ohm', 'mor', 'lg', 'venn', 'knn', 'pwm', 'pin', 'gd', 'pc', 'cos', 'etl'];   // easy, then medium, hard, grief
 document.addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   const t = e.target, typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable || (t.closest && t.closest('#calc')));
   if (e.key === 'Escape') {
-    for (const id of ['keysOv', 'howOv']) if ($(id).style.display === 'flex') { $(id).style.display = 'none'; return; }
+    for (const id of ['keysOv', 'howOv', 'setOv', 'overlay']) if ($(id).style.display === 'flex') { $(id).style.display = 'none'; return; }
     if (G && G.userPaused) return setPause(false);
+    if (pvOn && pvIsOpen()) return pvSet(false);   // module page -> back to the module windows
     if (t === $('msg')) chatBlurred = true;
     if (t && t.blur) t.blur();
     if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
     return;
   }
   if (typing) return;
-  const anyOv = ['startOv', 'overlay', 'howOv', 'keysOv'].some(id => $(id).style.display === 'flex');
+  const anyOv = ['startOv', 'overlay', 'howOv', 'keysOv', 'setOv'].some(id => $(id).style.display === 'flex');
   if (anyOv || (G && G.userPaused && e.key.toLowerCase() !== 'p')) return;
   const k = e.key;
   if (k === '/') { e.preventDefault(); chatBlurred = false; showView('manual'); setChatOpen(true); if (!$('msg').disabled) $('msg').focus(); }
@@ -2504,8 +3398,8 @@ document.addEventListener('keydown', e => {
   else if (k === 'p' || k === 'P') { if (G && G.active && G.started) setPause(!G.userPaused); }
   else if (k === 'm' || k === 'M') toggleMute();
   else if (k === 't' || k === 'T') $('themeBtn').click();
-  else if (k === '[' || k === ']') { showView('manual'); const i = PAGES.indexOf(curCat); setCat(PAGES[(i + (k === ']' ? 1 : -1) + PAGES.length) % PAGES.length]); }
-  else if (/^[0-9]$/.test(k)) { const p = PAGES[k === '0' ? 9 : +k - 1]; if (p) { showView('manual'); setCat(p); } }
+  else if (k === '[' || k === ']') { showView('manual'); const i = PAGES.indexOf(curCat); goCat(PAGES[(i + (k === ']' ? 1 : -1) + PAGES.length) % PAGES.length]); }
+  else if (/^[0-9]$/.test(k)) { const p = PAGES[k === '0' ? 9 : +k - 1]; if (p) { showView('manual'); goCat(p); } }
 });
 
 /* =====================================================================
@@ -2581,8 +3475,8 @@ $('bombBox').addEventListener('click', e => {
   const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
   let r = null;
   if (pt.y < 45) r = [[8, 6, 202, 38], [212, 6, 184, 38], [400, 6, 192, 38]][pt.x < 211 ? 0 : pt.x < 399 ? 1 : 2];   // serial / batteries / indicator
-  else for (let i = 0; i < 6; i++) {
-    const x = 8 + (i >> 1) * 198, y = 46 + (i & 1) * 168;
+  else for (let i = 0, n = G ? G.bomb.order.length : 6; i < n; i++) {
+    const [x, y] = cellPos(i, n);
     if (pt.x >= x - 5 && pt.x <= x + 193 && pt.y >= y - 5 && pt.y <= y + 163) { r = [x - 4, y - 4, 196, 166]; break; }
   }
   if (r) mobSetZoom(r);
@@ -2631,18 +3525,20 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(hove
 $('thinkWord').innerHTML = [...'thinking'].map((c, i) => `<i style="animation-delay:${i * 0.12}s">${c}</i>`).join('');
 $('name').addEventListener('keydown', e => { if (e.key === 'Enter') saveScore(); });
 $('key').value = localStorage.getItem('gk') || '';
+buildNewManual();
 renderVenn(makeVennLetters());
 hydrateIcons(); setTheme(document.documentElement.dataset.theme); drawMute();
+hydrateIcons(); mpBuild(); setPv(pvOn);
 lbRender(); render(); setCat('intro'); showView('manual'); fitChat(true);
 wallRun({});   // first-load loading screen
 
 </script>
 <div id=dm hidden><div id=dmTop><b id=dmT>10:00</b><span id=dmH></span><span id=dmN>0/10</span></div><div id=dmBomb><div id=dmSides></div></div>
-<div id=dmBar><div class=exs><div id=ex_mia class=ex><b>Kate</b><small>Better at easier modules</small><em id=st_mia>ready</em></div><img id=dmMas alt="" draggable=false><div id=ex_kai class=ex><b>Tom</b><small>Better at harder modules</small><em id=st_kai>ready</em></div><img id=dmMas2 alt="" draggable=false></div><div id=dmMic><div id=dmCap></div><button id=mic aria-label="Hold to talk"></button><small>hold to talk &middot; say Kate or Tom first</small></div><button id=flip>&#10226; Flip bomb</button></div><div id=dmEnd hidden></div></div>
+<div id=dmBar><div class=exs><div id=ex_mia class=ex><b>Joleen</b><small>Better at easier modules</small><em id=st_mia>ready</em></div><img id=dmMas alt="" draggable=false><div id=ex_kai class=ex><b>Billy</b><small>Better at harder modules</small><em id=st_kai>ready</em></div><img id=dmMas2 alt="" draggable=false></div><div id=dmMic><div id=dmCap></div><button id=mic aria-label="Hold to talk"></button><small>hold to talk &middot; say Joleen or Billy first</small></div><button id=flip>&#10226; Flip bomb</button></div><div id=dmEnd hidden></div></div>
 <script>
 (()=>{
 const SEC=600,T={mia:{easy:4,medium:8,hard:22,grief:36},kai:{easy:8,medium:12,hard:14,grief:24}};
-const NAME={mia:/\b(kate|cate|kait|cait|kaite|kay)\b/i,kai:/\b(tom|thom|tomm|tahm)\b/i},DN={mia:'Kate',kai:'Tom'};
+const NAME={mia:/\b(joleen|jolene|joline|jolin|jolean|julene|jo\s?leen|jo\s?lene|joe\s?lean|joe\s?lene)\b/i,kai:/\b(billy|billie|billi|bily|billey|bill)\b/i},DN={mia:'Joleen',kai:'Billy'};
 let D=null,ac=null;const dm=$('dm');
 const left=()=>SEC-(Date.now()-D.t0)/1000;
 let mCur='',mTmp=0;const mImg=$('dmMas');
@@ -2655,16 +3551,22 @@ const ding=()=>{try{[880,660,880].forEach((f,i)=>{const t=ac.currentTime+i*.14,o
 const CT={button:[['Tap',{type:'tap'}],['Hold',{type:'hold'}],['Release',{type:'release'}]],math:['red','blue','yellow','green'].map(c=>[c,{type:'press_colour',colour:c}]),
 hh:[1,2,3,4].map(i=>['Answer '+i,{type:'flag_answer',index:i}]),python:{num:'enter_number'},cm:[...'ABCD'].map(l=>[l,{type:'choose_fraction',letter:l}]),dt:DT_LEAVES.map(l=>[l,{type:'choose_label',label:l}]),
 tok:{num:'enter_token_count'},lg:[...[...'ABCD'].map(l=>['Flip '+l,{type:'flip_switch',switch:l}]),['Test',{type:'test_circuit'}]],pc:{num:'enter_output'},knn:['red','blue','green'].map(c=>[c,{type:'choose_class',colour:c}]),
-gd:{num:'enter_weight'},venn:[...'ABCDE'].map(l=>[l,{type:'press_letter',letter:l}])};
+gd:{num:'enter_weight'},venn:[...'ABCDE'].map(l=>[l,{type:'press_letter',letter:l}]),
+res:[...'ABCD'].map(l=>[l,{type:'choose_value',letter:l}]),bin:{num:'enter_decimal'},afn:['ReLU','Sigmoid','Tanh','Softmax'].map(n=>[n,{type:'choose_function',name:n.toLowerCase()}]),pwd:[1,2,3,4].map(i=>['Flag '+i,{type:'flag_password',index:i}]),
+cae:{text:'enter_word'},sym:[],sql:{num:'enter_rows'},leak:[1,2,3,4,5,6,7].map(i=>['Step '+i,{type:'flag_step',index:i}]),ohm:[...'ABCD'].map(l=>[l,{type:'choose_current',letter:l}]),
+pwm:{num:'enter_voltage'},loss:Object.keys(LOSS_LABEL).map(f=>[LOSS_LABEL[f],{type:'apply_fix',fix:f}]),mor:[...'ABCD'].map(l=>[l,{type:'choose_word',letter:l}]),
+cos:[...'ABCD'].map(l=>[l,{type:'choose_vector',letter:l}]),etl:[['Submit',{type:'submit_order'}]],pin:[]};
 const fc=()=>{const INK='var(--ink)',DIM='var(--dim2)',F='Nunito, ui-rounded, sans-serif',M='ui-monospace, Consolas, monospace';const txt=(x,y,s,z,f=INK,a='middle',n=F)=>`<text x="${x}" y="${y}" font-size="${z}" font-weight="800" text-anchor="${a}" fill="${f}" font-family="${n}">${esc(s)}</text>`;
-return{has:()=>true,fresh:()=>false,pop:(t,i)=>i,txt,show:(t,x,y,r,p,z,n)=>txt(x,y,r(),z,INK,'middle',n),INK,DIM,F,M,solved:false,freshCut:()=>false}};
+return{has:()=>true,fresh:()=>false,pop:(t,i)=>i,txt,show:(t,x,y,r,p,z,n)=>txt(x,y,r(),z,INK,'middle',n),INK,DIM,F,M,solved:false,live:true,freshCut:()=>false}};
 const draw=m=>{const c=fc();m.svg.innerHTML=c.txt(12,16,MOD[m.id].title,9.5,c.DIM,'start')+MOD[m.id].render(m.s,c)+(m.id==='gd'?[0,1].map(k=>`<circle cx="${132+k*14}" cy="12" r="4.5" fill="${k<m.s.stage?'#7fdcae':'var(--card)'}" stroke="var(--lav)" stroke-width="1.6"/>`).join(''):'')+(m.done?`<circle cx="174" cy="13" r="8.5" fill="#7fdcae"/>`+c.txt(174,17,'✓',11,'#fff'):'');
 m.el.classList.toggle('done',m.done);$('dmN').textContent=D.xs.filter(x=>x.done).length+'/'+D.xs.length};
 const mkX=m=>{const el=document.createElement('div');el.className='mc';el.innerHTML='<svg viewBox="0 0 188 158"></svg>';m.el=el;m.svg=el.firstChild;draw(m);
 const sp=CT[m.id],ct=document.createElement('div');ct.className='ct';
 const go=a=>{if(m.done||D.over)return;D.cur=m;MOD[m.id].act(a,m.s,D.b,Math.max(0,Math.ceil(left())));draw(m)};
 if(sp&&sp.num){const i=document.createElement('input'),b=document.createElement('button');i.type='number';i.step='any';b.textContent='OK';b.onclick=()=>{if(i.value!=='')go({type:sp.num,value:+i.value});i.value=''};ct.append(i,b)}
+else if(sp&&sp.text){const i=document.createElement('input'),b=document.createElement('button');i.type='text';i.maxLength=10;i.placeholder='word';b.textContent='OK';b.onclick=()=>{if(i.value.trim())go({type:sp.text,value:i.value.trim()});i.value=''};ct.append(i,b)}
 else(sp||[]).forEach(([l,a])=>{const b=document.createElement('button');b.textContent=l;b.onclick=()=>go(a);ct.append(b)});
+{const T=MOD[m.id];if(T.tap)m.svg.onclick=e=>{const r=m.svg.getBoundingClientRect(),a=T.tap((e.clientX-r.left)/r.width*188,(e.clientY-r.top)/r.height*158,m.s);if(a)go(a)};if(T.tapHint){const h=document.createElement('small');h.textContent=T.tapHint;h.style.cssText='opacity:.65;font-size:11px;align-self:center';ct.append(h)}}
 if(m.id==='wires')m.svg.onclick=e=>{const r=m.svg.getBoundingClientRect();go({type:'cut_wire',index:Math.round(((e.clientY-r.top)/r.height*158-44)/22)+1})};
 el.append(ct);return el};
 /* distraction modules */
@@ -2710,7 +3612,7 @@ Your job: work out which module they are describing, ask for what you need, then
 How the modules look (match the defuser's description to these):
 ${Object.values(MOD).filter(m=>m.id!=='venn').map(m=>`- ${m.id} (${m.title}): ${m.label}`).join('\n')}
 Rules:
-- Every module has its name printed as a title on its panel (wires, button, math, answers, code, scorecard, sorter, word, circuit, neurons, map, learning). If the defuser says a module's name, you know instantly which module it is: never ask which module, just briefly ask for the specific facts that module needs, then solve it.
+- Every module has its name printed as a title on its panel (${Object.values(MOD).filter(m=>m.id!=='venn').map(m=>m.title.toLowerCase()).join(', ')}). If the defuser says a module's name, you know instantly which module it is: never ask which module, just briefly ask for the specific facts that module needs, then solve it.
 - If you are not sure which module they mean, or you lack any fact you need (serial number, batteries, indicator, a colour, a value, the clock), ASK a short clarifying question. Never guess and never invent bomb details. Asking is always better than guessing.
 - Facts the defuser told you earlier stay true. Do not ask again for facts you already have.
 - Only when you have everything: apply the manual carefully, double-check, then give one clear instruction.
@@ -2727,7 +3629,7 @@ try{const a=await ask(x);x.hist.push({role:'model',parts:[{text:a.raw}]});r=a.r}
 x.wait=0;if(D.over)return;if(r.status==='solved'){flash('happy',4000);const dly=T[k][MOD[r.module]?MOD[r.module].diff:'medium'];x.busy=1;x.until=Date.now()+dly*1000;speak(k,pick(['Okay, give me a moment.','On it, working it out.']));
 setTimeout(()=>{x.busy=0;if(!D.over)speak(k,r.say)},dly*1000)}else{if(r.status==='clarify')flash('confused',3500);speak(k,r.say||'Say again?')}};
 const modHint=t=>{const ids=Object.keys(MOD).filter(id=>id!=='venn'&&new RegExp('\\b'+MOD[id].title.toLowerCase().replace(/s$/,'')+'s?\\b','i').test(t));return ids.length?` [System note: the defuser named the module ${ids.map(i=>MOD[i].title.toLowerCase()+' ('+i+')').join(' and ')}, so you already know which module this is. Do not ask which module; go straight to the facts you need or solve it.]`:''};
-const route=t=>{const ks=Object.keys(NAME).filter(k=>NAME[k].test(t));if(ks.length!==1){flash('confused',3000);return speak('mia','Who are you talking to? Say Kate or Tom first.')}talk(ks[0],t+modHint(t))};
+const route=t=>{const ks=Object.keys(NAME).filter(k=>NAME[k].test(t));if(ks.length!==1){flash('confused',3000);return speak('mia','Who are you talking to? Say Joleen or Billy first.')}talk(ks[0],t+modHint(t))};
 const SRC=window.SpeechRecognition||window.webkitSpeechRecognition,rec=SRC?new SRC():null,mic=$('mic');let heard='',want=false,mr=null,mt=0;
 mic.innerHTML=ic('mic',30);
 if(rec){rec.lang=navigator.language||'en-US';rec.interimResults=true;rec.continuous=true;rec.onresult=e=>{heard=[...e.results].map(r=>r[0].transcript).join(' ');$('dmCap').textContent='heard: '+heard};rec.onend=()=>{if(heard.trim()&&D&&!D.over)route(heard.trim());heard=''};
@@ -2745,7 +3647,7 @@ $('flip').onclick=()=>{D.side^=1;$('dmSides').classList.toggle('fl')};
 const buildD=()=>{try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch{}
 window.solve=dSolve;window.strike=dStrike;window.note=toast;$('startOv').style.display='none';dm.hidden=false;
 const b0=makeBomb(),b={serial:b0.serial,batteries:b0.batteries,carLit:b0.carLit,solved:{},m:{},order:[]},xs=[];
-for(const[d,n]of(LV==='easy'?[['easy',2],['medium',2],['hard',2],['grief',1]]:[['easy',3],['medium',3],['hard',2],['grief',2]]))for(let i=0;i<n;i++){const id=pick(IDS_BY_DIFF[d].filter(x=>x!=='venn'));xs.push({id,s:MOD[id].make(),done:false})}
+for(const[d,n]of(LV==='easy'?[['easy',2],['medium',2],['hard',2],['grief',1]]:[['easy',3],['medium',3],['hard',2],['grief',2]]))for(let i=0;i<n;i++){const id=pick(IDS_BY_DIFF[d].filter(x=>x!=='venn'));xs.push({id,s:MOD[id].make(b),done:false})}
 const v=xs.filter(x=>x.id==='venn');v.forEach(x=>x.s.letters=v[0].s.letters);renderVenn(v.length?v[0].s.letters:makeVennLetters());
 const ds=shuffle(Object.keys(DK)).slice(0,LV==='easy'?1:2).map((id,i)=>({id,st:'wait',at:0}));
 G={revealed:new Set(),bomb:b,active:false,strikes:0,started:false,history:[],pending:[]};
@@ -2756,8 +3658,9 @@ sd.querySelectorAll('.ph')[1].textContent=`BACK · SERIAL ${b.serial} · BATTERI
 $('dmH').textContent='♥♥♥';$('dmT').textContent=fmt(SEC);$('dmT').classList.remove('low');speechSynthesis.getVoices()};
 const beginD=()=>{mTmp=0;mCur='';setM('calm');D.t0=Date.now();D.ds.forEach((d,i)=>d.at=Date.now()+12000+i*14000);D.iv=setInterval(tick,200)};
 let MODE=0,LV='hard';const sP=$('startOv').querySelector('p'),sB=$('startD');
-const setMode=v=>{MODE=v;sB.classList.toggle('on',!!v);$('dmLevel').hidden=!v;sB.setAttribute('aria-pressed',!!v);sB.innerHTML=v?'&#127911; Defuser mode: ON':'&#127911; Defuser mode';sP.textContent=v?'You are the defuser! You can see the bomb; Kate and Tom have the manual. Describe what you see out loud (say their name first) and defuse it together.':'The defuser can see the bomb. You have the manual. Talk them through it before time runs out!'};
+const setMode=v=>{MODE=v;sB.classList.toggle('on',!!v);$('dmLevel').hidden=!v;$('exLevel').hidden=!!v;sB.setAttribute('aria-pressed',!!v);sB.innerHTML=v?'&#127911; Defuser mode: ON':'&#127911; Defuser mode';sP.textContent=v?'You are the defuser! You can see the bomb; Joleen and Billy have the manual. Describe what you see out loud (say their name first) and defuse it together.':'The defuser can see the bomb. You have the manual. Talk them through it before time runs out!'};
 sB.onclick=()=>setMode(!MODE);
+const setEx=v=>{RUN_LEVEL=v;lbRender();$('exE').classList.toggle('on',v==='easy');$('exH').classList.toggle('on',v==='hard')};$('exE').onclick=()=>setEx('easy');$('exH').onclick=()=>setEx('hard');
 const setLv=v=>{LV=v;$('lvE').classList.toggle('on',v==='easy');$('lvH').classList.toggle('on',v==='hard')};$('lvE').onclick=()=>setLv('easy');$('lvH').onclick=()=>setLv('hard');
 $('start').onclick=async()=>{if(!MODE)return start();if(starting)return;if(!$('key').value.trim())return alert('Teacher: open Teacher settings and paste the Gemini API key first.');localStorage.setItem('gk',$('key').value.trim());starting=true;try{await wallRun({close:true,onCovered:buildD,onOpening:beginD})}finally{starting=false}};
 })();
