@@ -309,7 +309,7 @@ kbd{font:800 14px ui-monospace,Consolas,monospace;background:var(--soft);border:
 .pads,.mg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;flex:1}.mg{grid-template-columns:repeat(4,1fr);gap:3px}.pads button{border:2px solid var(--ink);border-radius:10px}.pads .lit{filter:brightness(1.6) saturate(2);transform:scale(.9)}
 .mg button{border:2px solid var(--line);border-radius:6px;background:var(--lav);font-weight:800;color:var(--ink)}.mg .op{background:var(--card)}
 #dmBar{height:96px;display:flex;align-items:center;justify-content:space-around}.chip{display:block;margin:2px 0;padding:3px 10px;border-radius:99px;background:var(--soft);border:2px solid var(--line);font:800 12px Nunito,sans-serif}.chip.work{border-color:#ffb36b}.chip.talk{border-color:#7fdcae;box-shadow:0 0 10px #7fdcae}
-#dmMic{text-align:center}#dmMic small{display:block;opacity:.4;font-size:11px}#dmCap{min-height:16px;font-size:12px;opacity:.85;max-width:50vw}
+#dmMic{text-align:center}#dmInRow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}#dmIn{flex:1 1 200px;min-width:0;width:min(300px,44vw);font:700 15px Nunito,sans-serif;padding:11px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}#dmSend{padding:10px 18px}@media(max-width:640px){#dmIn{flex-basis:100%;width:100%;order:3}#dmInRow{gap:6px}#dmSend{order:2}}#dmMic small{display:block;opacity:.4;font-size:11px}#dmCap{min-height:16px;font-size:12px;opacity:.85;max-width:50vw}
 #mic{width:68px;height:68px;border-radius:50%;border:3px solid var(--ink);background:var(--peach);font-size:28px;touch-action:none;user-select:none}#mic.on{background:#ff8fa3;transform:scale(1.12)}
 #flip{padding:10px 14px;border-radius:14px;border:3px solid var(--line);background:var(--soft);color:var(--ink);font:800 15px Nunito,sans-serif}#flip.alert{border-color:#ff5d73;animation:dmp .4s infinite alternate}
 #dmEnd{position:absolute;inset:0;background:#0009;display:flex;align-items:center;justify-content:center}.card2{background:var(--card);padding:20px;border-radius:20px;text-align:center;max-width:340px;font-weight:800}.card2 input,.card2 button{font:800 15px Nunito,sans-serif;padding:8px;margin:4px;border-radius:10px;border:2px solid var(--line)}
@@ -539,6 +539,108 @@ header .chip{padding:3px 7px;font-size:14px}
 #ovAns h3{margin:2px 0 6px;font-size:15px;color:var(--accent)}
 #ovAns div{padding:4px 0;border-bottom:2px dashed var(--line);line-height:1.35}#ovAns div:last-child{border-bottom:0}
 #ovAns b{display:inline-block;margin-right:6px}#ovAns .ok{color:var(--good-fg)}
+
+/* ===== v5: practice coach, end screen, leaderboard, exit, sound settings ===== */
+#keysOv h2,#setOv h2,#pauseOv h2,#exitOv h2{display:flex;align-items:center;justify-content:center;gap:8px}
+#setOv h2{justify-content:flex-start}
+#keysOv h2 .ic,#setOv h2 .ic,#pauseOv h2 .ic,#exitOv h2 .ic{margin:0;flex:none}
+#exitBtn{order:9}
+.ibtn.exit{background:var(--bad-bg);color:var(--bad-fg);box-shadow:0 3px 0 var(--bad-sh)}
+.ibtn.exit .ic{width:22px;height:22px}
+.bigbtn.danger{background:var(--bad-fg);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.22)}
+:root[data-theme=dark] .bigbtn.danger{color:#2b0d17}
+#exitOv{z-index:100001}
+#exitOv .card{width:min(420px,92vw)}
+#dmTop{position:relative}
+#dmExit{position:absolute;right:8px;top:1px;width:32px;height:32px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--bad-bg);color:var(--bad-fg);box-shadow:0 2px 0 var(--bad-sh)}
+#dmExit .ic{width:18px;height:18px}
+
+/* practice coach */
+#coach{display:flex;align-items:center;gap:14px;margin:8px 14px 0;padding:8px 16px;border-radius:20px;background:var(--mint);box-shadow:0 3px 0 var(--soft-sh);transition:background .3s}
+#coach.warn{background:var(--warn-bg)}
+#coach .cDots{display:flex;gap:6px;flex:none}
+#coach .cDots i{width:10px;height:10px;border-radius:50%;background:var(--card);opacity:.6;transition:all .3s}
+#coach .cDots i.done{background:var(--good-fg);opacity:1}
+#coach .cDots i.on{width:26px;border-radius:6px;background:var(--accent);opacity:1}
+#coach .cBody{flex:1;min-width:0;line-height:1.35;font-size:15.5px;animation:fade .35s}
+#coach .cT{display:block;font-size:16px}
+@keyframes coachPulse{0%,100%{outline-color:transparent;outline-offset:2px}50%{outline-color:var(--accent);outline-offset:5px}}
+.coachGlow{outline:3px solid transparent;animation:coachPulse 1.5s ease-in-out infinite}
+
+@media(max-width:700px){header{gap:5px!important;padding-left:10px!important;padding-right:10px!important}header .ibtn{width:33px;height:33px}header .chip{padding:4px 6px}#timer{padding:0 8px!important;font-size:30px!important}header .ibtn{width:32px;height:32px}header #hearts svg{width:16px;height:16px}header .chip{gap:4px}#modRing{width:18px!important;height:18px!important}header{gap:4px!important}#coach{padding:7px 12px;gap:10px;margin:6px 10px 0}#coach .cDots{display:none}#coach .cBody{font-size:14px;line-height:1.3}#coach .cT{font-size:14.5px}}
+/* QR code on the title screen */
+#qrBox{position:absolute;right:18px;bottom:18px;width:92px;display:flex;flex-direction:column;align-items:center;gap:5px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+#qrBox .qrSvg{display:block;width:88px;height:88px;border-radius:10px;box-shadow:0 0 0 4px #fff,0 6px 16px rgba(0,0,0,.25)}
+#qrBox small{font:800 11px/1.2 Nunito,ui-rounded,sans-serif;text-align:center}
+@media(max-width:900px),(max-height:640px){#qrBox{display:none}}
+
+/* end screen */
+#overlay .card{width:min(500px,94vw)}
+.ovHero{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--soft);border-radius:20px;padding:10px 16px;margin:6px 0 8px;text-align:left}
+.ovHero small{display:block;color:var(--dim);font-weight:800;font-size:13px}
+.ovHero .big{font:800 40px/1 Nunito,ui-rounded,sans-serif}
+.lvlTag{background:var(--lav);border-radius:999px;padding:2px 14px;font-weight:800;font-size:14px}
+.ovStats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+.ovStats div{background:var(--soft);border-radius:16px;padding:8px 6px}
+.ovStats small{display:block;color:var(--dim);font-weight:800;font-size:12px}
+.ovStats b{font-size:20px;line-height:1.3}
+.ovStats .ovHearts svg{width:18px;height:18px;vertical-align:-3px}
+.ovStats em{display:block;font-style:normal;font-size:12px;color:var(--good-fg);font-weight:800}
+#ovMods{text-align:left;margin:0 0 8px;max-height:26vh;overflow-y:auto;background:var(--soft);border-radius:16px;padding:4px 12px;font-size:14px}
+.omRow{display:flex;gap:8px;padding:5px 0;border-bottom:2px dashed var(--line);line-height:1.3}
+.omRow:last-child{border-bottom:0}
+.omRow i{font-style:normal;flex:none;width:18px;font-weight:800}
+.omRow.ok i{color:var(--good-fg)}.omRow.bad i{color:var(--bad-fg)}
+.omRow em{display:block;font-style:normal;color:var(--dim);font-size:13px}
+#ovRank{display:flex;align-items:center;gap:14px;text-align:left;margin:0 0 8px;padding:10px 14px;border-radius:18px;background:var(--lav)}
+#ovRank .top{font:800 26px/1 Nunito,ui-rounded,sans-serif;white-space:nowrap}
+#ovRank .rtxt{flex:1;min-width:0;font-weight:800;font-size:14px;line-height:1.3}
+.pbar{height:8px;border-radius:6px;background:rgba(255,255,255,.55);margin-top:6px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;border-radius:6px;background:var(--accent);transition:width 1.1s cubic-bezier(.3,1,.4,1)}
+#ovDebrief{text-align:left;margin:0 0 8px;padding:10px 14px;border-radius:18px;background:var(--sun);font-size:15px;line-height:1.4}
+#ovDebrief b{display:block;font-size:13px;color:var(--warn-fg);margin-bottom:3px}
+.dbSkel i{display:block;height:10px;border-radius:6px;background:rgba(0,0,0,.09);margin:7px 0;animation:dbPulse 1.1s ease-in-out infinite}
+.dbSkel i:nth-child(2){width:70%}
+@keyframes dbPulse{50%{opacity:.35}}
+#ovSave small{display:block;color:var(--dim);font-weight:800;font-size:13px;margin:4px 0 0}
+#nameErr{min-height:22px;color:var(--bad-fg);font-weight:800;font-size:14px;margin-top:6px}
+#nameErr.shake{animation:nameShake .4s}
+@keyframes nameShake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+#ovPractice p{margin:4px 0 12px}
+
+/* leaderboard: one board per difficulty */
+.lbTop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;flex-wrap:wrap}
+.lbTop h3{margin:0;display:flex;align-items:center;gap:8px}
+#lbTabs{display:flex;gap:6px;background:var(--soft);padding:4px;border-radius:999px}
+#lbTabs button{padding:5px 16px;font-size:15px;background:transparent;box-shadow:none}
+#lbTabs button.on{background:var(--accent);color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+#lbWrap{position:relative}
+.lbRow,.lbHead{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 10px;border-bottom:2px dashed var(--line)}
+.lbHead{color:var(--dim);font-weight:800;font-size:14px}
+.lbName b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbName small{display:block;color:var(--dim);font-weight:700;font-size:13px;line-height:1.2}
+.lbScore{font-weight:800;font-size:18px}
+.lbN{font-weight:800}
+.lbEmpty{padding:18px 8px;text-align:center;color:var(--dim);font-weight:800}
+.lbRow.mine{background:var(--soft);border-radius:14px;animation:lbMine 1.6s ease-out}
+@keyframes lbMine{0%{background:var(--lav)}100%{background:var(--soft)}}
+.lbRow.bump .lbN{animation:lbBump .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes lbBump{0%{transform:translateY(-10px);opacity:.2}100%{transform:none;opacity:1}}
+.lbGhost{position:absolute;left:0;right:0;z-index:2;background:var(--lav);border-radius:14px;border-bottom:0;box-shadow:0 8px 22px rgba(90,70,170,.4);pointer-events:none}
+
+/* sound sliders live in the Settings window now */
+#sndBox{margin-top:14px;padding-top:12px;border-top:2px dashed var(--line)}
+#setOv .card{max-height:calc(100dvh - 24px);overflow-y:auto}
+#sndBox .vmHead{display:flex;align-items:center;justify-content:space-between;font-size:18px;margin-bottom:4px}
+#sndBox button{padding:5px 14px;font-size:14px}
+#sndBox .vmRow{display:grid;grid-template-columns:1fr auto;align-items:center;margin:6px 0;font-size:15px;font-weight:800}
+#sndBox .vmRow output{color:var(--dim);font-size:13px}
+#sndBox .vmRow input{grid-column:1/3;width:100%;height:28px;margin:0;padding:0;border:0;background:transparent;accent-color:var(--accent);cursor:pointer}
+#sndBox .vmRow.master{padding-bottom:8px;margin-bottom:10px;border-bottom:2px dashed var(--line)}
+#sndBox.muted .vmRow{opacity:.4}
+#vmReset{display:block;margin:10px auto 0;background:var(--soft);box-shadow:0 3px 0 var(--soft-sh)}
+#qToast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:100002;background:var(--ink);color:var(--card);font-weight:800;font-size:15px;padding:8px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s}
+#qToast.show{opacity:.95}
 </style>
 </head>
 <body>
@@ -549,14 +651,15 @@ header .chip{padding:3px 7px;font-size:14px}
   <div class="chip" id="modsChip"><span data-ic="puzzle"></span><svg id="modRing" viewBox="0 0 24 24"><circle class="t" cx="12" cy="12" r="8"/><circle class="f" id="ringFill" cx="12" cy="12" r="8"/></svg><span id="mods">0/6</span></div>
   <div class="chip beat" id="beat"></div>
   <button id="pauseBtn" class="ibtn" hidden title="Pause (P)" aria-label="Pause" data-ic="pause"></button>
-  <button id="muteBtn" class="ibtn" aria-label="Volume" aria-haspopup="true"></button>
   <button id="themeBtn" class="ibtn" aria-label="Theme"></button>
   <button id="keysBtn" class="ibtn" title="Shortcuts (?)" aria-label="Keyboard shortcuts" data-ic="keyboard"></button>
   <button id="setBtn" class="ibtn" title="Settings" aria-label="Settings" data-ic="settings"></button>
   <button id="openStart" class="chipbtn" aria-label="Start run"><span data-ic="play"></span><span class="lbl"> Start run</span></button>
+  <button id="exitBtn" class="ibtn exit" hidden title="Exit current game" aria-label="Exit current game" data-ic="exit"></button>
 </header>
 
 <div id="bar"><div id="fill"></div><div id="mark" hidden title="Time to beat"></div></div>
+<div id="coach" hidden><div class="cDots"><i></i><i></i><i></i><i></i></div><div class="cBody"><b class="cT"></b><span class="cX"></span></div></div>
 
 <main>
   <section class="view" id="v-manual">
@@ -1015,9 +1118,9 @@ else:
   </section>
 
   <section class="view" id="v-scores">
-    <div class="card" style="flex:1;overflow-y:auto">
-      <h3 style="margin:0 0 8px;display:flex;align-items:center;gap:8px"><span data-ic="trophy"></span> Leaderboard</h3>
-      <table id="lb"></table>
+    <div class="card" id="lbCard" style="flex:1;overflow-y:auto">
+      <div class="lbTop"><h3><span data-ic="trophy"></span> Leaderboard</h3><div id="lbTabs" role="tablist"><button type="button" data-l="easy">Easy</button><button type="button" data-l="hard">Hard</button><button type="button" data-l="all">All</button></div></div>
+      <div id="lbWrap"><div id="lb"></div></div>
       <div style="text-align:center;margin-top:14px"><button id="again" class="bigbtn"><span data-ic="play"></span> Play again</button></div>
     </div>
   </section>
@@ -1051,7 +1154,8 @@ else:
     <svg class="titleBomb" viewBox="0 0 150 150" aria-hidden="true"><circle cx="70" cy="90" r="46" fill="#4b4468"/><ellipse cx="54" cy="72" rx="13" ry="8" fill="#fff" opacity=".28" transform="rotate(-30 54 72)"/><rect x="57" y="36" width="26" height="14" rx="4" fill="#6b6396"/><path d="M70 36c0-14 10-18 22-23" fill="none" stroke="#c9a36b" stroke-width="5" stroke-linecap="round"/><g class="spark"><path d="M92 3l4 7 7 3-7 3-4 7-4-7-7-3 7-3z" fill="#ffd95e" stroke="#ff9d8a" stroke-width="2"/></g></svg>
     <h1 style="margin:0">Keep Prompting and Nobody Explodes</h1>
     <p>The defuser can see the bomb. You have the manual. Talk them through it before time runs out!</p>
-    <div class="btnrow"><button id="start" class="bigbtn"><span data-ic="play"></span> Start run</button><span class="betaWrap"><span class="betaTag">(BETA)</span><button id="startD" class="bigbtn alt">&#127911; Defuser mode</button></span><button id="howBtn" class="bigbtn alt"><span data-ic="info"></span> How to play</button></div>
+    <div class="btnrow"><button id="start" class="bigbtn"><span data-ic="play"></span> Start run</button><span class="betaWrap"><span class="betaTag">(BETA)</span><button id="startD" class="bigbtn alt">&#127911; Defuser mode</button></span></div>
+    <div class="btnrow" id="tutRow"><button id="startP" class="bigbtn alt"><span data-ic="cap"></span> Tutorial</button></div>
     <div id="exLevel" class="btnrow"><button id="exE" class="bigbtn alt">Easy &middot; 4 modules</button><button id="exH" class="bigbtn alt on">Hard &middot; 6 modules</button></div>
     <div id="dmLevel" class="btnrow" hidden><button id="lvE" class="bigbtn alt">Easy &middot; 8 modules</button><button id="lvH" class="bigbtn alt on">Hard &middot; 12 modules</button></div>
     <details>
@@ -1061,6 +1165,7 @@ else:
       <label style="display:block;margin-top:6px"><input type="checkbox" id="dbg" style="width:auto">debug: show bomb + answers (in Notes)</label>
     </details>
   </div>
+  <div id="qrBox"><svg class="qrSvg" viewBox="-2 -2 37 37" shape-rendering="crispEdges" role="img" aria-label="QR code that opens the game"><rect x="-2" y="-2" width="37" height="37" fill="#fff"/><path d="M0 0h7v1h-7zM9 0h2v1h-2zM13 0h1v1h-1zM15 0h1v1h-1zM18 0h2v1h-2zM21 0h3v1h-3zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM12 1h4v1h-4zM17 1h2v1h-2zM20 1h2v1h-2zM23 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h4v1h-4zM14 2h1v1h-1zM17 2h1v1h-1zM20 2h1v1h-1zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h1v1h-1zM11 3h3v1h-3zM15 3h1v1h-1zM18 3h2v1h-2zM21 3h3v1h-3zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h2v1h-2zM13 4h3v1h-3zM19 4h1v1h-1zM23 4h2v1h-2zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h4v1h-4zM13 5h5v1h-5zM19 5h1v1h-1zM21 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM11 7h1v1h-1zM16 7h2v1h-2zM20 7h2v1h-2zM23 7h2v1h-2zM0 8h1v1h-1zM3 8h1v1h-1zM5 8h2v1h-2zM8 8h2v1h-2zM11 8h1v1h-1zM13 8h1v1h-1zM16 8h1v1h-1zM18 8h4v1h-4zM23 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM0 9h2v1h-2zM3 9h3v1h-3zM7 9h7v1h-7zM16 9h1v1h-1zM20 9h1v1h-1zM24 9h4v1h-4zM31 9h2v1h-2zM1 10h1v1h-1zM3 10h1v1h-1zM6 10h1v1h-1zM8 10h2v1h-2zM13 10h2v1h-2zM16 10h1v1h-1zM18 10h5v1h-5zM24 10h1v1h-1zM27 10h2v1h-2zM30 10h1v1h-1zM32 10h1v1h-1zM1 11h3v1h-3zM7 11h2v1h-2zM11 11h6v1h-6zM19 11h3v1h-3zM25 11h1v1h-1zM28 11h2v1h-2zM31 11h1v1h-1zM0 12h1v1h-1zM2 12h2v1h-2zM6 12h2v1h-2zM11 12h1v1h-1zM14 12h1v1h-1zM17 12h1v1h-1zM19 12h3v1h-3zM23 12h4v1h-4zM29 12h1v1h-1zM32 12h1v1h-1zM1 13h1v1h-1zM4 13h2v1h-2zM8 13h4v1h-4zM13 13h1v1h-1zM18 13h2v1h-2zM22 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM28 13h1v1h-1zM30 13h3v1h-3zM1 14h1v1h-1zM3 14h2v1h-2zM6 14h2v1h-2zM9 14h1v1h-1zM11 14h4v1h-4zM20 14h1v1h-1zM23 14h6v1h-6zM31 14h1v1h-1zM2 15h4v1h-4zM7 15h2v1h-2zM12 15h6v1h-6zM19 15h1v1h-1zM21 15h1v1h-1zM24 15h1v1h-1zM26 15h3v1h-3zM31 15h1v1h-1zM0 16h1v1h-1zM4 16h6v1h-6zM12 16h2v1h-2zM17 16h1v1h-1zM20 16h2v1h-2zM23 16h2v1h-2zM26 16h1v1h-1zM28 16h1v1h-1zM31 16h1v1h-1zM0 17h2v1h-2zM8 17h1v1h-1zM11 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM23 17h2v1h-2zM27 17h1v1h-1zM29 17h1v1h-1zM0 18h2v1h-2zM3 18h4v1h-4zM8 18h3v1h-3zM12 18h3v1h-3zM18 18h1v1h-1zM20 18h2v1h-2zM24 18h3v1h-3zM30 18h3v1h-3zM3 19h3v1h-3zM8 19h2v1h-2zM11 19h4v1h-4zM16 19h2v1h-2zM20 19h2v1h-2zM23 19h5v1h-5zM1 20h11v1h-11zM13 20h1v1h-1zM15 20h2v1h-2zM20 20h2v1h-2zM23 20h2v1h-2zM1 21h1v1h-1zM3 21h1v1h-1zM7 21h1v1h-1zM10 21h2v1h-2zM14 21h1v1h-1zM16 21h1v1h-1zM20 21h1v1h-1zM24 21h3v1h-3zM30 21h3v1h-3zM0 22h4v1h-4zM6 22h3v1h-3zM10 22h1v1h-1zM13 22h1v1h-1zM18 22h5v1h-5zM25 22h1v1h-1zM29 22h2v1h-2zM32 22h1v1h-1zM1 23h2v1h-2zM4 23h1v1h-1zM11 23h1v1h-1zM14 23h3v1h-3zM18 23h2v1h-2zM21 23h1v1h-1zM25 23h1v1h-1zM29 23h1v1h-1zM32 23h1v1h-1zM0 24h1v1h-1zM3 24h4v1h-4zM8 24h2v1h-2zM11 24h3v1h-3zM16 24h2v1h-2zM21 24h1v1h-1zM24 24h6v1h-6zM31 24h1v1h-1zM8 25h1v1h-1zM11 25h1v1h-1zM13 25h3v1h-3zM19 25h4v1h-4zM24 25h1v1h-1zM28 25h2v1h-2zM31 25h1v1h-1zM0 26h7v1h-7zM9 26h1v1h-1zM13 26h2v1h-2zM17 26h1v1h-1zM20 26h3v1h-3zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h4v1h-4zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h2v1h-2zM12 27h3v1h-3zM16 27h2v1h-2zM19 27h1v1h-1zM21 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM9 28h1v1h-1zM12 28h1v1h-1zM15 28h1v1h-1zM17 28h1v1h-1zM20 28h3v1h-3zM24 28h6v1h-6zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h4v1h-4zM13 29h1v1h-1zM16 29h2v1h-2zM21 29h1v1h-1zM23 29h1v1h-1zM26 29h1v1h-1zM28 29h1v1h-1zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM10 30h2v1h-2zM14 30h1v1h-1zM17 30h1v1h-1zM21 30h1v1h-1zM24 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM10 31h1v1h-1zM14 31h1v1h-1zM17 31h5v1h-5zM23 31h4v1h-4zM0 32h7v1h-7zM8 32h2v1h-2zM11 32h1v1h-1zM15 32h2v1h-2zM18 32h2v1h-2zM21 32h1v1h-1zM24 32h2v1h-2zM28 32h1v1h-1zM31 32h1v1h-1z" fill="#2b2547"/></svg><small>Scan to play on your phone</small></div>
 </div>
 
 <div class="ov" id="howOv">
@@ -1105,6 +1210,15 @@ else:
       <div><b id="mpLbl">Module preview manual</b><small>The manual shows a window for every module with a picture of its panel. Tap a window to read its rules.</small></div>
       <button id="mpToggle" class="sw" type="button" role="switch" aria-checked="true" aria-labelledby="mpLbl"></button>
     </div>
+    <div id="sndBox"></div>
+  </div>
+</div>
+
+<div class="ov" id="exitOv">
+  <div class="card">
+    <h2 style="margin-top:0"><span data-ic="exit"></span>Exit this game?</h2>
+    <p>The clock is stopped. If you leave, this run is lost and you go back to the start screen.</p>
+    <div class="btnrow"><button id="exitStay" class="bigbtn alt">Keep playing</button><button id="exitGo" class="bigbtn danger"><span data-ic="exit"></span> Exit game</button></div>
   </div>
 </div>
 
@@ -1116,11 +1230,24 @@ else:
   <div class="card" style="position:relative">
     <button id="ovX" class="xbtn" aria-label="Close without saving" title="Close without saving" data-ic="close"></button>
     <h2 id="ovTitle" style="margin-top:0;padding-right:40px"></h2>
-    <p id="ovText"></p>
-    <div id="ovAns" hidden></div>
-    <div class="row">
-      <input id="name" maxlength="16" placeholder="Your name">
-      <button id="save">Save score</button>
+    <div id="ovReport">
+      <div class="ovHero" id="ovHero"></div>
+      <div class="ovStats" id="ovStats"></div>
+      <div id="ovMods"></div>
+      <div id="ovRank"></div>
+      <div id="ovDebrief" hidden></div>
+    </div>
+    <div id="ovPractice" hidden>
+      <p id="ovPText"></p>
+      <div class="btnrow"><button id="pAgain" class="bigbtn alt"><span data-ic="cap"></span> Tutorial again</button><button id="pReal" class="bigbtn"><span data-ic="play"></span> Play a real run</button></div>
+    </div>
+    <div id="ovSave">
+      <small>Enter your name for the leaderboard</small>
+      <div class="row">
+        <input id="name" maxlength="20" placeholder="Your name" autocomplete="off" spellcheck="false">
+        <button id="save">Save score</button>
+      </div>
+      <div id="nameErr" role="alert"></div>
     </div>
   </div>
 </div>
@@ -1148,7 +1275,7 @@ const PLANS = {
   hard: [['easy', 2], ['medium', 2], ['hard', 1], ['grief', 1]]         // Hard: 6 modules
 };
 let RUN_LEVEL = 'hard';                                                  // chosen on the start screen
-const DEFUSE_BONUS = { easy: 500, hard: 1500 };   // extra points for defusing every module (more on Hard)
+const DEFUSE_BONUS = { easy: 500, hard: 1500, practice: 0 };   // extra points for defusing every module (more on Hard)
 const WEIGHT = { easy: 300, medium: 500, hard: 800, grief: 1200 };
 const MATH_LETTERS = { A: 2, B: 5, C: 7, D: 3 };
 const PY_WORDS = ["ant", "bee", "cat", "dog", "eel", "fox", "gnu", "hen"];
@@ -1389,13 +1516,15 @@ function makeBomb(level = RUN_LEVEL) {
   for (let i = 0; i < 5; i++) serial += pick(Math.random() < .5 ? letters : digits);
   serial += pick(digits);
   const order = [];
-  for (const [d, n] of PLANS[level]) order.push(...shuffle(IDS_BY_DIFF[d]).slice(0, n));
+  if (level === 'practice') order.push('button');                 // the practice bomb has only the button
+  else for (const [d, n] of PLANS[level]) order.push(...shuffle(IDS_BY_DIFF[d]).slice(0, n));
   const m = {}, solved = {}, facts = { serial, batteries: R(4), carLit: Math.random() < .5 };   // some modules (like the cipher) depend on these
   order.forEach(id => { m[id] = MOD[id].make(facts); solved[id] = false; });
+  if (level === 'practice') m.button = practiceButton();
   return { ...facts, order, m, solved, level };
 }
 // where module cell i sits on the bomb picture (Hard: 3 columns, Easy: 2 columns in the middle)
-function cellPos(i, n) { return [(n === 4 ? 107 : 8) + (i >> 1) * 198, 46 + (i & 1) * 168]; }
+function cellPos(i, n) { if (n === 1) return [206, 132]; return [(n === 4 ? 107 : 8) + (i >> 1) * 198, 46 + (i & 1) * 168]; }
 function renderVenn(letters) {
   const px = v => (v + 3.2) * 100, py = v => (2.4 - v) * 100;
   let s = '<svg viewBox="0 0 640 480" role="img" aria-label="Venn diagram with four ovals"><rect x="2" y="2" width="636" height="476" rx="24" fill="var(--card)" stroke="var(--lav)" stroke-width="3"/>';
@@ -1858,7 +1987,7 @@ def('res', {
     const { has, pop } = c; let o = `<line x1="10" y1="50" x2="178" y2="50" stroke="${c.INK}" stroke-width="3" stroke-linecap="round"/><rect x="44" y="34" width="100" height="32" rx="14" fill="#f0e2c4" stroke="${c.INK}" stroke-width="2.5"/>`;
     const xs = [60, 76, 92, 114];
     if (has('res_bands')) o += pop('res_bands', s.bands.map((b, i) => `<rect x="${xs[i]}" y="35" width="10" height="30" fill="${i < 3 ? RES_COL[b] : TOL_COL[b]}" stroke="${c.INK}" stroke-width="1.2"/>`).join(''));
-    else { xs.forEach(x => { o += `<rect x="${x}" y="35" width="10" height="30" fill="none" stroke="${c.DIM}" stroke-width="1.5" stroke-dasharray="3 2"/>`; }); o += `<rect x="84" y="39" width="20" height="22" rx="5" fill="#f0e2c4"/>` + c.txt(94, 55, '?', 16, c.INK); }
+    else { xs.forEach(x => { o += `<rect x="${x}" y="35" width="10" height="30" fill="none" stroke="${c.DIM}" stroke-width="1.5" stroke-dasharray="3 2"/>`; }); }
     LETTERS4.forEach((L, i) => { o += letterBtn(c, 'res_' + L.toLowerCase(), L, s.opts[i], 6 + (i % 2) * 92, 82 + (i >> 1) * 38, 84, 30, 12, c.M); });
     return o;
   }
@@ -2441,6 +2570,8 @@ function render() {
   const running = !!(G && G.active && G.started);
   $('openStart').hidden = !!(G && G.active) || starting;
   $('pauseBtn').hidden = !running;
+  $('exitBtn').hidden = !(G && G.active);
+  coachUpdate();
   const sig = bombSig(); if (sig !== lastSig && !mobBombHidden()) { lastSig = sig; renderBomb(); }
   const urg = G && G.active ? Math.max(0, Math.min(1, 1 - pct / 55 + k * .12)) : 0;
   document.documentElement.style.setProperty('--urg', urg.toFixed(2));
@@ -2449,7 +2580,6 @@ function render() {
     const total = G.bomb.order.length, done = Object.values(G.bomb.solved).filter(Boolean).length;
     $('mods').textContent = done + '/' + total;
     if (done !== lastRing) { $('ringFill').style.strokeDashoffset = 50.27 * (1 - done / total); lastRing = done; }
-    if (G.active && !paused && s !== lastTick) { lastTick = s; SFX.tick(s <= 30); }
     if (G.active && !paused && msLeft() <= 0) end('timeout');
     $('dbgout').hidden = !$('dbg').checked;
     if ($('dbg').checked) $('dbgout').textContent = JSON.stringify({
@@ -2516,6 +2646,10 @@ function solve(id, text) {
   }
 }
 function strike(text) {
+  if (G.practice) {   // practice: strikes are shown but never end the run
+    mascotFlash('confused'); SFX.bad(); FX.strike();
+    note(`STRIKE (tutorial, no penalty): ${text}`, 'bad'); coachStrike(); return;
+  }
   G.strikes++;
   mascotFlash('confused');
   SFX.bad(); FX.strike();
@@ -2553,7 +2687,7 @@ function buildPrompt() {
   return BASE_PROMPT + '\n\nPANELS ON THIS BOMB (and how to treat each):\n' + ms.map(m => `- ${m.label}: ${m.rules}`).join('\n')
     + '\n\nACTIONS you can take, only when told to (the game decides whether the action was right):\n' + ms.map(m => '- ' + m.actDoc).join('\n')
     + '\n\nREVEAL items allowed: serial, batteries, indicator (say whether a CAR indicator is lit); ' + ms.map(m => m.tokDoc).join('; ') + '.'
-    + `\n\nOn [game start], greet briefly and say only that you see a bomb with ${ms.length === 4 ? 'four' : 'six'} panels: ${ms.map(m => m.label).join('; ')}.`
+    + `\n\nOn [game start], greet briefly and say only that you see a bomb with ${({ 1: 'one', 4: 'four', 6: 'six' })[ms.length] || ms.length} ${ms.length === 1 ? 'panel' : 'panels'}: ${ms.map(m => m.label).join('; ')}.`
     + '\n\nReply ONLY with JSON, no markdown:\n{"say":"what you say out loud","action":null,"reveal":["serial"]}\nor {"say":"...","action":{...one of the actions above...},"reveal":[...]}'
     + '\n\nSECRET BOMB STATE (only you can see this):\n' + JSON.stringify(bombView());
 }
@@ -2568,14 +2702,14 @@ const FALLBACK_MODELS = ['gemini-3.1-flash-lite', 'gemini-2.5-flash-lite'];
 const modelCooldown = {};   // model -> time until which we skip it after it was overloaded
 const isBusyErr = (status, msg) => [429, 500, 502, 503, 504].includes(status) || /high demand|overload|unavailable|try again later|quota/i.test(msg || '');
 
-async function callModel(model, sys) {
+async function callModel(model, sys, contents, cfg) {
   const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': $('key').value.trim() },
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: sys }] },
-      contents: G.history,
-      generationConfig: { responseMimeType: 'application/json', temperature: 0.8 }
+      contents,
+      generationConfig: { responseMimeType: 'application/json', temperature: 0.8, ...(cfg || {}) }
     })
   });
   let data = {};
@@ -2588,8 +2722,8 @@ async function callModel(model, sys) {
   return data;
 }
 
-async function askGemini() {
-  const sys = buildPrompt();
+async function askGemini(sysOverride, contentsOverride, cfg) {
+  const sys = sysOverride || buildPrompt(), contents = contentsOverride || G.history;
   const main = $('model').value.trim();
   const all = [...new Set([main, ...FALLBACK_MODELS].filter(Boolean))];
   let data = null, lastErr = null;
@@ -2598,7 +2732,7 @@ async function askGemini() {
     let list = all.filter(m => (modelCooldown[m] || 0) < Date.now());
     if (!list.length) list = all;
     for (const m of list) {
-      try { data = await callModel(m, sys); break; }
+      try { data = await callModel(m, sys, contents, cfg); break; }
       catch (e) {
         lastErr = e;
         if (!e.busy && e instanceof Error && e.message && !/fetch|network/i.test(e.message)) throw e;   // real error (bad key, bad request): don't hide it
@@ -2881,6 +3015,7 @@ async function wallRun({ close = false, onCovered, onOpening } = {}) {
   $('ring').classList.remove('pulse'); $('ring').style.strokeDashoffset = 314.16; $('pct').textContent = '0%';
 }
 
+let PRACTICE = false;
 function resetGame() {
   $('startOv').style.display = $('overlay').style.display = $('pauseOv').style.display = 'none';
   document.body.classList.remove('paused', 'panic');
@@ -2890,10 +3025,12 @@ function resetGame() {
   showThinking(false);
   toggleNotes(false); setCat('intro'); pvSet(false, true); showView('manual'); setChatOpen(false, true); mobReset();
   G = {
-    bomb: makeBomb(), active: true, busy: true, started: false, userPaused: false, last: null, auto: null, strikes: 0, pending: [], revealed: new Set(),
+    bomb: makeBomb(PRACTICE ? 'practice' : RUN_LEVEL), practice: PRACTICE, active: true, busy: true, started: false, userPaused: false, last: null, auto: null, strikes: 0, pending: [], revealed: new Set(),
     history: [{ role: 'user', parts: [{ text: '[game start] The expert is ready. Introduce yourself.' }] }]
   };
   $('introMods').innerHTML = INTRO_MODS[G.bomb.level];
+  if (PRACTICE) { G.coach = { stage: 0, sent: 0, at2: 0, since: Date.now(), flash: null, shown: '' }; $('mark').hidden = true; $('beat').innerHTML = ic('book', 16) + ' Tutorial \u00b7 not on the leaderboard'; }
+  else lbRender();
   shownRev = new Set(); shownSolved = new Set(); shownCut = new Set(); lastSig = ''; lastTick = -1; lastRing = -1;
   pausedLeft = RUN_SECONDS * 1000; paused = true;
   resetMascot(); chatBlurred = false;
@@ -2901,14 +3038,16 @@ function resetGame() {
   lock(true); render();
 }
 
-async function start() {
+async function startRun(practice) {
   if (starting) return;
   if (!$('key').value.trim()) return alert('Teacher: open Teacher settings and paste the Gemini API key first.');
   localStorage.setItem('gk', $('key').value.trim());
+  PRACTICE = !!practice;
   starting = true;
   await wallRun({ close: true, onCovered: resetGame, onOpening: () => turn(secsLeft()) });
   starting = false;
 }
+function start() { return startRun(false); }
 
 async function send() {
   if (!G || !G.active || G.busy || G.userPaused) return;
@@ -2920,50 +3059,209 @@ async function send() {
   const snap = secsLeft();            // time the player pressed Enter
   G.busy = true; pauseClock(); lock(true);
   say('me', text);
+  if (G.coach) G.coach.sent++;
   mascotThinking = true; updateMascot();
   const evs = G.pending.splice(0);
   await submitTurn({ snap, evs, noAction: false, userText: evs.map(e => `[game event] ${e}\n`).join('') + 'Expert: ' + text });
 }
 
 /* ---------- end of run + leaderboard ---------- */
+const lvOf = e => (e && e.level === 'easy' ? 'easy' : 'hard');           // old scores had no level: they were all Hard
+const LV_NAME = { easy: 'Easy', hard: 'Hard', all: 'All' };
+const LB_MAX = 200;                                                       // kept per difficulty, enough for a meaningful percentile
+const lbGet = () => { try { return JSON.parse(localStorage.getItem('lb') || '[]') || []; } catch { return []; } };
+const lbLevel = lv => lbGet().filter(e => lv === 'all' || lvOf(e) === lv).sort((a, b) => b.score - a.score);   // stable: on a tie the earlier score stays above
+let lbView = 'hard';                                                      // which board the Scores page shows
+
+/* ----- name rules: up to 20 characters, nothing rude, no links, no keyboard mashing ----- */
+const NAME_MAX = 20;
+const BAD_SUB = ['fuck', 'cunt', 'bitch', 'whore', 'nigga', 'nigger', 'faggot', 'retard', 'pussy', 'blowjob', 'asshole', 'motherf', 'hitler', 'cocksuck', 'dickhead', 'pukimak', 'chibai', 'cheebye'];
+const BAD_TOK = ['shit', 'shitty', 'fuk', 'fck', 'fuq', 'dick', 'cock', 'slut', 'rape', 'rapist', 'porn', 'sex', 'penis', 'vagina', 'cum', 'anus', 'ass', 'arse', 'bastard', 'twat', 'wank', 'kike', 'chink', 'spic', 'tranny', 'nazi', 'wtf', 'stfu', 'knn', 'cb', 'ccb', 'cnm', 'nmsl', 'puki', 'babi', 'nabei', 'lanjiao', 'kanina'];
+const MASH_ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
+const JUNK_NAMES = ['test', 'testing', 'asdf', 'qwerty', 'abc', 'abcd', 'xxx', 'null', 'undefined', 'none', 'nil', 'noname', 'no name'];
+function cleanName(raw, needName) {
+  const name = String(raw || '').replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').trim();
+  const friendly = 'That name can\u2019t go on the board. Try a friendly nickname (letters and numbers, up to ' + NAME_MAX + ').';
+  if (!name) return needName ? { ok: false, msg: 'Type a name first.' } : { ok: true, name: 'Anonymous' };
+  if ([...name].length > NAME_MAX) return { ok: false, msg: 'Names can be up to ' + NAME_MAX + ' characters.' };
+  const letters = (name.match(/\p{L}/gu) || []).length;
+  if (!letters) return { ok: false, msg: 'Use some letters in your name.' };
+  if (letters < 2 && !/[\p{Script=Han}\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(name)) return { ok: false, msg: 'Add at least two letters.' };
+  if (/https?:|www\.|\.(com|net|org|sg|io|gg)\b|@\S+\.\S+|\d{7,}/i.test(name)) return { ok: false, msg: friendly };
+  const norm = name.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[0@]/g, m => m === '0' ? 'o' : 'a').replace(/1/g, 'i').replace(/3/g, 'e').replace(/4/g, 'a').replace(/5/g, 's').replace(/7/g, 't').replace(/[$]/g, 's').replace(/!/g, 'i').replace(/\+/g, 't');
+  const squash = s => s.replace(/[^a-z]/g, ''), collapse = s => s.replace(/(.)\1+/g, '$1');
+  const sq = squash(norm), sqc = collapse(sq);
+  if (BAD_SUB.some(w => sq.includes(w) || sqc.includes(collapse(w)))) return { ok: false, msg: friendly };
+  const toks = norm.split(/[^a-z]+/).filter(Boolean);
+  if (toks.some(t => BAD_TOK.includes(t) || BAD_TOK.includes(collapse(t)))) return { ok: false, msg: friendly };
+  if (/(.)\1{3,}/iu.test(name)) return { ok: false, msg: 'That looks like random keys. Try a real nickname.' };
+  const L = name.toLowerCase().replace(/[^a-z]/g, '');
+  if (JUNK_NAMES.includes(name.toLowerCase()) || JUNK_NAMES.includes(L)) return { ok: false, msg: 'Pick a nickname that is yours.' };
+  if (L.length >= 5) {
+    const rows = MASH_ROWS.flatMap(r => [r, [...r].reverse().join('')]);
+    for (const r of rows) for (let i = 0; i + 5 <= r.length; i++) if (L.includes(r.slice(i, i + 5))) return { ok: false, msg: 'That looks like random keys. Try a real nickname.' };
+    if (!/[aeiouy]/.test(L)) return { ok: false, msg: 'That looks like random keys. Try a real nickname.' };
+    if (/^(.{3,4})\1+$/.test(L)) return { ok: false, msg: 'That looks like random keys. Try a real nickname.' };
+  }
+  return { ok: true, name };
+}
+function nameError(msg) {
+  const e = $('nameErr'); e.textContent = msg; e.classList.remove('shake'); void e.offsetWidth; e.classList.add('shake');
+  $('name').focus();
+}
+$('name').addEventListener('input', () => { $('nameErr').textContent = ''; });
+
+/* ----- the report on the end screen ----- */
+function rankInfo(level, score) {
+  const list = lbLevel(level), above = list.filter(e => e.score >= score).length;
+  return { rank: above + 1, total: list.length + 1, idx: above };
+}
+function rankHTML(ri, level) {
+  if (ri.total === 1) return `<div class="top">First!</div><div class="rtxt">First score on the ${LV_NAME[level]} board. Save it to set the bar.</div>`;
+  const top = Math.max(1, Math.ceil(ri.rank / ri.total * 100)), fill = Math.round(100 - (ri.rank - 1) / ri.total * 100);
+  return `<div class="top">${top >= 100 ? 'Keep going' : 'Top ' + top + '%'}</div><div class="rtxt">#${ri.rank} of ${ri.total} on the ${LV_NAME[level]} board${ri.rank === 1 ? ' \u00b7 new record!' : ''}<div class="pbar"><i data-w="${fill}"></i></div></div>`;
+}
+function showEndScreen(kind) {
+  const b = G.bomb, r = G.result, won = r.won;
+  $('ovReport').hidden = false; $('ovSave').hidden = false; $('ovPractice').hidden = true;
+  $('ovTitle').innerHTML = won ? ic('trophy') + 'Bomb defused!' : ic('bomb') + (kind === 'timeout' ? "BOOM! Time's up!" : 'BOOM! Too many strikes!');
+  $('ovHero').innerHTML = `<div><small>Score</small><span class="big">${r.score}</span></div><span class="lvlTag">${LV_NAME[lvOf(r)]}</span>`;
+  $('ovStats').innerHTML = `<div><small>Time left</small><b>${fmt(r.secs)}</b>${won ? `<em>+${r.bonus} bonus</em>` : ''}</div>`
+    + `<div><small>Strikes</small><b class="ovHearts">${heartsSVG(MAX_STRIKES - r.strikes, r.strikes)}</b></div>`
+    + `<div><small>Modules</small><b>${r.solved}/${r.total}</b></div>`;
+  $('ovMods').innerHTML = b.order.map(id => {
+    const ok = b.solved[id]; let a = '';
+    if (!ok) { try { a = String(MOD[id].ans(b.m[id], b)); } catch (e) { a = '?'; } }
+    return `<div class="omRow ${ok ? 'ok' : 'bad'}"><i>${ok ? '\u2713' : '\u2717'}</i><span>${esc(((n) => n.charAt(0).toUpperCase() + n.slice(1))(MOD[id].name.replace(/ (module|panel)$/, '')))}${ok ? '' : `<em>Answer: ${esc(a)}</em>`}</span></div>`;
+  }).join('');
+  $('ovRank').innerHTML = rankHTML(rankInfo(lvOf(r), r.score), lvOf(r));
+  $('ovDebrief').hidden = true;
+  $('name').value = ''; $('nameErr').textContent = ''; $('save').disabled = false;
+}
+function practiceEnd(kind) {
+  G.active = false; pauseClock(); lock(true); VOICE.stop(); VOICE.stopMic();
+  const won = kind === 'defused';
+  G.result = { practice: true, won };
+  $('ovTitle').innerHTML = won ? ic('trophy') + 'Tutorial complete!' : ic('bomb') + "Time's up";
+  $('ovReport').hidden = true; $('ovSave').hidden = true; $('ovPractice').hidden = false;
+  $('ovPText').textContent = won
+    ? 'You asked the defuser what they saw, found the rule in the manual and gave the right order. That is the whole game! Real bombs have up to 6 modules, a 6:00 clock and 3 strikes. Tutorial runs never go on the leaderboard.'
+    : 'The clock ran out, but that is fine: the tutorial is for learning. Try again and follow the coach at the top.';
+  if (won) { SFX.win(); FX.confetti(); } else { SFX.boom(); FX.boom(); }
+  setTimeout(() => { $('overlay').style.display = 'flex'; }, won ? 1400 : 1000);
+}
 function end(kind) {
   if (!G.active) return;
+  if (G.practice) return practiceEnd(kind);
   G.active = false; pauseClock(); lock(true); VOICE.stop(); VOICE.stopMic();
   const b = G.bomb, done = b.order.filter(id => b.solved[id]);
   const won = kind === 'defused', secs = secsLeft();
   G.result = { won, solved: done.length, total: b.order.length, level: b.level, secs, strikes: G.strikes,
     bonus: won ? DEFUSE_BONUS[b.level] : 0,
-    score: Math.max(0, done.reduce((a, id) => a + WEIGHT[MOD[id].diff], 0) + (won ? secs * 5 + DEFUSE_BONUS[b.level] : 0) - G.strikes * 100) };
-  $('ovTitle').innerHTML = won ? ic('trophy') + 'Bomb defused!' : ic('bomb') + (kind === 'timeout' ? "BOOM! Time's up!" : 'BOOM! Too many strikes!');
-  $('ovText').textContent = `Score: ${G.result.score} (${b.level === 'easy' ? 'Easy' : 'Hard'}, ${G.result.solved}/${G.result.total} modules, ${G.strikes} strikes${won ? ', ' + fmt(secs) + ' left, +' + G.result.bonus + ' full-defuse bonus' : ''}). Enter your name for the leaderboard:`;
-  $('name').value = '';
-  const ans = $('ovAns');                                        // when the bomb blows, show every module's answer
-  ans.hidden = won;
-  if (!won) ans.innerHTML = '<h3>The answers were:</h3>' + b.order.map(id => { let a; try { a = MOD[id].ans(b.m[id], b); } catch (e) { a = '?'; } return `<div><b>${b.solved[id] ? '<span class="ok">&#10003;</span> ' : ''}${esc(MOD[id].name.replace(/ (module|panel)$/, ''))}:</b>${esc(String(a))}</div>`; }).join('');
+    score: Math.max(0, done.reduce((a, id) => a + WEIGHT[MOD[id].diff], 0) + (won ? secs * 5 + DEFUSE_BONUS[b.level] - G.strikes * 100 : 0)) };   // solved modules always count; time, bonus and the strike penalty only apply when the bomb is defused
+  G.saved = false;
+  showEndScreen(kind);
   if (won) { SFX.win(); FX.confetti(); } else { SFX.boom(); FX.boom(); }
-  setTimeout(() => { $('overlay').style.display = 'flex'; setTimeout(() => $('name').focus(), 50); }, won ? 1400 : 1000);
+  setTimeout(() => {
+    $('overlay').style.display = 'flex'; setTimeout(() => $('name').focus(), 50);
+    const bar = document.querySelector('#ovRank .pbar i'); if (bar) setTimeout(() => { bar.style.width = bar.dataset.w + '%'; }, 250);
+  }, won ? 1400 : 1000);
+  fetchDebrief(kind);
 }
 
-const lbGet = () => JSON.parse(localStorage.getItem('lb') || '[]');
-function lbRender() {
-  const lb = lbGet();
-  $('lb').innerHTML = lb.length
-    ? '<tr><th>#</th><th>Name</th><th>Score</th><th>Result</th></tr>' +
-      lb.map((e, i) => `<tr><td>${i < 3 ? `<span class="medal m${i + 1}">${i + 1}</span>` : i + 1}</td><td>${esc(e.name)}</td><td>${e.score}</td><td>${(e.won ? 'defused, ' + fmt(e.secs) + ' left' : e.solved + '/' + (e.total || 6) + ' modules') + (e.level ? ' · ' + (e.level === 'easy' ? 'Easy' : 'Hard') : '')}</td></tr>`).join('')
-    : '<tr><td>No scores yet. Be the first!</td></tr>';
-  const t = lb.find(e => (e.level || 'hard') === RUN_LEVEL);   // best run on the chosen difficulty (old scores were all Hard)
+/* ----- the defuser's short debrief (one extra AI call, optional) ----- */
+const DEBRIEF_SYS = `You are the DEFUSER from a bomb-defusal game, talking to the EXPERT (the human) right after the run ended. The expert had the manual; you could only see the bomb.
+Write a short, warm, lightly funny debrief about HOW THE EXPERT COMMUNICATED with you, using the transcript: did they ask for the right facts, give clear one-step instructions, avoid vague words? Mention one specific thing they did well and one concrete tip for next time (about clear prompting). Speak in first person ("I..."), 2-3 sentences, at most 55 words, no scores, no markdown, no emojis.
+Reply ONLY with JSON: {"debrief":"..."}`;
+function debriefInput(kind) {
+  const b = G.bomb, r = G.result, lines = [];
+  for (const h of G.history) {
+    const t = (h.parts || []).map(p => p.text || '').join('');
+    if (h.role === 'model') { try { const s = JSON.parse(t.replace(/```json|```/g, '').trim()).say; if (s) lines.push('Defuser: ' + s); } catch { lines.push('Defuser: ' + t); } }
+    else t.split('\n').forEach(l => { l = l.trim(); if (!l || l.startsWith('[game start]')) return; lines.push(l.startsWith('[game event]') ? 'Game: ' + l.slice(12).trim() : l); });
+  }
+  let tr = lines.join('\n'); if (tr.length > 5000) tr = '...' + tr.slice(-5000);
+  const head = `RESULT: ${r.won ? 'bomb defused' : kind === 'timeout' ? 'time ran out' : 'too many strikes'}, ${fmt(r.secs)} left, ${r.strikes} strike(s), ${r.solved}/${r.total} modules (${LV_NAME[lvOf(r)]}).\nMODULES: ${b.order.map(id => MOD[id].name + ' ' + (b.solved[id] ? 'defused' : 'not defused')).join('; ')}`;
+  return head + '\n\nTRANSCRIPT:\n' + tr;
+}
+async function fetchDebrief(kind) {
+  const run = G, box = $('ovDebrief');
+  box.hidden = false;
+  box.innerHTML = '<b>The defuser\u2019s debrief</b><div class="dbSkel"><i></i><i></i></div>';
+  try {
+    const { r, raw } = await askGemini(DEBRIEF_SYS, [{ role: 'user', parts: [{ text: debriefInput(kind) }] }], { temperature: 0.9 });
+    if (G !== run) return;
+    const t = String((r && (r.debrief || r.say)) || raw || '').trim();
+    if (!t) throw new Error('empty');
+    box.innerHTML = '<b>The defuser\u2019s debrief</b>' + esc(t);
+  } catch (e) { if (G === run) box.hidden = true; }
+}
+
+/* ----- leaderboard page: one board per difficulty ----- */
+const rankCell = i => i < 3 ? `<span class="medal m${i + 1}">${i + 1}</span>` : String(i + 1);
+const lbRowHTML = (e, i) => `<div class="lbRow"><span class="lbN">${rankCell(i)}</span><span class="lbName"><b>${esc(e.name)}</b><small>${lbView === 'all' ? LV_NAME[lvOf(e)] + ' \u00b7 ' : ''}${e.won ? 'defused, ' + fmt(e.secs) + ' left' : e.solved + '/' + (e.total || 6) + ' modules'}</small></span><span class="lbScore">${e.score}</span></div>`;
+function lbRender(opts) {
+  const lv = lbView, list = (opts && opts.list) || lbLevel(lv);
+  $('lb').innerHTML = list.length
+    ? '<div class="lbHead"><span>#</span><span>Name</span><span>Score</span></div>' + list.map(lbRowHTML).join('')
+    : `<div class="lbEmpty">No ${lv === 'all' ? '' : LV_NAME[lv] + ' '}scores yet. Be the first!</div>`;
+  document.querySelectorAll('#lbTabs button').forEach(b => b.classList.toggle('on', b.dataset.l === lv));
+  const t = lbLevel(RUN_LEVEL)[0];   // best run on the chosen difficulty (shown in the header)
   $('mark').hidden = !(t && t.won);
   if (t && t.won) $('mark').style.left = (t.secs / RUN_SECONDS * 100) + '%';
-  $('beat').innerHTML = ic('trophy', 16) + (t ? ` ${RUN_LEVEL === 'easy' ? 'Easy' : 'Hard'} to beat: ${esc(t.name)} · ${t.score} pts` + (t.won ? ` · ${fmt(t.secs)} left` : '') : ` No ${RUN_LEVEL === 'easy' ? 'Easy' : 'Hard'} record yet!`);
+  $('beat').innerHTML = ic('trophy', 16) + (t ? ` ${LV_NAME[RUN_LEVEL]} to beat: ${esc(t.name)} \u00b7 ${t.score} pts` + (t.won ? ` \u00b7 ${fmt(t.secs)} left` : '') : ` No ${LV_NAME[RUN_LEVEL]} record yet!`);
+}
+document.querySelectorAll('#lbTabs button').forEach(b => b.onclick = () => { lbAnimTok++; lbView = b.dataset.l; lbRender(); });
+
+let lbAnimTok = 0;
+async function lbAnimateInsert(level, entry, idx, before) {
+  const tok = ++lbAnimTok;
+  lbView = level; lbRender({ list: before });                       // the board as it was, without the new row
+  const card = $('lbCard'), wrap = $('lbWrap'), list = $('lb');
+  await wait(380);                                                   // let the Scores page slide in first
+  if (tok !== lbAnimTok) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { lbRender(); return; }
+  const rows = [...list.querySelectorAll('.lbRow')];
+  const below = rows.slice(idx);                                     // the rows that have to move down
+  const topOf = el => el.getBoundingClientRect().top - card.getBoundingClientRect().top + card.scrollTop;
+  const slot = rows[idx] || rows[rows.length - 1];
+  if (slot) card.scrollTo({ top: Math.max(0, topOf(slot) - card.clientHeight / 2 + slot.offsetHeight / 2), behavior: 'smooth' });
+  await wait(450);
+  if (tok !== lbAnimTok) return;
+  const tmp = document.createElement('div'); tmp.innerHTML = lbRowHTML(entry, idx);
+  const row = tmp.firstElementChild; row.classList.add('mine');
+  wrap.style.overflow = 'hidden';                                    // the sliding row must not cause a sideways scrollbar
+  // 1) the names below move down to make space (the new row is measured off-screen first)
+  if (below.length) {
+    const probe = row.cloneNode(true); probe.style.cssText = 'position:absolute;visibility:hidden;left:0;right:0'; list.appendChild(probe);
+    const step = probe.offsetHeight; probe.remove();
+    below.forEach(r => { r.style.transition = 'transform .5s cubic-bezier(.3,.8,.3,1)'; r.style.transform = `translateY(${step}px)`; });
+    await wait(540);
+    if (tok !== lbAnimTok) return;
+  }
+  // 2) the new row appears in the gap: it slides in from the right a little while fading in
+  below.forEach((r, k) => { r.style.transition = 'none'; r.style.transform = ''; r.querySelector('.lbN').innerHTML = rankCell(idx + k + 1); });
+  list.insertBefore(row, rows[idx] || null);
+  row.style.transition = 'none'; row.style.opacity = '0'; row.style.transform = 'translateX(28px)';
+  void row.offsetWidth;
+  row.style.transition = 'transform .55s cubic-bezier(.2,.8,.25,1), opacity .5s ease-out';
+  row.style.opacity = '1'; row.style.transform = 'translateX(0)';
+  setTimeout(() => { row.style.transition = row.style.opacity = row.style.transform = ''; below.forEach(r => { r.style.transition = ''; }); wrap.style.overflow = ''; }, 650);
 }
 function saveScore() {
-  const name = $('name').value.trim() || 'Anonymous';
-  const lb = lbGet(); lb.push({ name, ...G.result });
-  lb.sort((a, b) => b.score - a.score);
-  const n = { easy: 0, hard: 0 };   // keep the top 10 of each difficulty
-  localStorage.setItem('lb', JSON.stringify(lb.filter(e => n[e.level || 'hard']++ < 10)));
+  if (!G || !G.result || G.result.practice || G.saved) return;
+  const v = cleanName($('name').value);
+  if (!v.ok) return nameError(v.msg);
+  G.saved = true; $('save').disabled = true;
+  const level = lvOf(G.result), before = lbLevel(level);
+  const entry = { name: v.name, ...G.result };
+  const idx = before.filter(e => e.score >= entry.score).length;
+  const all = lbGet(); all.push(entry); all.sort((a, b) => b.score - a.score);
+  const n = { easy: 0, hard: 0 };
+  localStorage.setItem('lb', JSON.stringify(all.filter(e => n[lvOf(e)]++ < LB_MAX)));
   $('overlay').style.display = 'none';
-  lbRender(); showView('scores');
+  showView('scores');
+  lbAnimateInsert(level, entry, idx, before);
 }
 
 
@@ -3034,6 +3332,8 @@ calcDraw();
 
 /* ---------- icons, faces, hearts ---------- */
 const ICONS = {
+  exit: '<path d="M13 4.5H8a1.5 1.5 0 0 0-1.5 1.5v12A1.5 1.5 0 0 0 8 19.5h5"/><path d="M13 4.5l6 2v11l-6 2z"/><circle cx="16" cy="12" r=".9" fill="currentColor"/><path d="M3 12h5M5.5 9.5L3 12l2.5 2.5"/>',
+  cap: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5M22 9v6"/>',
   res: '<path d="M2 12h4l1.5-4 3 8 3-8 3 8 1.5-4H22"/>',
   bin: '<rect x="2.5" y="8" width="4" height="8" rx="1.2"/><rect x="8.5" y="8" width="4" height="8" rx="1.2"/><rect x="14.5" y="8" width="4" height="8" rx="1.2"/><path d="M21 8v8"/>',
   afn: '<path d="M3 17h8l9-11"/><path d="M3 21h18"/>',
@@ -3179,38 +3479,25 @@ const FX = {
 /* ---------- theme + sound buttons ---------- */
 function setTheme(t) { document.documentElement.dataset.theme = t; localStorage.setItem('theme', t); $('themeBtn').innerHTML = ic(t === 'dark' ? 'sun' : 'moon'); $('themeBtn').title = t === 'dark' ? 'Light mode' : 'Dark mode'; }
 $('themeBtn').onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
-/* ---------- volume menu (replaces the mute button): one slider per sound ---------- */
-const volMenu = document.createElement('div');
-volMenu.id = 'volMenu'; volMenu.hidden = true;
-volMenu.innerHTML = '<div class="vmHead"><b>Sound</b><button id="vmMute" type="button"></button></div>'
+/* ---------- sound settings (inside the Settings window): one slider per sound ---------- */
+const sndBox = $('sndBox');
+sndBox.innerHTML = '<div class="vmHead"><b>Sound</b><button id="vmMute" type="button"></button></div>'
   + [['master', 'Master volume'], ...SFX_GROUPS].map(([k, l]) => `<label class="vmRow${k === 'master' ? ' master' : ''}"><span>${l}</span><output></output><input type="range" min="0" max="100" step="5" data-g="${k}" aria-label="${l}"></label>`).join('')
   + '<button id="vmReset" type="button">Reset all</button>';
-document.body.appendChild(volMenu);
 function drawMute() {
-  const off = SFX.isMuted() || SFX.get('master') === 0;
-  $('muteBtn').innerHTML = ic(off ? 'mute' : 'volume'); $('muteBtn').title = 'Volume (M = mute)';
   $('vmMute').textContent = SFX.isMuted() ? 'Unmute' : 'Mute all';
-  volMenu.classList.toggle('muted', SFX.isMuted());
-  volMenu.querySelectorAll('input').forEach(i => { const v = Math.round(SFX.get(i.dataset.g) * 100); i.value = v; i.parentNode.querySelector('output').textContent = v + '%'; });
+  sndBox.classList.toggle('muted', SFX.isMuted());
+  sndBox.querySelectorAll('input').forEach(i => { const v = Math.round(SFX.get(i.dataset.g) * 100); i.value = v; i.parentNode.querySelector('output').textContent = v + '%'; });
 }
-function toggleMute() { SFX.setMuted(!SFX.isMuted()); drawMute(); SFX.click(); }
-function toggleVolMenu(open) {
-  const o = open === undefined ? volMenu.hidden : open;
-  if (o) {
-    const r = $('muteBtn').getBoundingClientRect(), top = r.bottom + 8;
-    volMenu.style.top = top + 'px'; volMenu.style.right = Math.max(10, innerWidth - r.right - 6) + 'px'; volMenu.style.maxHeight = Math.max(180, innerHeight - top - 10) + 'px';
-    drawMute();
-  }
-  volMenu.hidden = !o;
+function quickToast(t) {
+  let e = $('qToast'); if (!e) { e = document.createElement('div'); e.id = 'qToast'; document.body.appendChild(e); }
+  e.textContent = t; e.classList.add('show'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('show'), 1400);
 }
-$('muteBtn').onclick = () => toggleVolMenu();
-$('vmMute').onclick = toggleMute;
+function toggleMute() { SFX.setMuted(!SFX.isMuted()); drawMute(); SFX.click(); quickToast(SFX.isMuted() ? 'Sound off' : 'Sound on'); }
+$('vmMute').onclick = () => { SFX.setMuted(!SFX.isMuted()); drawMute(); SFX.click(); };
 $('vmReset').onclick = () => { SFX.reset(); SFX.setMuted(false); drawMute(); SFX.msg(); };
-volMenu.addEventListener('input', e => { const g = e.target.dataset && e.target.dataset.g; if (!g) return; SFX.set(g, e.target.value / 100); e.target.parentNode.querySelector('output').textContent = e.target.value + '%'; $('muteBtn').innerHTML = ic(SFX.isMuted() || SFX.get('master') === 0 ? 'mute' : 'volume'); });
-volMenu.addEventListener('change', e => { const g = e.target.dataset && e.target.dataset.g; if (g) SFX.preview(g); });   // let go of a slider = hear that sound
-document.addEventListener('pointerdown', e => { if (!volMenu.hidden && !e.target.closest('#volMenu, #muteBtn')) volMenu.hidden = true; });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') volMenu.hidden = true; });
-addEventListener('resize', () => { volMenu.hidden = true; });
+sndBox.addEventListener('input', e => { const g = e.target.dataset && e.target.dataset.g; if (!g) return; SFX.set(g, e.target.value / 100); e.target.parentNode.querySelector('output').textContent = e.target.value + '%'; });
+sndBox.addEventListener('change', e => { const g = e.target.dataset && e.target.dataset.g; if (g) SFX.preview(g); });   // let go of a slider = hear that sound
 document.addEventListener('pointerdown', () => { SFX.click; }, { once: true });
 document.addEventListener('input', e => { if (e.target.matches && e.target.matches('.gtxt')) SFX.type(); });
 
@@ -3323,15 +3610,15 @@ function showSlide(i) {
   $('howNext').textContent = howI === n - 1 ? 'Got it!' : 'Next';
 }
 function openHow() { $('howOv').style.display = 'flex'; showSlide(0); }
-$('howBtn').onclick = openHow;
 $('howX').onclick = () => $('howOv').style.display = 'none';
 $('howPrev').onclick = () => showSlide(howI - 1);
 $('howNext').onclick = () => { if (howI >= document.querySelectorAll('#howOv .slide').length - 1) $('howOv').style.display = 'none'; else showSlide(howI + 1); };
-$('keysX').onclick = () => $('keysOv').style.display = 'none';
-$('keysBtn').onclick = () => $('keysOv').style.display = 'flex';
+$('keysX').onclick = () => closeWin('keysOv');
+$('keysBtn').onclick = () => openWin('keysOv');
 
 /* ---------- settings + module preview manual ---------- */
 const INTRO_MODS = {
+  practice: 'This is the <b>Tutorial</b> bomb with just <b>1 module</b>: the <b>Button</b>. The coach at the top of the screen will tell you what to do next. Tutorial runs never go on the leaderboard.',
   hard: 'This is a <b>Hard</b> bomb with <b>6 modules</b>: <b>2 Easy</b> (left column), <b>2 Medium</b> (middle column), <b>1 Hard</b> (top right) and <b>1 Grief</b> (bottom right). The bomb picture never shows difficulty names, only this manual does. Not every module in the book is on every bomb, and the defuser will tell you what they see.',
   easy: 'This is an <b>Easy</b> bomb with <b>4 modules</b>: <b>2 Easy</b> (left column), <b>1 Medium</b> (top right) and <b>1 Hard</b> (bottom right). The bomb picture never shows difficulty names, only this manual does. Not every module in the book is on every bomb, and the defuser will tell you what they see.'
 };
@@ -3369,10 +3656,100 @@ function mpBuild() {                                             // one window p
   $('mpGrid').innerHTML = h;
   $('mpGrid').querySelectorAll('.mpw').forEach(b => b.onclick = () => goCat(b.dataset.c));
 }
-$('setBtn').onclick = () => $('setOv').style.display = 'flex';
-$('setX').onclick = () => $('setOv').style.display = 'none';
+$('setBtn').onclick = () => openWin('setOv');
+$('setX').onclick = () => closeWin('setOv');
 $('mpToggle').onclick = () => setPv(!pvOn);
 $('mpBack').onclick = () => pvSet(false);
+
+
+/* ---------- practice bomb: a coach walks the player through the button module ---------- */
+const COACH = [
+  { t: 'Tutorial bomb', x: 'This bomb has just one module: the <b>Button</b>. Follow the steps up here. The tutorial never goes on the leaderboard.' },
+  { t: 'Step 1 of 4: ask what the defuser sees', x: 'The defuser can see the bomb but has never read the manual. Ask what they see, for example <i>\u201cWhat do you see on the bomb?\u201d</i> and press Send.' },
+  { t: 'Step 2 of 4: find the rule, ask for the details', x: 'Open the <b>Button</b> page in the manual (it is glowing). Its rules depend on the button\u2019s <b>colour</b> and its <b>label</b>, so ask the defuser for both.' },
+  { t: 'Step 3 of 4: decide what to do', x: 'Read the rules from the top and use the <b>first one that matches</b>. Then tell the defuser to <b>tap</b> or <b>hold</b> the button.' },
+  { t: 'Step 4 of 4: release at the right moment', x: 'The button is held and a strip lit up. Ask the defuser for the <b>strip colour</b>, find it in the manual\u2019s table, then tell them to <b>release</b> when a seconds digit on the timer matches.' }
+];
+function practiceButton() {
+  const opts = [['blue', 'ABORT'], ['yellow', 'PRESS'], ['yellow', 'ABORT'], ['red', 'HOLD'], ['red', 'HOLD']];   // each one needs only the colour and the label
+  const [color, label] = pick(opts);
+  return { color, label, held: false, strip: null };
+}
+function coachGlow(list) {
+  document.querySelectorAll('.coachGlow').forEach(e => { if (!list.includes(e)) e.classList.remove('coachGlow'); });
+  list.forEach(e => e && e.classList.add('coachGlow'));
+}
+function coachStrike() {
+  if (!G || !G.coach) return;
+  G.coach.flash = { x: '<b>That was a strike.</b> Strikes never end a tutorial run, so try again: read the rules from the top and use the first one that matches.', until: Date.now() + 10000, sent: G.coach.sent };
+}
+function coachUpdate() {
+  const on = !!(G && G.practice && G.active), el = $('coach');
+  el.hidden = !on;
+  if (!on) { coachGlow([]); return; }
+  const c = G.coach, s = G.bomb.m.button, now = Date.now();
+  const quiet = !G.busy && !sayBusy && !sayQ.length;
+  const info = G.revealed.has('button_colour') && G.revealed.has('button_label');
+  const dwell = now - c.since > 2500;
+  let st = c.stage;
+  if (st < 1 && G.started && quiet) st = 1;
+  else if (st === 1 && c.sent >= 1 && quiet && dwell) { st = 2; c.at2 = c.sent; }
+  else if (st === 2 && quiet && dwell && (info || c.sent - c.at2 >= 3)) st = 3;
+  if (s && s.held && st < 4) st = 4;
+  if (st !== c.stage) { c.stage = st; c.since = now; c.flash = null; }
+  if (c.flash && (now > c.flash.until || c.sent !== c.flash.sent)) c.flash = null;
+  const key = c.stage + (c.flash ? 'f' : '');
+  if (key !== c.shown) {
+    c.shown = key;
+    const d = COACH[c.stage];
+    el.classList.toggle('warn', !!c.flash);
+    el.querySelector('.cT').textContent = d.t;
+    el.querySelector('.cX').innerHTML = c.flash ? c.flash.x : d.x;
+    el.querySelectorAll('.cDots i').forEach((i, k) => { i.classList.toggle('done', k + 1 < c.stage); i.classList.toggle('on', k + 1 === c.stage); });
+    const body = el.querySelector('.cBody'); body.style.animation = 'none'; void body.offsetWidth; body.style.animation = '';
+  }
+  if (c.stage === 1) coachGlow([$('msg').parentNode]);
+  else if (c.stage >= 2) {
+    const open = view === 'manual' && curCat === 'button' && (!pvOn || pvIsOpen());
+    coachGlow(open ? [] : [...document.querySelectorAll('.mpw[data-c="button"], #cats button[data-c="button"]')]);
+  } else coachGlow([]);
+}
+
+/* ---------- ticking: once a second, twice a second in the last minute ---------- */
+let lastTickN = -1;
+setInterval(() => {
+  if (!G || !G.active || paused) { lastTickN = -1; return; }
+  const ms = msLeft(), step = ms <= 60000 ? 500 : 1000, n = Math.floor(ms / step);
+  if (n !== lastTickN) { lastTickN = n; SFX.tick(ms <= 30000); }
+}, 50);
+
+/* ---------- windows that pause the game (shortcuts, settings, exit) ---------- */
+const PAUSE_WINS = ['keysOv', 'setOv', 'exitOv'];
+function syncWinPause() {
+  if (!G || !G.active) return;
+  const open = PAUSE_WINS.some(id => $(id).style.display === 'flex');
+  if (open && !G.userPaused) { G.userPaused = G.winPaused = true; pauseClock(); lock(true); VOICE.stop(); VOICE.stopMic(); }
+  else if (!open && G.winPaused) { G.winPaused = G.userPaused = false; if (!G.busy && G.started) { resumeClock(); lock(false); } }
+}
+function openWin(id) { $(id).style.display = 'flex'; syncWinPause(); }
+function closeWin(id) { $(id).style.display = 'none'; syncWinPause(); }
+async function exitToStart() {
+  try { VOICE.stop(); VOICE.stopMic(); } catch {}
+  try { speechSynthesis.cancel(); } catch {}
+  if (G) G.active = false;
+  pauseClock();
+  $('exitOv').style.display = 'none';
+  sessionStorage.setItem('quickStart', '1');
+  const wall = $('wall'); wall.classList.remove('gone'); void wall.offsetWidth; wall.classList.remove('open');
+  await wait(950);
+  location.reload();
+}
+$('exitBtn').onclick = () => openWin('exitOv');
+$('exitStay').onclick = () => closeWin('exitOv');
+$('exitGo').onclick = exitToStart;
+$('startP').onclick = () => startRun(true);
+$('pAgain').onclick = () => { $('overlay').style.display = 'none'; startRun(true); };
+$('pReal').onclick = () => { $('overlay').style.display = 'none'; $('startOv').style.display = 'flex'; };
 
 /* ---------- keyboard shortcuts ---------- */
 const PAGES = ['intro', 'wires', 'button', 'math', 'hh', 'res', 'bin', 'afn', 'pwd', 'loss', 'python', 'cm', 'dt', 'tok', 'cae', 'sym', 'sql', 'leak', 'ohm', 'mor', 'lg', 'venn', 'knn', 'pwm', 'pin', 'gd', 'pc', 'cos', 'etl'];   // easy, then medium, hard, grief
@@ -3380,7 +3757,7 @@ document.addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   const t = e.target, typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable || (t.closest && t.closest('#calc')));
   if (e.key === 'Escape') {
-    for (const id of ['keysOv', 'howOv', 'setOv', 'overlay']) if ($(id).style.display === 'flex') { $(id).style.display = 'none'; return; }
+    for (const id of ['exitOv', 'keysOv', 'howOv', 'setOv', 'overlay']) if ($(id).style.display === 'flex') { if (PAUSE_WINS.includes(id)) closeWin(id); else $(id).style.display = 'none'; return; }
     if (G && G.userPaused) return setPause(false);
     if (pvOn && pvIsOpen()) return pvSet(false);   // module page -> back to the module windows
     if (t === $('msg')) chatBlurred = true;
@@ -3389,11 +3766,11 @@ document.addEventListener('keydown', e => {
     return;
   }
   if (typing) return;
-  const anyOv = ['startOv', 'overlay', 'howOv', 'keysOv', 'setOv'].some(id => $(id).style.display === 'flex');
+  const anyOv = ['startOv', 'overlay', 'howOv', 'keysOv', 'setOv', 'exitOv'].some(id => $(id).style.display === 'flex');
   if (anyOv || (G && G.userPaused && e.key.toLowerCase() !== 'p')) return;
   const k = e.key;
   if (k === '/') { e.preventDefault(); chatBlurred = false; showView('manual'); setChatOpen(true); if (!$('msg').disabled) $('msg').focus(); }
-  else if (k === '?') { $('keysOv').style.display = 'flex'; }
+  else if (k === '?') { openWin('keysOv'); }
   else if (k === 'n' || k === 'N') toggleNotes();
   else if (k === 'p' || k === 'P') { if (G && G.active && G.started) setPause(!G.userPaused); }
   else if (k === 'm' || k === 'M') toggleMute();
@@ -3530,15 +3907,17 @@ renderVenn(makeVennLetters());
 hydrateIcons(); setTheme(document.documentElement.dataset.theme); drawMute();
 hydrateIcons(); mpBuild(); setPv(pvOn);
 lbRender(); render(); setCat('intro'); showView('manual'); fitChat(true);
-wallRun({});   // first-load loading screen
+if (sessionStorage.getItem('quickStart')) { sessionStorage.removeItem('quickStart'); (async () => { await wait(150); $('wall').classList.add('open'); await wait(900); $('wall').classList.add('gone'); })(); }   // came back from the exit button: just open the curtain
+else wallRun({});   // first-load loading screen
 
 </script>
-<div id=dm hidden><div id=dmTop><b id=dmT>10:00</b><span id=dmH></span><span id=dmN>0/10</span></div><div id=dmBomb><div id=dmSides></div></div>
-<div id=dmBar><div class=exs><div id=ex_mia class=ex><b>Joleen</b><small>Better at easier modules</small><em id=st_mia>ready</em></div><img id=dmMas alt="" draggable=false><div id=ex_kai class=ex><b>Billy</b><small>Better at harder modules</small><em id=st_kai>ready</em></div><img id=dmMas2 alt="" draggable=false></div><div id=dmMic><div id=dmCap></div><button id=mic aria-label="Hold to talk"></button><small>hold to talk &middot; say Joleen or Billy first</small></div><button id=flip>&#10226; Flip bomb</button></div><div id=dmEnd hidden></div></div>
+<div id=dm hidden><div id=dmTop><b id=dmT>10:00</b><span id=dmH></span><span id=dmN>0/10</span><button id=dmExit class=exit aria-label="Exit current game" title="Exit current game"></button></div><div id=dmBomb><div id=dmSides></div></div>
+<div id=dmBar><div class=exs><div id=ex_mia class=ex><b>John</b><small>Better at easier modules</small><em id=st_mia>ready</em></div><img id=dmMas alt="" draggable=false><div id=ex_kai class=ex><b>James</b><small>Better at harder modules</small><em id=st_kai>ready</em></div><img id=dmMas2 alt="" draggable=false></div><div id=dmMic><div id=dmCap></div><div id=dmInRow><button id=mic aria-label="Hold to talk"></button><input id=dmIn type=text maxlength=400 autocomplete=off placeholder="Type or hold the mic. Say John or James first"><button id=dmSend class=bigbtn>Send</button></div><small>hold the mic to talk, fix anything misheard, then press Send</small></div><button id=flip>&#10226; Flip bomb</button></div><div id=dmEnd hidden></div></div>
 <script>
 (()=>{
+$('dmExit').innerHTML=ic('exit');$('dmExit').onclick=()=>openWin('exitOv');
 const SEC=600,T={mia:{easy:4,medium:8,hard:22,grief:36},kai:{easy:8,medium:12,hard:14,grief:24}};
-const NAME={mia:/\b(joleen|jolene|joline|jolin|jolean|julene|jo\s?leen|jo\s?lene|joe\s?lean|joe\s?lene)\b/i,kai:/\b(billy|billie|billi|bily|billey|bill)\b/i},DN={mia:'Joleen',kai:'Billy'};
+const NAME={mia:/\b(john|jon|jonn|jhon|jahn|johnn|johnny|jonny|jawn)\b/i,kai:/\b(james|jame|jaymes|jaims|jaymz|jams|jaemes|jaimes|jimmy|jim)\b/i},DN={mia:'John',kai:'James'};
 let D=null,ac=null;const dm=$('dm');
 const left=()=>SEC-(Date.now()-D.t0)/1000;
 let mCur='',mTmp=0;const mImg=$('dmMas');
@@ -3597,10 +3976,10 @@ const mkD=d=>{const el=document.createElement('div');el.className='mc';el.innerH
 function dStrike(){if(D.over)return;D.strikes++;flash('nervous',3000);SFX.bad();FX.strike();$('dmH').textContent='♥'.repeat(3-D.strikes)+'♡'.repeat(D.strikes);if(D.strikes>=3)finish('boom')}
 function dSolve(){D.cur.done=true;SFX.good();flash('happy',3000);draw(D.cur);if(D.xs.every(x=>x.done))setTimeout(()=>finish('won'),600)}
 const finish=kind=>{if(D.over)return;D.over=true;setM(kind==='won'?'happy':'boom');clearInterval(D.iv);speechSynthesis.cancel();const won=kind==='won',sec=Math.max(0,Math.ceil(left())),done=D.xs.filter(x=>x.done);
-const score=Math.max(0,done.reduce((a,x)=>a+WEIGHT[MOD[x.id].diff],0)+(won?sec*5:0)-D.strikes*100);won?(SFX.win(),FX.confetti()):(SFX.boom(),FX.boom());
-const lb=()=>JSON.parse(localStorage.getItem('lbD')||'[]'),list=()=>lb().map((e,i)=>`<div>${i+1}. ${esc(e.n)} — ${e.s}</div>`).join('');
-const e=$('dmEnd');e.hidden=false;e.innerHTML=`<div class=card2><h2>${won?'Bomb defused! 🎉':kind==='time'?"BOOM! Time's up 💥":'BOOM! 💥'}</h2>Score ${score} · ${done.length}/${D.xs.length} modules · ${D.strikes} strikes<br><input id=dmName placeholder="Your name" maxlength=16><button id=dmSave>Save</button><div id=dmLb>${list()}</div><button onclick="location.reload()">Play again</button></div>`;
-$('dmSave').onclick=()=>{const n=$('dmName').value.trim();if(!n)return;localStorage.setItem('dbD','1');localStorage.setItem('lbD',JSON.stringify([...lb(),{n,s:score}].sort((a,b)=>b.s-a.s).slice(0,5)));$('dmSave').remove();$('dmName').remove();$('dmLb').innerHTML=list()}};
+const score=Math.max(0,done.reduce((a,x)=>a+WEIGHT[MOD[x.id].diff],0)+(won?sec*5-D.strikes*100:0));won?(SFX.win(),FX.confetti()):(SFX.boom(),FX.boom());
+const lb=()=>JSON.parse(localStorage.getItem('lbD_'+LV)||'[]'),list=()=>lb().map((e,i)=>`<div>${i+1}. ${esc(e.n)} — ${e.s}</div>`).join('');
+const e=$('dmEnd');e.hidden=false;e.innerHTML=`<div class=card2><h2>${won?'Bomb defused! 🎉':kind==='time'?"BOOM! Time's up 💥":'BOOM! 💥'}</h2>Score ${score} · ${done.length}/${D.xs.length} modules · ${D.strikes} strikes<br><input id=dmName placeholder="Your name" maxlength=20 autocomplete=off><div id=dmErr style="color:var(--bad-fg);font-weight:800;min-height:20px"></div><button id=dmSave>Save</button><div id=dmLb>${list()}</div><button onclick="location.reload()">Play again</button></div>`;
+$('dmSave').onclick=()=>{const v=cleanName($('dmName').value,true);if(!v.ok){$('dmErr').textContent=v.msg;return}const n=v.name;localStorage.setItem('dbD','1');localStorage.setItem('lbD_'+LV,JSON.stringify([...lb(),{n,s:score}].sort((a,b)=>b.s-a.s).slice(0,5)));$('dmSave').remove();$('dmName').remove();$('dmLb').innerHTML=list()}};
 const tick=()=>{if(!D||D.over)return;const l=left(),n=Date.now();$('dmT').textContent=fmt(Math.max(0,Math.ceil(l)));$('dmT').classList.toggle('low',l<60);refresh();let al=0;
 D.ds.forEach(d=>{if(d.st==='on'){const e=n-d.t;const LM=DK[d.id][2]||60000;d.bar.style.width=Math.max(0,100-e/LM*100)+'%';if(e>LM)fin(d,0);if(d.side!==D.side)al=1}else if(d.st==='wait'&&n>=d.at)wake(d)});
 $('flip').classList.toggle('alert',!!al);
@@ -3629,19 +4008,22 @@ try{const a=await ask(x);x.hist.push({role:'model',parts:[{text:a.raw}]});r=a.r}
 x.wait=0;if(D.over)return;if(r.status==='solved'){flash('happy',4000);const dly=T[k][MOD[r.module]?MOD[r.module].diff:'medium'];x.busy=1;x.until=Date.now()+dly*1000;speak(k,pick(['Okay, give me a moment.','On it, working it out.']));
 setTimeout(()=>{x.busy=0;if(!D.over)speak(k,r.say)},dly*1000)}else{if(r.status==='clarify')flash('confused',3500);speak(k,r.say||'Say again?')}};
 const modHint=t=>{const ids=Object.keys(MOD).filter(id=>id!=='venn'&&new RegExp('\\b'+MOD[id].title.toLowerCase().replace(/s$/,'')+'s?\\b','i').test(t));return ids.length?` [System note: the defuser named the module ${ids.map(i=>MOD[i].title.toLowerCase()+' ('+i+')').join(' and ')}, so you already know which module this is. Do not ask which module; go straight to the facts you need or solve it.]`:''};
-const route=t=>{const ks=Object.keys(NAME).filter(k=>NAME[k].test(t));if(ks.length!==1){flash('confused',3000);return speak('mia','Who are you talking to? Say Joleen or Billy first.')}talk(ks[0],t+modHint(t))};
+const route=t=>{const ks=Object.keys(NAME).filter(k=>NAME[k].test(t));if(ks.length!==1){flash('confused',3000);speak('mia','Who are you talking to? Say John or James first.');return false}talk(ks[0],t+modHint(t));return true};
+const sendIn=()=>{if(!D||D.over)return;const i=$('dmIn'),t=i.value.trim();if(!t)return;if(route(t)){i.value='';inBase='';$('dmCap').textContent=''}};
+$('dmSend').onclick=sendIn;$('dmIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();sendIn()}});
+let inBase='';const setIn=(b,t)=>{$('dmIn').value=(b&&t?b+' ':b)+t};
 const SRC=window.SpeechRecognition||window.webkitSpeechRecognition,rec=SRC?new SRC():null,mic=$('mic');let heard='',want=false,mr=null,mt=0;
 mic.innerHTML=ic('mic',30);
-if(rec){rec.lang=navigator.language||'en-US';rec.interimResults=true;rec.continuous=true;rec.onresult=e=>{heard=[...e.results].map(r=>r[0].transcript).join(' ');$('dmCap').textContent='heard: '+heard};rec.onend=()=>{if(heard.trim()&&D&&!D.over)route(heard.trim());heard=''};
+if(rec){rec.lang=navigator.language||'en-US';rec.interimResults=true;rec.continuous=true;rec.onresult=e=>{heard=[...e.results].map(r=>r[0].transcript).join(' ').trim();setIn(inBase,heard)};rec.onend=()=>{heard='';if(D&&!D.over)$('dmIn').focus()};
 rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed')toast('Microphone is blocked. Allow mic access and try again.');else if(e.error==='network')toast('Speech recognition needs an internet connection.')}}
 const micStop=()=>{if(!want)return;want=false;clearTimeout(mt);mic.classList.remove('on');if(rec){try{rec.stop()}catch{}}else if(mr&&mr.state!=='inactive')mr.stop()};
-const micStart=async()=>{want=true;mic.classList.add('on');heard='';if(rec){try{rec.start()}catch{}return}
+const micStart=async()=>{want=true;mic.classList.add('on');heard='';inBase=$('dmIn').value.trim();if(rec){try{rec.start()}catch{}return}
 try{const st=await navigator.mediaDevices.getUserMedia({audio:true});if(!want){st.getTracks().forEach(t=>t.stop());return}
 const ch=[],r=new MediaRecorder(st);mr=r;r.ondataavailable=e=>e.data.size&&ch.push(e.data);
 r.onstop=async()=>{st.getTracks().forEach(t=>t.stop());if(!ch.length||!D||D.over)return;toast('Writing down what you said…');
-try{const t=await VOICE.transcribe(new Blob(ch,{type:r.mimeType}));if(t){$('dmCap').textContent='heard: '+t;route(t)}else toast("Didn't catch that")}catch(e){toast('Could not understand the audio')}};
+try{const t=await VOICE.transcribe(new Blob(ch,{type:r.mimeType}));if(t){setIn(inBase,t.trim());$('dmIn').focus()}else toast("Didn't catch that")}catch(e){toast('Could not understand the audio')}};
 r.start();mt=setTimeout(micStop,20000)}catch{want=false;mic.classList.remove('on');toast('Microphone is blocked or missing. Allow mic access and try again.')}};
-mic.onpointerdown=e=>{e.preventDefault();if(!D||D.over||want)return;if(!rec&&!(navigator.mediaDevices&&window.MediaRecorder)){const t=prompt('Voice input is not supported here. Type what you would say:');if(t)route(t);return}try{mic.setPointerCapture(e.pointerId)}catch{}micStart()};
+mic.onpointerdown=e=>{e.preventDefault();if(!D||D.over||want)return;if(!rec&&!(navigator.mediaDevices&&window.MediaRecorder)){toast('Voice input is not supported here. Type your message instead.');$('dmIn').focus();return}try{mic.setPointerCapture(e.pointerId)}catch{}micStart()};
 mic.onpointerup=mic.onpointercancel=micStop;
 $('flip').onclick=()=>{D.side^=1;$('dmSides').classList.toggle('fl')};
 const buildD=()=>{try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch{}
@@ -3658,9 +4040,9 @@ sd.querySelectorAll('.ph')[1].textContent=`BACK · SERIAL ${b.serial} · BATTERI
 $('dmH').textContent='♥♥♥';$('dmT').textContent=fmt(SEC);$('dmT').classList.remove('low');speechSynthesis.getVoices()};
 const beginD=()=>{mTmp=0;mCur='';setM('calm');D.t0=Date.now();D.ds.forEach((d,i)=>d.at=Date.now()+12000+i*14000);D.iv=setInterval(tick,200)};
 let MODE=0,LV='hard';const sP=$('startOv').querySelector('p'),sB=$('startD');
-const setMode=v=>{MODE=v;sB.classList.toggle('on',!!v);$('dmLevel').hidden=!v;$('exLevel').hidden=!!v;sB.setAttribute('aria-pressed',!!v);sB.innerHTML=v?'&#127911; Defuser mode: ON':'&#127911; Defuser mode';sP.textContent=v?'You are the defuser! You can see the bomb; Joleen and Billy have the manual. Describe what you see out loud (say their name first) and defuse it together.':'The defuser can see the bomb. You have the manual. Talk them through it before time runs out!'};
+const setMode=v=>{MODE=v;sB.classList.toggle('on',!!v);$('dmLevel').hidden=!v;$('exLevel').hidden=!!v;sB.setAttribute('aria-pressed',!!v);$('tutRow').hidden=!!v;sB.innerHTML=v?'&#127911; Defuser mode: ON':'&#127911; Defuser mode';sP.textContent=v?'You are the defuser! You can see the bomb; John and James have the manual. Describe what you see by talking or typing (say their name first) and defuse it together.':'The defuser can see the bomb. You have the manual. Talk them through it before time runs out!'};
 sB.onclick=()=>setMode(!MODE);
-const setEx=v=>{RUN_LEVEL=v;lbRender();$('exE').classList.toggle('on',v==='easy');$('exH').classList.toggle('on',v==='hard')};$('exE').onclick=()=>setEx('easy');$('exH').onclick=()=>setEx('hard');
+const setEx=v=>{RUN_LEVEL=v;lbView=v;lbRender();$('exE').classList.toggle('on',v==='easy');$('exH').classList.toggle('on',v==='hard')};$('exE').onclick=()=>setEx('easy');$('exH').onclick=()=>setEx('hard');
 const setLv=v=>{LV=v;$('lvE').classList.toggle('on',v==='easy');$('lvH').classList.toggle('on',v==='hard')};$('lvE').onclick=()=>setLv('easy');$('lvH').onclick=()=>setLv('hard');
 $('start').onclick=async()=>{if(!MODE)return start();if(starting)return;if(!$('key').value.trim())return alert('Teacher: open Teacher settings and paste the Gemini API key first.');localStorage.setItem('gk',$('key').value.trim());starting=true;try{await wallRun({close:true,onCovered:buildD,onOpening:beginD})}finally{starting=false}};
 })();
